@@ -4,13 +4,15 @@ A business-analysis portfolio prototype for teams that need a reliable daily vie
 
 ## Quick showcase
 
+[**Launch the live TaskFlow AI application**](https://dhananikeya.github.io/TaskFlow-AI/) · [**View the guided walkthrough**](docs/demo-walkthrough.md)
+
 **Portfolio focus:** Business process analysis, rules-based automation, internal request tracking, and responsible AI-assisted task extraction. The guided demo illustrates a complete request lifecycle with an auditable sequence of stage transitions.
 
 - **[Guided demo walkthrough](docs/demo-walkthrough.md)** — a two-minute walkthrough using a fictional reporting discrepancy.
 - **[Business analysis and acceptance criteria](docs/business-analysis.md)** — process scope, controls and test scenarios.
 - **22 automated tests passed** locally (Node.js). No external AI credentials are required.
 
-To launch a public interactive demo, enable GitHub Pages in repository **Settings → Pages**, select **Deploy from a branch**, then choose **main** and **/(root)**. After deployment, open the URL shown by GitHub. The app also runs locally as described below.
+The public GitHub Pages application is live. Start with the **Guided demo** to follow a synthetic reporting discrepancy through intake, routing, assignment, exception handling, and independent review. The app also runs locally as described below.
 
 ## Business problem
 Daily updates arrive as inconsistent, unstructured notes. Teams spend time reconciling action items, identifying missing owners and dates, and collecting status for stakeholders. TaskFlow AI separates AI-assisted extraction from human-controlled record changes, then runs deterministic operational checks.
