@@ -4,6 +4,8 @@ A business-analysis portfolio prototype for teams that need a reliable daily vie
 
 ## Quick showcase
 
+**Portfolio focus:** Business process analysis, rules-based automation, internal request tracking, and responsible AI-assisted task extraction. The guided demo illustrates a complete request lifecycle with an auditable sequence of stage transitions.
+
 - **[Guided demo walkthrough](docs/demo-walkthrough.md)** — a two-minute walkthrough using a fictional reporting discrepancy.
 - **[Business analysis and acceptance criteria](docs/business-analysis.md)** — process scope, controls and test scenarios.
 - **22 automated tests passed** locally (Node.js). No external AI credentials are required.
