@@ -47,3 +47,16 @@ No high-severity defects; evidence of safe reminder run; independent review rule
 | P-03 | Historical cycle scoped, other registers stay independent | portfolio-report.js build | portfolio-report.test.js |
 
 Manual UAT additions: resolve seed release blocker; complete activities in order; refuse pre-readiness submission; refuse owner approval; independently approve and record release; verify log and export. Initialize studio and verify source-labeled report/exception/audit with separate counts. See tests/browser-uat.cjs and docs/release-management.md. These browser scenarios are not yet executed.
+
+## Candidate v6 AI requirements
+| ID | Acceptance criterion | Implementation | Evidence |
+|---|---|---|---|
+| AI-01 | Select one of ten BA profiles and Claude or Gemini; prompt requires workflow schema | ai-ba.js create/prompt | ai-ba.test.js |
+| AI-02 | Reject malformed/extra fields, invalid requirement type, unsupported quote, duplicates or excessive content | ai-ba.js parse | ai-ba.test.js; portal-smoke.test.js |
+| AI-03 | Successful import retains source and proposed items without affecting operations | ai-ba.js importResponse | ai-ba.test.js; UI harness |
+| AI-04 | Approve only after confirmation with actor and rationale; reject with rationale | ai-ba.js decide | ai-ba.test.js; UI harness |
+| AI-05 | Only explicitly applied approved record enters register; duplicate application blocked | ai-ba.js apply/register | ai-ba.test.js; UI harness |
+| AI-06 | Applied task extraction can create a single Pending responsibility with newly confirmed fields | ai-ba.js linkResponsibility; portal.js aiTask | ai-ba.test.js; UI harness |
+| AI-07 | All source quote, provider selection, decisions and links retained, validation failures logged; no email | portal.js; ai-ba.js | UI harness; local inspection |
+
+External provider quality assessment, real browser UAT and Workspace verification remain unexecuted.

@@ -45,3 +45,10 @@ No real data, actual stakeholders, productivity gains or production readiness cl
 - Cross-register reporting P1: implemented source-labeled counts, exceptions and combined audit from both local stores. Remaining: common transactional record identity, migration, KPI series, durable coverage snapshots and production baselines.
 - Testing: 67/67 local checks pass (17 added; none of the earlier tests removed). Chromium launch remains blocked. Apps Script unchanged in this sprint.
 - Next priorities: browser and Workspace execution, expand manual-transfer AI BA workflows, relationship reassignment/actions, dependency links for recurring responsibilities, then full editable SOP/BA package and verified presentation.
+
+## Candidate v6 delta — 18 December 2026
+- AI workspace: added 10 workflow-specific structured prompts for Claude/Gemini, immutable-session source, strict schema and exact quote validation, individual human review and explicit BA register application. Applied action items optionally become one newly confirmed responsibility. Invalid imports and decisions logged; source and evidence retained. Direct provider APIs, real model evaluation, semantic validation, redaction, authenticated access, Workspace parity remain open.
+- Test evidence: 82/82 local unit and handler checks; browser and external provider evaluation not executed. No email sent.
+- Scope change: live demonstration and interview slide preparation belong to the project owner. Future development concentrates on application, Workspace pilot, documentation and QA.
+
+- BA documentation: 25 separate project-specific Markdown working drafts in docs/ba. Includes scope, requirements, RACI, process maps, traceability, risks, UAT, deployment, training, KPIs and sign-off. Actual interviews and signatures remain pending; full revised editable SOP remains open.

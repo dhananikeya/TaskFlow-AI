@@ -14,6 +14,7 @@ Open `index.html` in a modern browser or run `python -m http.server 8000` from t
 - **Client onboarding:** 15 fictional organizations, sequential evidence-backed milestone criteria, blockers, target dates, next reminder and history.
 - **Relationship management:** record interactions, concerns, escalations, handoff notes and follow-up commitments.
 - **Workflow automation center:** manually execute rollover, weekly reminder preview, exception scan, release readiness scan and KPI report; execution history includes results.
+- **AI assistant:** ten workflow-specific Claude/Gemini manual-transfer prompts, exact-source validation, individual approval/rejection, explicit BA register application and optional one-time responsibility creation. No live provider connection.
 - **Communication center:** deterministic preview messages, dates, recipients, owners and duplicate prevention. No messages are sent.
 - **Reporting and audit:** cross-register counts and exceptions, source-labeled audit, responsibility distribution and CSV exports.
 - **Task & case / AI studio:** the original working GitHub version, including guided request routing, daily task tracker, Claude/Gemini prompt generation and response validation, explicit approval, analytics and reports. Its existing local data is retained separately.
@@ -71,7 +72,7 @@ See [apps-script/README.md](apps-script/README.md). Apps Script requires a new d
 
 ## Reproducible testing
 
-`node --test tests/*.test.js` — 67 tests passed in this candidate's local verification: all 50 v4 checks plus 11 release rule checks, four cross-register report checks and two additional UI handler checks.
+`node --test tests/*.test.js` — 82 tests passed in this candidate's local verification: all 67 v5 checks plus 13 AI business analysis rule checks and two UI handler checks.
 
 For browser UAT: install Playwright and Chromium using your authorized local development environment, then run `node tests/browser-uat.cjs` (set CHROMIUM_PATH if necessary). This script has not completed in the build environment because its Chromium executable is missing. Mock service tests are **not** live Google Workspace tests. See [verification results](docs/verification.md).
 
@@ -79,6 +80,7 @@ For browser UAT: install Playwright and Chromium using your authorized local dev
 - `index.html`, `portal.css`, `portal.js`: extended enterprise browser portal
 - `enterprise.js`, `business.js`, `release.js`: deterministic enterprise rules
 - `portfolio-report.js`: read-only cross-register reporting
+- `ai-ba.js`: manual-transfer BA prompts, validation, decision and application rules
 - `operations.html`, `app.js`, `case-ui.js`, `workflow.js`, `core.js`, `demo.js`, `styles.css`: preserved original GitHub studio
 - `apps-script/`: private Sheets pilot and separate optional test email module
 - `google-sheets/`: legacy CSV tracker
@@ -89,7 +91,9 @@ For browser UAT: install Playwright and Chromium using your authorized local dev
 - [Source assessment and prioritized backlog](docs/gap-assessment.md)
 - [Requirements traceability and UAT](docs/requirements-traceability.md)
 - [Recovered SOP — baseline](docs/SOP.md) (v1.0; superseded where this candidate adds controls)
+- [25-document business analysis package](docs/ba/README.md) — charter, requirements, traceability, process maps, UAT, implementation, training, KPI and sign-off templates
 - [Existing business analysis](docs/business-analysis.md)
+- [AI-assisted business analysis and control procedure](docs/ai-business-analysis.md)
 - [Release procedure and decision gates](docs/release-management.md)
 - [Cross-register reporting and KPI definitions](docs/portfolio-reporting.md)
 - [Original case demo walkthrough](docs/demo-walkthrough.md)
@@ -98,4 +102,4 @@ For browser UAT: install Playwright and Chromium using your authorized local dev
 The operating assumptions, KPI formulas, interview questions, acceptance criteria and production gates are illustrative. No stakeholder interviews, real activation rates, enterprise deployment, or measured cost savings are claimed.
 
 ## Known limitations
-Browser local persistence is single-user and editable. Mock tests do not verify server deployment, access scopes, scheduling, real email, response time or UI layout. Separate App Script portal still has reduced UI parity. Synthetic owner name checks are not proof of real segregation of duties; production requires authenticated roles, immutable audit, transaction safety, retry and incident handling, spreadsheet permissions, backup/restore and actual UAT. No direct AI-provider integration exists. Release management and cross-register reporting are browser-candidate features; they have not yet been ported to the private Workspace pilot. Common transactional IDs, bulk migration and broader AI-assisted BA functionality remain future work.
+Browser local persistence is single-user and editable. Mock tests do not verify server deployment, access scopes, scheduling, real email, response time or UI layout. Separate App Script portal still has reduced UI parity. Synthetic owner name checks are not proof of real segregation of duties; production requires authenticated roles, immutable audit, transaction safety, retry and incident handling, spreadsheet permissions, backup/restore and actual UAT. No direct AI-provider integration exists. Release management, cross-register reporting and the v6 AI workbench are browser-candidate features; they have not yet been ported to the private Workspace pilot. Common transactional IDs, bulk migration, provider evaluation and real access controls remain future work. The project owner will prepare the live demonstration and interview presentation separately.
