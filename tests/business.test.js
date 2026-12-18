@@ -1,0 +1,9 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),B=require('../business.js');
+const date='2026-12-18',s=B.seed(date);
+test('seed contains 24 responsibilities and 15 fictional clients',()=>{assert.equal(s.tasks.length,24);assert.equal(s.clients.length,15)});
+test('rollover preserves old rows and resets evidence, idempotently',()=>{const rows=B.rollCycle(s.tasks,'2026-H2');assert.equal(rows.length,24);assert.equal(rows[0].cycle,'2027-H1');assert.equal(rows[0].due,'2027-06-30');assert.equal(rows[0].status,'Pending');assert.equal(rows[0].evidence,'');assert.equal(B.rollCycle([...s.tasks,...rows],'2026-H2').length,0)});
+test('independent review required',()=>{const t=s.tasks.find(t=>t.status==='Pending');assert.throws(()=>B.reviewTask(t,t.owner,'yes'));assert.throws(()=>B.reviewTask(t,'Reviewer',''));assert.equal(B.reviewTask(t,'Reviewer','Evidence').status,'Verified')});
+test('client onboarding blocks invalid email and invalid date',()=>{assert.throws(()=>B.makeClient({name:'Client',owner:'Owner',area:B.areas[0],email:'real@domain.com',due:date},'C'));assert.throws(()=>B.day('2026-02-31'))});
+test('blocked clients cannot advance; evidence required and resolution reopens',()=>{let c=s.clients.find(c=>c.blocked);assert.throws(()=>B.advance(c,'Evidence'));c=B.block(c,'Resolved');assert.throws(()=>B.advance(c,''));assert.notEqual(B.advance(c,'Evidence').stage,c.stage)});
+test('weekly reminder eligibility excludes activated, prevents duplicate run and advances 7 days',()=>{const r=B.runReminders(s.clients,s.log,date);assert.equal(r.batch.length,12);assert.equal(r.clients.find(c=>c.id===r.batch[0].clientId).nextReminder,'2026-12-25');assert.equal(B.runReminders(r.clients,r.log,date).batch.length,0);assert.equal(B.runReminders(r.clients,r.log,'2026-12-25').batch.length,12)});
+test('CSV guards formula execution',()=>assert.match(B.csv([{a:'=2+2'}]),/'=2\+2/));

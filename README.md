@@ -1,94 +1,91 @@
-# TaskFlow AI — Enterprise Operations Management
+# TaskFlow AI — Enterprise Business Process Automation
 
-A business-analysis portfolio prototype for teams that need a reliable daily view of work, blockers and commitments. Synthetic data only; independent project, not affiliated with any employer.
+**Project owner:** Keya Dhanani · Independent portfolio prototype · Synthetic data only
 
-## Quick showcase
+TaskFlow AI demonstrates how an internal solutions team can analyze operational inefficiencies, translate requirements into business rules, build workflows, and validate a working solution. This is an enterprise portfolio candidate, not production software or an employer-affiliated project.
 
-[**Launch the live TaskFlow AI application**](https://dhananikeya.github.io/TaskFlow-AI/) · [**View the guided walkthrough**](docs/demo-walkthrough.md)
+## Start the demonstration
 
-**Portfolio focus:** Business process analysis, rules-based automation, internal request tracking, and responsible AI-assisted task extraction. The guided demo illustrates a complete request lifecycle with an auditable sequence of stage transitions.
+Open `index.html` in a modern browser or run `python -m http.server 8000` from the repository root and visit http://localhost:8000. No credentials, paid services or dependencies are required for the browser demo. The existing published GitHub Pages version is at https://dhananikeya.github.io/TaskFlow-AI/; this candidate is not considered published until the branch is approved and merged.
 
-- **[Guided demo walkthrough](docs/demo-walkthrough.md)** — a two-minute walkthrough using a fictional reporting discrepancy.
-- **[Business analysis and acceptance criteria](docs/business-analysis.md)** — process scope, controls and test scenarios.
-- **26 automated tests passed** locally (Node.js). No external AI credentials are required.
+- **Executive overview:** current-cycle responsibility and onboarding KPIs, exceptions and recent activity.
+- **Responsibility library:** create, assign, submit evidence, approve/reject independently, block/resolve, rollover eligible records without overwriting prior cycles. The demo uses synthetic reviewer names rather than real authentication.
+- **Client onboarding:** 15 fictional organizations, sequential evidence-backed milestone criteria, blockers, target dates, next reminder and history.
+- **Relationship management:** record interactions, concerns, escalations, handoff notes and follow-up commitments.
+- **Workflow automation center:** manually execute rollover, weekly reminder preview, exception scan and KPI report; execution history includes results.
+- **Communication center:** deterministic preview messages, dates, recipients, owners and duplicate prevention. No messages are sent.
+- **Reporting and audit:** responsibility distribution, calculated completion/exception metrics, exportable local state.
+- **Task & case / AI studio:** the original working GitHub version, including guided request routing, daily task tracker, Claude/Gemini prompt generation and response validation, explicit approval, analytics and reports. Its existing local data is retained separately.
 
-The public GitHub Pages application is live. Start with the **Guided demo** to follow a synthetic reporting discrepancy through intake, routing, assignment, exception handling, and independent review. The app also runs locally as described below.
+## Business context
 
-## Business problem
-Daily updates arrive as inconsistent, unstructured notes. Teams spend time reconciling action items, identifying missing owners and dates, and collecting status for stakeholders. TaskFlow AI separates AI-assisted extraction from human-controlled record changes, then runs deterministic operational checks.
+Two illustrative use cases address dispersed semiannual responsibility spreadsheets and manual follow-up for approximately 10–20 clients. Five functional labels (Client Support, Manager Task Cases, Digital, Disputes / Arbitrators, Relationship Group) represent possible business areas; the organization of four departments remains an interview/discovery question.
 
-## Enterprise request orchestration
-The default work queue demonstrates four synthetic internal banking operations workflows: access requests, reporting discrepancies, process changes, and control exceptions. Each request is routed by category to its accountable team, assigned an illustrative calendar-day SLA, and moved through controlled stages: intake, assignment, execution, review and closure. Exceptions enter a blocked state until a documented resolution is provided. A separate review step checks that the entered reviewer name differs from the owner and records the decision. This is a demonstration of workflow logic, not real identity verification or authorization.
-
-Requests and daily tasks are separate registers: case stages govern end-to-end requests, and the AI studio proposes daily task changes. The Control Center and report combine their exceptions. Role-based access, real event-triggered routing, server-side concurrency, and automated notifications remain production requirements.
-
-## Demo
-Open `index.html` in a modern browser, or serve the directory with `python -m http.server 8000` and visit `http://localhost:8000`. No package installation or API key is required. Data stays in browser local storage. For GitHub Pages, publish the root of the repository.
-
-1. Start with **Guided demo** for the scripted seven-step request simulation, then open **Work queue** and submit a synthetic request. Examine routing and SLA, assign an owner, start, optionally block/resume, submit evidence, then close with an independent reviewer name. Open **Daily tasks** to inspect the separate task register.
-2. In **AI prompt studio**, generate a prompt for Claude or Gemini from meeting notes.
-3. For a no-key demonstration, load the clearly labeled sample response and validate it. Select proposals to approve. For a real test, copy a generated prompt to your own AI account and paste the returned JSON.
-4. In **Control center**, examine missing owners, dates, overdue commitments and blockers.
-5. In **AI evaluation**, generate both prompts for identical notes; paste each provider's response and compare structured validation and field coverage.
-6. Review the **Activity log** before/after changes and copy the **Daily report**.
-7. Export request and task CSVs for Google Sheets. Optional bound Apps Script companion: see the instructions below.
-
-## Operational insights and stakeholder discovery
-
-The request intake captures the requesting stakeholder, existing business problem, and desired outcome or acceptance criteria; it previews rule-based workstream routing, SLA date, and independent review requirements. The reporting view calculates stage distribution, open workload by workstream, overdue requests, due-soon commitments, on-time closure rate, and calendar-day cycle time directly from the local request register. When no dated closures exist, the closure metrics display an unavailable indicator rather than a fabricated score.
-
-The AI workspace includes three synthetic scenarios (daily operations, access request follow-up, and control exception review). Sample responses are explicitly labeled as fixtures; actual Claude or Gemini outputs can be pasted for validation.
-
-## Visual workflow
-
+## Architecture
 ```mermaid
 flowchart TD
-    A[Submit business request] --> B[Apply category routing and SLA rules]
-    B --> C[Assign accountable owner]
-    C --> D[Execute work]
-    D --> E{Blocked?}
-    E -->|Yes| F[Record blocker and resolution]
-    F --> D
-    E -->|No| G[Submit resolution evidence]
-    G --> H{Independent reviewer approves?}
-    H -->|Return for rework| D
-    H -->|Approve| I[Close request]
-    I --> J[Audit history and operational report]
+    UI[Enterprise browser portal] --> E[Enterprise business rules]
+    E --> B[Existing business rules]
+    UI --> LS[(Local synthetic store)]
+    OPS[Original case and AI studio] --> W[Workflow + core modules]
+    W --> LS2[(Existing local register)]
+    GS[Private Apps Script companion] --> EG[Shared Enterprise.gs rules]
+    EG --> SH[(Dedicated Google Sheets)]
+    TG[Weekly time trigger] --> GS
+    GS --> LOG[Preview log, never client mail]
 ```
 
-## AI-assisted task processing
-```
-Meeting notes -> prompt builder -> external Claude / Gemini
-             -> strict JSON + evidence validation -> human approval
-             -> task register -> exception rules -> stakeholder report
-                              -> local audit history -> CSV / Sheets
-```
+The two browser workspaces share navigation and visual identity; their existing local storage registers are intentionally kept distinct to avoid losing existing data. Full unified cross-register reporting remains on the backlog. The Workspace pilot provides a smaller compatible task/onboarding view and server-side actions, not full browser parity.
 
-## Controls
-- AI output is a proposal, never an automatic write.
-- Existing IDs must exist and may not appear twice in one proposal.
-- Quotes must match the original notes exactly; date and enum values are checked.
-- Exact quotes establish traceability, not semantic correctness. The reviewer must verify each proposed field.
-- Changes store before/after snapshots in local audit history.
-- CSV export mitigates spreadsheet formula injection by prefixing risky values.
-- No credentials, proprietary information or real customer data are included.
+## Automated workflow rules
+| Workflow | Trigger | Output |
+|---|---|---|
+| Semiannual rollover | Authorized simulated operator initiates next cycle | New record IDs; historical evidence remains unchanged; duplicates and nonrecurring items skipped |
+| Weekly preview | Manual run or configured private weekly trigger | Eligible active clients, outstanding criteria, preview log, next date +7 days |
+| Review | Owner submission followed by designated separate reviewer | Approval, rejection or documented rework |
+| Onboarding progression | Coordinator confirms stage checklist and evidence | Next stage and preserved milestone history |
+| Exception scan | Manual run; proposed daily schedule | Overdue, blockers, missing owner, pending approvals, follow-ups |
+| Management report | Manual run; proposed weekly schedule | Calculated KPI snapshot and execution log |
 
-## Google Workspace bridge
-1. Create a dedicated Google Sheet. Use a new blank file containing only synthetic data.
-2. Choose Extensions → Apps Script and paste `google-sheets/Code.gs`.
-3. Save, reload the sheet, and choose TaskFlow AI → Initialize tracker. Authorize the required spreadsheet access if prompted.
-4. Import the demo CSV into the Tasks tab (exact header order; replace current sheet). Alternatively paste its rows below the existing header.
-5. Choose TaskFlow AI → Refresh controls. To report on requests, import the separate request CSV into a tab named Requests, then choose TaskFlow AI → Refresh request queue controls.
+## 10–15 minute interview demo
 
-The Apps Script provides a sheet-native controlled task register and exception report. This is a manual CSV bridge, not a live synchronization service; script requires user setup and has not been executed in a real spreadsheet environment.
+1. Show overview, explain source problems and synthetic sample records.
+2. Create a responsibility with separate owner and reviewer; submit evidence. Try approval as the owner, show rejection, then approve as designated reviewer.
+3. Rollover and show prior cycle; select the source again and rerun to demonstrate duplicate suppression.
+4. Open client onboarding; advance one criterion-complete client; block and resolve another.
+5. Run preview reminders, inspect communication center, execute again to show zero eligible.
+6. Record a fictional relationship interaction with follow-up date; inspect reporting and audit.
+7. Open Task & case / AI studio, demonstrate guided lifecycle and safe AI proposal approval.
+8. Discuss Apps Script companion, limitations, SOP, UAT and next steps. Do not imply live Workspace execution unless actually verified.
 
-Google documentation: https://developers.google.com/apps-script/guides/bound and https://developers.google.com/apps-script/guides/menus
+## Google Workspace setup
 
-## Reproducible tests
-Run `node --test tests/*.test.js` with a modern Node.js version. 26 tests currently pass, covering validation, evidence, CSV safety, exception management, routing, SLA and controlled stage transitions. Browser interactions should be checked against the UAT checklist in `docs/business-analysis.md`.
+See [apps-script/README.md](apps-script/README.md). Apps Script requires a new dedicated synthetic spreadsheet, a private deployment, owner identity, and explicit authorization. The weekly trigger only produces previews. Optional test-only mail is a separate module disabled by default; no test email was sent. The original manual CSV bridge is retained at `google-sheets/Code.gs`.
 
-## Limitations and next steps
-Models are accessed through their own UI. No API, automated model invocation, authentication, RBAC or server-side persistence is implemented. Local audit history is editable by the browser user and is not a tamper-proof enterprise audit log. Model comparison reports validation/coverage, not verified accuracy; actual provider outputs must be collected and reviewed. Multi-user concurrency, protected data handling, access controls, and a real deployment require further work.
+## Reproducible testing
 
-## Technical components
-HTML/CSS/JavaScript; dependency-free business rules and Node test suite; Google Apps Script; structured prompt design; CSV data transfer.
+`node --test tests/*.test.js` — 50 tests passed in this candidate's local verification: 26 original GitHub, seven recovered prototype, 11 enterprise controls, three mock Workspace service tests, and three UI handler smoke tests.
+
+For browser UAT: install Playwright and Chromium using your authorized local development environment, then run `node tests/browser-uat.cjs` (set CHROMIUM_PATH if necessary). This script has not completed in the build environment because its Chromium executable is missing. Mock service tests are **not** live Google Workspace tests. See [verification results](docs/verification.md).
+
+## Repository structure
+- `index.html`, `portal.css`, `portal.js`: extended enterprise browser portal
+- `enterprise.js`, `business.js`: deterministic enterprise rules
+- `operations.html`, `app.js`, `case-ui.js`, `workflow.js`, `core.js`, `demo.js`, `styles.css`: preserved original GitHub studio
+- `apps-script/`: private Sheets pilot and separate optional test email module
+- `google-sheets/`: legacy CSV tracker
+- `tests/`: original, recovered, extended, mocked adapter, UI smoke and browser UAT
+- `docs/`: recovered SOP, source assessment, requirements register, verification and legacy documentation
+
+## Business analysis and implementation
+- [Source assessment and prioritized backlog](docs/gap-assessment.md)
+- [Requirements traceability and UAT](docs/requirements-traceability.md)
+- [Recovered SOP — baseline](docs/SOP.md) (v1.0; superseded where this candidate adds controls)
+- [Existing business analysis](docs/business-analysis.md)
+- [Original case demo walkthrough](docs/demo-walkthrough.md)
+- [Verification and release gates](docs/verification.md)
+
+The operating assumptions, KPI formulas, interview questions, acceptance criteria and production gates are illustrative. No stakeholder interviews, real activation rates, enterprise deployment, or measured cost savings are claimed.
+
+## Known limitations
+Browser local persistence is single-user and editable. Mock tests do not verify server deployment, access scopes, scheduling, real email, response time or UI layout. Separate App Script portal still has reduced UI parity. Synthetic owner name checks are not proof of real segregation of duties; production requires authenticated roles, immutable audit, transaction safety, retry and incident handling, spreadsheet permissions, backup/restore and actual UAT. No direct AI-provider integration exists. Release readiness/dependency management and bulk migration are future work.

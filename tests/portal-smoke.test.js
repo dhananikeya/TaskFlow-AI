@@ -1,0 +1,15 @@
+// Minimal DOM harness: executes real browser scripting, not layout or real browser interaction.
+const test=require('node:test'),assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs'),path=require('node:path');
+function load(){
+ const elements=new Map(),handlers={},storage=new Map();
+ function el(id){if(!elements.has(id))elements.set(id,{innerHTML:'',textContent:'',hidden:false,classList:{add(){},remove(){},toggle(){}},setAttribute(){},scrollIntoView(){},showModal(){this.open=true},close(){this.open=false}});return elements.get(id)}
+ const document={getElementById:id=>['search','filter','cycle'].includes(id)&&!el('filters').innerHTML.includes('id="'+id+'"')?null:el(id),querySelectorAll:()=>[],addEventListener:(type,fn)=>handlers[type]=fn};
+ const ctx=vm.createContext({document,localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},setTimeout(){},Date,console,FormData:class{constructor(x){this.x=x}*[Symbol.iterator](){yield* Object.entries(this.x)}}});
+ for(const f of ['business.js','enterprise.js','portal.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,'..',f),'utf8'),ctx,{filename:f});
+ const click=(key,value)=>handlers.click({target:{closest:sel=>sel==='['+key+']'?{dataset:{[key.slice(5)]:value}}:null}});
+ const submit=fields=>el('form').onsubmit({preventDefault(){},target:fields});
+ return {el,click,submit,ctx,storage};
+}
+test('portal scripts render all eight views with actual seeded metrics and no exceptions',()=>{const p=load();assert.equal(p.el('title').textContent,'Executive overview');for(const v of ['tasks','clients','relationships','automations','reminders','reporting','audit','overview']){p.click('data-view',v);assert.ok(p.el('content').innerHTML.length>50,v)}});
+test('portal action handlers create responsibility, reject self approval and persist after independent review',()=>{const p=load();p.click('data-view','tasks');p.click('data-action','newTask');p.submit({title:'Demo task',description:'Evidence',area:'Digital',owner:'Alex',assignedReviewer:'Jordan',priority:'High',due:'2026-12-31',recurring:'Yes'});let result=vm.runInContext('s.tasks.at(-1)',p.ctx);assert.equal(result.title,'Demo task');p.click('data-action','Submit:'+result.id);p.submit({actor:'Alex',note:'Evidence'});p.click('data-action','Approve:'+result.id);p.submit({actor:'Alex',note:'No'});assert.match(p.el('error').textContent,/independent/);p.submit({actor:'Jordan',note:'Yes'});assert.equal(vm.runInContext('s.tasks.at(-1).status',p.ctx),'Verified');assert.ok(JSON.parse(p.storage.get('taskflow-business-v3')).tasks.some(t=>t.title==='Demo task'&&t.status==='Verified'));});
+test('portal reminder workflow creates preview batch and shows zero eligible on rerun',()=>{const p=load();p.click('data-view','automations');p.click('data-action','run');p.submit({});assert.equal(p.el('title').textContent,'Communication center');assert.match(p.el('content').innerHTML,/Preview only/);p.click('data-action','run');assert.match(p.el('fields').innerHTML,/0 eligible/);});
