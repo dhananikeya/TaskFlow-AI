@@ -39,3 +39,9 @@ Owner: Keya Dhanani | Candidate v4 | December 18, 2026
 5. P2: Update editable SOP, all 25 BA artifacts, presenter script, editable 20-slide presentation, release bundle; use verified screenshots only.
 
 No real data, actual stakeholders, productivity gains or production readiness claimed.
+
+## Candidate v5 delta — 18 December 2026
+- Release management P1: implemented browser plan register, checkpoint and dependency rules, evidence, blocker handling, independent go/no-go, scan results, logs and export. Remaining: authenticated authorization, actual release integration, Workspace parity and real browser UAT.
+- Cross-register reporting P1: implemented source-labeled counts, exceptions and combined audit from both local stores. Remaining: common transactional record identity, migration, KPI series, durable coverage snapshots and production baselines.
+- Testing: 67/67 local checks pass (17 added; none of the earlier tests removed). Chromium launch remains blocked. Apps Script unchanged in this sprint.
+- Next priorities: browser and Workspace execution, expand manual-transfer AI BA workflows, relationship reassignment/actions, dependency links for recurring responsibilities, then full editable SOP/BA package and verified presentation.

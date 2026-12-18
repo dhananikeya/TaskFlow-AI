@@ -31,3 +31,19 @@ Record tester, version, timestamp, evidence link, actual result, pass/fail and d
 
 ## Acceptance gates
 No high-severity defects; evidence of safe reminder run; independent review rule verified; known limitations accepted by project owner. Production requires security, permission, data retention, transactional recovery and business owner sign-off.
+
+## Candidate v5 extension
+| ID | Acceptance criterion | Implementation | Evidence |
+|---|---|---|---|
+| R-01 | Valid release scope, target, rollback and independent approver | release.js create | release.test.js |
+| R-02 | Reject unknown, duplicate, self and circular dependencies | release.js dependencies/addTask/editTask | release.test.js |
+| R-03 | Require predecessor completion, linked verification and evidence | release.js taskIssues/taskAction | release.test.js |
+| R-04 | Require blocker resolution; reopen dependents first | release.js taskAction | release.test.js |
+| R-05 | Mandatory UAT, rollback, communication categories; readiness gate | release.js readiness/transition | release.test.js and portal-smoke.test.js |
+| R-06 | Independent go/no-go, rework and release evidence, locked state | release.js transition | release.test.js and portal-smoke.test.js |
+| R-07 | Dashboard and readiness exceptions reflect release state | release.js metrics/exceptions; portal.js | release.test.js |
+| P-01 | Read distinct local registers; unavailable and corrupt source clearly indicated | portfolio-report.js parseLegacy/build | portfolio-report.test.js |
+| P-02 | Combine source-labeled milestones and case/daily task counts, exceptions, audit without mutation | portfolio-report.js build | portfolio-report.test.js and portal-smoke.test.js |
+| P-03 | Historical cycle scoped, other registers stay independent | portfolio-report.js build | portfolio-report.test.js |
+
+Manual UAT additions: resolve seed release blocker; complete activities in order; refuse pre-readiness submission; refuse owner approval; independently approve and record release; verify log and export. Initialize studio and verify source-labeled report/exception/audit with separate counts. See tests/browser-uat.cjs and docs/release-management.md. These browser scenarios are not yet executed.

@@ -1,14 +1,15 @@
 'use strict';
-const B=Business,E=Enterprise,$=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const B=Business,E=Enterprise,R=Release,P=PortfolioReport,$=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const key='taskflow-business-v3';
 function initial(){
   const raw=B.seed(),now=B.today();
   raw.tasks=raw.tasks.map(t=>({...t,assignedReviewer:t.reviewer||'Taylor Morgan',description:'Maintain and review the approved operational responsibility.',priority:'Medium',created:now,recurring:true,history:[]}));
   raw.clients=raw.clients.map(c=>({...c,relationshipManager:c.owner==='Maya Chen'?'Jordan Lee':'Maya Chen',requirements:E.requirements[c.stage],completedRequirements:[],milestoneHistory:[],interactions:[],lastPreview:'',lastCommunication:'',nextFollowUp:''}));
-  return {...raw,runs:[]};
+  return {...raw,runs:[],releases:R.seed(now,B.areas)};
 }
 let s;try{s=JSON.parse(localStorage.getItem(key))||initial();if(!Array.isArray(s.tasks)||!Array.isArray(s.clients)||!Array.isArray(s.log)||!Array.isArray(s.audit))throw Error('Invalid state');}catch{s=initial()}
 s.runs=Array.isArray(s.runs)?s.runs:[];
+s.releases=Array.isArray(s.releases)?s.releases:R.seed(B.today(),B.areas);
 s.tasks=s.tasks.map(t=>({...t,assignedReviewer:t.assignedReviewer||t.reviewer||(t.owner==='Taylor Morgan'?'Maya Chen':'Taylor Morgan'),priority:t.priority||'Medium',description:t.description||'Maintain and review the approved operational responsibility.',recurring:t.recurring??true,history:E.parse(t.history)}));
 s.clients=s.clients.map(c=>({...c,relationshipManager:c.relationshipManager||c.owner,requirements:E.requirements[c.stage]||[],lastPreview:c.lastPreview||c.lastContact||'',lastCommunication:c.lastCommunication||'',milestoneHistory:E.parse(c.milestoneHistory),interactions:E.parse(c.interactions)}));
 let view='overview',filter='',search='',cycle=B.cycleOf(B.today()),handler=null;
@@ -29,6 +30,7 @@ $('cancel').onclick=()=>$('dialog').close();
 const navigation={
  overview:['Executive overview','Monitor shared operational workloads and client delivery.','Portfolio snapshot','Measures are calculated from fictional records.'],
  tasks:['Responsibility library','Create, assign, submit and independently review responsibilities.','Responsibility register','Choose a review cycle to inspect current or historical records.'],
+ releases:['Release management','Plan readiness activities, dependencies and independent go/no-go decisions.','Release register','Track release plans and evidence; approvals gate closure.'],
  clients:['Client onboarding','Manage milestone checklists and resolve blockers.','Onboarding pipeline','Advance only after completing all required criteria.'],
  relationships:['Relationship management','Record interactions, concerns, commitments and follow-up dates.','Relationship register','Actual interaction records are separate from reminder previews.'],
  automations:['Workflow automation center','Execute deterministic workflows and inspect their outputs.','Workflow register','Manual demo executions; scheduled runs require authorized Workspace setup.'],
@@ -40,7 +42,8 @@ const workflows=[
  ['roll','Semiannual review cycle','Authorized manual cycle close','Twice yearly','Source responsibilities → next cycle → eligibility and duplicate check → reset evidence → preserve history'],
  ['run','Weekly client reminders','Eligible reminder date','Weekly','Active clients → due date check → exclude activated and duplicates → approved preview → next date +7 days'],
  ['scan','Exception and deadline scan','Manual controls check','Daily proposed','Open records → overdue, missing owners, blocked, approval and follow-up flags → exception register'],
- ['report','Management report','Manual report request','Weekly proposed','Current cycle and client register → calculate KPIs → record report snapshot']
+ ['report','Management report','Manual report request','Weekly proposed','Enterprise and saved operations registers → calculate KPIs → record report snapshot'],
+ ['releaseScan','Release readiness scan','Manual readiness check','Before release','Release plan → check required checkpoints, dependencies and evidence → report exceptions']
 ];
 const show=(next)=>{view=next;search='';filter='';render()};
 const getTask=id=>s.tasks.find(t=>t.id===id),getClient=id=>s.clients.find(c=>c.id===id);
@@ -52,22 +55,28 @@ function render(){
   $('detail').hidden=true;
   const [title,subtitle,section,sub]=navigation[view];
   $('title').textContent=title;$('subtitle').textContent=subtitle;$('sectionTitle').textContent=section;$('sectionSubtitle').textContent=sub;$('kicker').textContent='OPERATIONS WORKSPACE';
-  const date=now(),m=E.metrics(s,date,cycle),currentCycle=[...new Set(s.tasks.map(t=>t.cycle))].sort().at(-1),historical=cycle!==currentCycle,percent=n=>n===null?'—':n+'%';
+  const date=now(),m=E.metrics(s,date,cycle),rm=R.metrics(s.releases,date,s.tasks),portfolio=reportSnapshot(),currentCycle=[...new Set(s.tasks.map(t=>t.cycle))].sort().at(-1),historical=cycle!==currentCycle,percent=n=>n===null?'—':n+'%';
   const searchBox='<input id="search" aria-label="Search" placeholder="Search name, owner or ID" value="'+esc(search)+'">';
   const select=(id,options,cur)=>'<select id="'+id+'" aria-label="'+id+'">'+options.map(v=>'<option'+(v===cur?' selected':'')+'>'+esc(v)+'</option>').join('')+'</select>';
   const match=r=>JSON.stringify(r).toLowerCase().includes(search.toLowerCase());
   const cycleFilter=select('cycle',[...new Set([...s.tasks.map(t=>t.cycle),cycle])].sort(),cycle);
   let stats=[],out='',actions='',filters='';
   if(view==='overview'){
-    stats=[['Responsibilities',m.total],['Open responsibilities',m.open],['Review completion',percent(m.reviewRate)],['Active onboarding',m.active],['Activated clients',m.activated],['Blocked clients',m.blockedClients],['Overdue tasks',m.overdue],['Preview messages',m.previews]];
+    stats=[['Responsibilities',m.total],['Open responsibilities',m.open],['Review completion',percent(m.reviewRate)],['Active onboarding',m.active],['Activated clients',m.activated],['Blocked clients',m.blockedClients],['Overdue tasks',m.overdue],['Preview messages',m.previews],['Open releases',rm.total-rm.released],['Release approvals',rm.review]];
     filters=cycleFilter;
-    out='<div class="summary-grid"><article><h3>Responsibility workflow</h3><div class="progress"><span style="width:'+Number(m.reviewRate||0)+'%"></span></div><p>'+m.verified+' of '+m.total+' verified · '+m.review+' awaiting approval</p>'+action('Open library','go:tasks')+'</article><article><h3>Client onboarding</h3><div class="progress"><span style="width:'+Number(m.clientRate||0)+'%"></span></div><p>'+m.activated+' of '+m.clientTotal+' activated · '+m.outstanding+' outstanding criteria</p>'+action('Open pipeline','go:clients')+'</article></div><h3>Open exceptions</h3>'+flagTable(E.controls({...s,tasks:s.tasks.filter(t=>t.cycle===cycle)},date).slice(0,8))+'<h3>Recent activity</h3>'+table(['Event','Record','Details'],s.audit.slice(0,5).map(a=>[esc(a.event),esc(a.id),esc(a.detail)]));
+    out='<div class="summary-grid"><article><h3>Responsibility workflow</h3><div class="progress"><span style="width:'+Number(m.reviewRate||0)+'%"></span></div><p>'+m.verified+' of '+m.total+' verified · '+m.review+' awaiting approval</p>'+action('Open library','go:tasks')+'</article><article><h3>Client onboarding</h3><div class="progress"><span style="width:'+Number(m.clientRate||0)+'%"></span></div><p>'+m.activated+' of '+m.clientTotal+' activated · '+m.outstanding+' outstanding criteria</p>'+action('Open pipeline','go:clients')+'</article><article><h3>Release readiness</h3><p>'+rm.ready+' release(s) ready · '+rm.blocked+' blocked · '+rm.review+' pending approval</p>'+action('Open releases','go:releases')+'</article></div><h3>Open exceptions</h3>'+flagTable(portfolio.flags.slice(0,8))+'<h3>Recent activity</h3>'+table(['Event','Record','Details'],s.audit.slice(0,5).map(a=>[esc(a.event),esc(a.id),esc(a.detail)]));
   }
   if(view==='tasks'){
     stats=[['Responsibilities',m.total],['Verified',m.verified],['Awaiting approval',m.review],['Overdue',m.overdue],['Blocked',m.blockedTasks]];
     filters=searchBox+cycleFilter+select('filter',['All areas',...B.areas],filter||'All areas');
     actions=action('Start next cycle','roll',true)+(historical?'':action('+ Add responsibility','newTask'));
     out=(historical?'<p class="notice">Historical cycle · records are read-only. Rerun rollover to check duplicate prevention.</p>':'')+table(['Responsibility','Owner / reviewer','Priority / due','Status','Actions'],s.tasks.filter(t=>t.cycle===cycle&&match(t)&&(!filter||filter==='All areas'||t.area===filter)).map(t=>['<strong>'+esc(t.title)+'</strong><small>'+esc(t.id)+' · '+esc(t.area)+'</small>',esc(t.owner)+'<br><small>'+esc(t.assignedReviewer)+'</small>',esc(t.priority)+'<br><small>'+esc(t.due)+'</small>',badge(t.status,t.status==='Verified'?'good':t.status==='Blocked'||t.due<date?'bad':'warn'),action('Details','task:'+t.id,true)]));
+  }
+  if(view==='releases'){
+    stats=[['Release plans',rm.total],['Ready for review',rm.ready],['Pending approval',rm.review],['Approved',rm.approved],['Released',rm.released],['Blocked',rm.blocked],['Overdue',rm.overdue]];
+    filters=searchBox+select('filter',['All statuses','Planning','Awaiting approval','Approved','Released'],filter||'All statuses');
+    actions=action('+ New release plan','newRelease');
+    out=table(['Release plan','Owner / approver','Target','Readiness','Stage','Actions'],s.releases.filter(p=>match(p)&&(!filter||filter==='All statuses'||p.status===filter)).map(p=>{const ready=R.readiness(p,s.tasks);return ['<strong>'+esc(p.title)+'</strong><small>'+esc(p.id)+' · '+esc(p.area)+'</small>',esc(p.owner)+'<br><small>'+esc(p.reviewer)+'</small>',esc(p.target),badge(ready.ready?'Ready':ready.complete+'/'+ready.total+' complete',ready.ready?'good':'warn'),badge(p.status,p.status==='Released'?'good':'warn'),action('Details','release:'+p.id,true)]}));
   }
   if(view==='clients'){
     stats=[['Total clients',m.clientTotal],['Active',m.active],['Activated',m.activated],['Blocked',m.blockedClients],['Documentation',m.waitingDocumentation],['Overdue',m.overdueClients]];
@@ -81,7 +90,7 @@ function render(){
     out=table(['Client','Relationship manager','Last interaction','Next follow-up','Actions'],s.clients.filter(match).map(c=>[esc(c.name),esc(c.relationshipManager),esc(c.lastCommunication||'—'),esc(c.nextFollowUp||'—'),action('History','relationship:'+c.id,true)+' '+action('Record interaction','interaction:'+c.id)]));
   }
   if(view==='automations'){
-    stats=[['Available workflows',workflows.length],['Recorded executions',s.runs.length],['Preview messages',m.previews],['Active exceptions',m.exceptions]];
+    stats=[['Available workflows',workflows.length],['Recorded executions',s.runs.length],['Preview messages',m.previews],['Active exceptions',portfolio.flags.length]];
     filters=cycleFilter;
     out='<div class="workflow-grid">'+workflows.map(([op,name,trigger,cadence,flow])=>{const last=s.runs.find(r=>r.workflow===op);return '<article class="workflow-card"><h3>'+esc(name)+'</h3><p><b>Trigger:</b> '+esc(trigger)+' · '+esc(cadence)+'</p><div class="flowline">'+flow.split(' → ').map(t=>'<span>'+esc(t)+'</span>').join('<b aria-hidden="true">→</b>')+'</div><p><b>Last execution:</b> '+esc(last?last.executed.replace('T',' ').slice(0,19)+' UTC':'Not run')+'</p><p>'+esc(last?last.summary+(last.exceptions?' · '+last.exceptions:''):'No execution results yet.')+'</p><p>Next: '+esc(op==='run'?'Weekly after Workspace trigger installation':op==='roll'?'Next approved cycle':'Manual run; proposed schedule not installed')+'</p>'+action('Run automation',op)+'</article>'}).join('')+'</div><h3>Execution history</h3>'+table(['Workflow','Executed (UTC)','Result','Output / exceptions'],s.runs.map(r=>[esc(r.workflow),esc(r.executed),esc(r.result),esc(r.summary)+'<br><small>'+esc(r.exceptions)+'</small>']));
   }
@@ -91,18 +100,30 @@ function render(){
     out=table(['Schedule / execution','Recipient / owner','Message','Status / next'],s.log.slice().reverse().map(r=>[esc(r.scheduledFor)+'<br><small>'+esc(r.date)+'</small>',esc(r.to)+'<br><small>'+esc(r.owner||'')+'</small>','<strong>'+esc(r.subject)+'</strong><div class="message">'+esc(r.body)+'</div>',badge(r.status,'warn')+'<br><small>'+esc(r.nextScheduled||'—')+'</small>']));
   }
   if(view==='reporting'){
-    stats=[['Review completion',percent(m.reviewRate)],['Onboarding completion',percent(m.clientRate)],['Outstanding criteria',m.outstanding],['Average activation days',m.avgDays],['Duplicate preview rate',percent(m.duplicateRate)],['Open exceptions',m.exceptions]];
+    stats=[['Review completion',percent(m.reviewRate)],['Onboarding completion',percent(m.clientRate)],['Outstanding criteria',m.outstanding],['Average activation days',m.avgDays],['Duplicate preview rate',percent(m.duplicateRate)],['Open exceptions',portfolio.flags.length]];
     filters=cycleFilter;actions=action('Generate report','report');
-    out='<div class="summary-grid"><article><h3>Responsibilities by business function</h3>'+breakdown(m.byArea,m.total)+'</article><article><h3>Responsibilities by owner</h3>'+breakdown(m.byOwner,m.total)+'</article></div><h3>Exception register</h3>'+flagTable(E.controls({...s,tasks:s.tasks.filter(t=>t.cycle===cycle)},date))+'<p>Manual processing time, verified productivity gains and production baselines are not yet measured.</p>';
+    out='<h3>Cross-register workload</h3><p>Separate entity counts, not a deduplicated total. Linked release activities are not added to the responsibility count.</p>'+(portfolio.legacyAvailable?'<p>Operations studio register included from this browser.</p>':'<p class="notice">'+esc(portfolio.legacyReason)+' <a href="operations.html">Open operations studio</a>.</p>')+table(['Register','Total','Open','Completed','Blocked','Overdue','Scope'],portfolio.rows.map(r=>[esc(r.register),esc(r.total),esc(r.open),esc(r.completed),esc(r.blocked),esc(r.overdue),esc(r.coverage)]))+'<div class="summary-grid"><article><h3>Responsibilities by business function</h3>'+breakdown(m.byArea,m.total)+'</article><article><h3>Responsibilities by owner</h3>'+breakdown(m.byOwner,m.total)+'</article></div><h3>Combined exception register</h3>'+table(['Register','Record','Exception','Responsible owner','Required action'],portfolio.flags.map(f=>[esc(f.source),esc(f.id),badge(f.kind,'warn'),esc(f.owner),esc(f.detail)]))+'<p>Manual processing time, verified productivity gains and production baselines are not yet measured.</p>';
   }
   if(view==='audit'){
-    stats=[['Recorded changes',s.audit.length],['Total historic responsibilities',s.tasks.length],['Clients',m.clientTotal],['Runs',s.runs.length]];
-    out=table(['Timestamp UTC','Event','Record','Details'],s.audit.map(a=>[esc(a.at.replace('T',' ').slice(0,19)),esc(a.event),esc(a.id),esc(a.detail)]));
+    stats=[['Recorded changes',portfolio.audit.length],['Total historic responsibilities',s.tasks.length],['Clients',m.clientTotal],['Runs',s.runs.length]];
+    out=table(['Timestamp UTC','Register','Event','Record','Details'],portfolio.audit.map(a=>[esc(String(a.at).replace('T',' ').slice(0,19)),esc(a.source),esc(a.event),esc(a.id),esc(a.detail)]));
   }
   $('metrics').innerHTML=stats.map(([k,v])=>metric(k,v)).join('');$('mainActions').innerHTML=actions;$('filters').innerHTML=filters;$('content').innerHTML=out;
   if($('search'))$('search').oninput=e=>{search=e.target.value;const pos=e.target.selectionStart;render();$('search').focus();$('search').setSelectionRange(pos,pos)};
   if($('filter'))$('filter').onchange=e=>{filter=e.target.value;render()};
   if($('cycle'))$('cycle').onchange=e=>{cycle=e.target.value;render()};
+}
+function reportSnapshot(){let raw=null;try{raw=localStorage.getItem('taskflow-v1')}catch{}return P.build(s,raw,now(),cycle,{Enterprise:E,Release:R,TaskFlow,Workflow})}
+const getRelease=rid=>s.releases.find(p=>p.id===rid);
+function updateRelease(rid,fn,event){const i=s.releases.findIndex(p=>p.id===rid);if(i<0)throw Error('Unknown release plan');const n=fn(s.releases[i]);s.releases[i]=n;const h=n.history.at(-1);record(event,rid,h.action+' · '+h.actor+' · '+h.note)}
+function releaseForm(){return input('title','Release title')+area('description','Release scope')+list('area','Business area',B.areas,'Digital')+input('owner','Release owner')+input('reviewer','Independent approver','Taylor Morgan')+input('target','Release target',B.day(now(),14),'date')+area('rollback','Rollback plan')}
+function releaseTaskForm(p,t={}){const deps=p.tasks.filter(x=>x.id!==t.id);return input('title','Activity title',t.title)+list('category','Readiness checkpoint',R.categories,t.category||'Requirements')+input('owner','Activity owner',t.owner||p.owner)+input('due','Due date',t.due||p.target,'date')+list('responsibilityId','Linked responsibility ID (optional)',['None',...s.tasks.map(x=>x.id)],t.responsibilityId||'None')+'<h3>Dependencies</h3>'+(deps.length?deps.map((x,i)=>'<label class="check"><input type="checkbox" name="dep'+i+'" '+((t.dependencies||[]).includes(x.id)?'checked':'')+'> '+esc(x.title)+' ('+esc(x.id)+')</label>').join(''):'<p>No prior release activities.</p>')}
+function activityInput(p,t,f){return {...f,responsibilityId:f.responsibilityId==='None'?'':f.responsibilityId,dependencies:p.tasks.filter(x=>x.id!==t?.id).filter((x,i)=>f['dep'+i]).map(x=>x.id)}}
+function releaseDetail(p){
+ const r=R.readiness(p,s.tasks),planning=p.status==='Planning';
+ const controls=planning?action('+ Add activity','newReleaseTask:'+p.id)+action('Submit readiness','releaseSubmit:'+p.id,true):p.status==='Awaiting approval'?action('Approve release','releaseApprove:'+p.id)+action('Return for rework','releaseReject:'+p.id,true):p.status==='Approved'?action('Record release','releaseRelease:'+p.id)+action('Return for rework','releaseReject:'+p.id,true):'';
+ const rows=p.tasks.map(t=>{const issues=R.taskIssues(p,t,s.tasks),links=planning?(t.status==='Open'?action('Edit','editReleaseTask:'+p.id+':'+t.id,true)+action('Complete','releaseTaskComplete:'+p.id+':'+t.id)+action('Block','releaseTaskBlock:'+p.id+':'+t.id,true):t.status==='Blocked'?action('Resolve','releaseTaskResolve:'+p.id+':'+t.id):action('Reopen','releaseTaskReopen:'+p.id+':'+t.id,true)):'';return ['<strong>'+esc(t.title)+'</strong><small>'+esc(t.category)+' · '+esc(t.id)+'</small>',esc(t.owner)+'<br><small>'+esc(t.due)+'</small>',esc(t.dependencies.map(d=>p.tasks.find(x=>x.id===d)?.title||d).join('; ')||'None')+'<br><small>'+esc(t.responsibilityId||'No linked responsibility')+'</small>',badge(t.status,t.status==='Complete'?'good':t.status==='Blocked'?'bad':'warn')+'<br><small>'+esc(t.evidence||t.blocker||issues.join('; ')||'Awaiting action')+'</small>',links]});
+ detail('<div class="sectionhead"><div><h2>'+esc(p.title)+'</h2><p>'+esc(p.id)+' · '+esc(p.status)+'</p></div><div class="tools">'+controls+'</div></div><p>'+esc(p.description)+'</p><p>Owner: '+esc(p.owner)+' · Approver: '+esc(p.reviewer)+' · Target: '+esc(p.target)+'</p><h3>Rollback plan</h3><pre>'+esc(p.rollback)+'</pre><h3>Readiness gate</h3>'+badge(r.ready?'All criteria satisfied':r.issues.length+' outstanding checks',r.ready?'good':'warn')+(r.issues.length?'<ul>'+r.issues.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+'<h3>Release activities</h3>'+table(['Activity','Owner / due','Dependencies / linked record','Status / evidence','Actions'],rows)+'<h3>Decision history</h3>'+table(['Date','Action','Actor','Record','Evidence / decision'],p.history.map(h=>[esc(h.date),esc(h.action),esc(h.actor),esc(h.recordId),esc(h.note)])));
 }
 function flagTable(flags){return table(['Record','Exception','Responsible owner','Required action / date'],flags.map(f=>[esc(f.id),badge(f.kind,'warn'),esc(f.owner),esc(f.detail)]))}
 function breakdown(count,total){return Object.entries(count).map(([k,v])=>'<div class="bar-row"><span>'+esc(k)+'</span><b>'+v+'</b><div class="progress"><span style="width:'+Math.round(v/(total||1)*100)+'%"></span></div></div>').join('')}
@@ -116,10 +137,16 @@ function taskDetail(t){
 document.addEventListener('click',e=>{
  const tab=e.target.closest('[data-view]');if(tab){show(tab.dataset.view);return}
  const btn=e.target.closest('[data-action]');if(!btn)return;
- const [op,rid]=btn.dataset.action.split(':');
+ const [op,rid,tid]=btn.dataset.action.split(':');
  try{
   if(op==='go')return show(rid);
   if(op==='stage'){filter=rid;render();return}
+  if(op==='release')return releaseDetail(getRelease(rid));
+  if(op==='newRelease')dialog('New release plan',releaseForm(),f=>{const p=R.create(f,id('REL'),now(),B.areas);s.releases.push(p);record('Release created',p.id,p.title)});
+  if(op==='newReleaseTask'||op==='editReleaseTask'){const p=getRelease(rid),t=tid?p.tasks.find(x=>x.id===tid):undefined;dialog(t?'Edit release activity':'Add release activity',releaseTaskForm(p,t),f=>updateRelease(rid,x=>t?R.editTask(x,tid,activityInput(x,t,f),now(),s.tasks):R.addTask(x,activityInput(x,null,f),id('RT'),now(),s.tasks),'Release activity updated'))}
+  if(['releaseTaskComplete','releaseTaskBlock','releaseTaskResolve','releaseTaskReopen'].includes(op)){const t=getRelease(rid).tasks.find(x=>x.id===tid),a=op.slice('releaseTask'.length);dialog(a+' activity',input('actor','Activity owner',t.owner)+area('note','Evidence or decision'),f=>updateRelease(rid,x=>R.taskAction(x,tid,a,f,now(),s.tasks),'Release activity '+a))}
+  if(['releaseSubmit','releaseApprove','releaseReject','releaseRelease'].includes(op)){const p=getRelease(rid),a=op.slice('release'.length);dialog(a+' release',input('actor',a==='Approve'||a==='Reject'?'Independent approver':'Release owner',a==='Approve'||a==='Reject'?p.reviewer:p.owner)+area('note','Evidence or decision'),f=>updateRelease(rid,x=>R.transition(x,a,f,now(),s.tasks),'Release '+a))}
+  if(op==='releaseScan')dialog('Run release readiness scan','<p>Evaluate required checkpoints, evidence and dependencies for open releases.</p>',()=>{const open=s.releases.filter(p=>p.status!=='Released'),r=open.map(p=>({p,...R.readiness(p,s.tasks)}));runLog('releaseScan',r.filter(x=>x.ready).length+' ready · '+r.filter(x=>!x.ready).length+' not ready',r.flatMap(x=>x.issues.map(error=>({id:x.p.id,error}))));view='releases'});
   if(op==='task')return taskDetail(getTask(rid));
   if(op==='newTask')dialog('Add responsibility',taskForm(),f=>{if(cycle!==[...new Set(s.tasks.map(t=>t.cycle))].sort().at(-1))throw Error('Historical cycle is read-only');const t=E.taskFields(B.makeTask({...f,cycle},id('R')+'@'+cycle,now()),f,now());s.tasks.push(t);record('Responsibility created',t.id,t.title)});
   if(op==='editTask'){const t=getTask(rid);dialog('Edit responsibility',taskForm(t),f=>updateTask(rid,x=>({...E.taskFields(x,f,now()),area:B.areas.includes(f.area)?f.area:x.area}),'Responsibility updated'))}
@@ -132,10 +159,10 @@ document.addEventListener('click',e=>{
   if(op==='relationship'){const c=getClient(rid);detail('<h2>'+esc(c.name)+'</h2><p>'+esc(c.relationshipManager)+' · '+esc(c.stage)+'</p>'+table(['Date','Type','Owner','Notes','Follow-up'],c.interactions.map(x=>[esc(x.date),esc(x.kind),esc(x.actor),esc(x.note),esc(x.nextFollowUp)])))}
   if(op==='interaction'){const c=getClient(rid);dialog('Record client interaction',input('actor','Relationship manager',c.relationshipManager)+list('kind','Interaction type',['Call','Meeting','Concern','Escalation','Handoff','Follow-up'])+area('note','Interaction notes / commitments')+input('nextFollowUp','Next follow-up',B.day(now(),7),'date',false),f=>updateClient(rid,x=>E.interaction(x,f,now()),'Relationship interaction recorded'))}
   if(op==='run'){const r=E.reminderPreview(s.clients,s.log,now());dialog('Run weekly reminder preview','<p>'+r.batch.length+' eligible clients. No messages will be sent. Preview dates and next reminders are updated only for valid records.</p>',()=>{const r=E.reminderPreview(s.clients,s.log,now());s.clients=r.clients;s.log=r.log;runLog('run',r.batch.length+' preview(s) generated · '+r.skipped+' duplicate(s) skipped',r.errors);view='reminders'})}
-  if(op==='scan')dialog('Run exception scan','<p>Inspect open records for overdue tasks, missing ownership, blockers and upcoming follow-up obligations.</p>',()=>{const flags=E.controls(s,now());runLog('scan',flags.length+' outstanding control flags');view='reporting'});
-  if(op==='report')dialog('Generate management report','<p>Calculate and record a snapshot of current cycle and onboarding performance.</p>',()=>{const m=E.metrics(s,now(),cycle);runLog('report',cycle+': '+m.verified+'/'+m.total+' verified; '+m.activated+'/'+m.clientTotal+' activated; '+m.exceptions+' exceptions.');view='reporting'});
+  if(op==='scan')dialog('Run exception scan','<p>Inspect open records for overdue tasks, missing ownership, blockers and upcoming follow-up obligations.</p>',()=>{const flags=reportSnapshot().flags;runLog('scan',flags.length+' outstanding control flags');view='reporting'});
+  if(op==='report')dialog('Generate management report','<p>Calculate and record a snapshot of current cycle and onboarding performance.</p>',()=>{const p=reportSnapshot();runLog('report',p.cycle+': '+p.rows.map(r=>r.register+' '+r.completed+'/'+r.total+' completed').join('; ')+'; '+p.flags.length+' exceptions.'+(p.legacyAvailable?'':' Operations studio data unavailable.'));view='reporting'});
  }catch(err){toast(err.message)}
 });
 $('reset').onclick=()=>dialog('Reset enterprise demo','<p>Replace local enterprise sample records and clear their history. The original operations studio is unaffected.</p>',()=>{s=initial();cycle=B.cycleOf(now());filter='';search='';view='overview'});
-$('export').onclick=()=>{const rows=view==='tasks'?s.tasks.filter(t=>t.cycle===cycle):['clients','relationships'].includes(view)?s.clients:view==='reminders'?s.log:view==='automations'?s.runs:view==='audit'?s.audit:view==='reporting'?E.controls(s,now()):[E.metrics(s,now(),cycle)];const flat=rows.map(r=>Object.fromEntries(Object.entries(r).map(([k,v])=>[k,v&&typeof v==='object'?JSON.stringify(v):v])));const cols=[...new Set(flat.flatMap(r=>Object.keys(r)))];const normalized=flat.map(r=>Object.fromEntries(cols.map(k=>[k,r[k]??''])));const url=URL.createObjectURL(new Blob([B.csv(normalized)],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='taskflow-'+view+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+$('export').onclick=()=>{const rows=view==='tasks'?s.tasks.filter(t=>t.cycle===cycle):['clients','relationships'].includes(view)?s.clients:view==='reminders'?s.log:view==='automations'?s.runs:view==='audit'?reportSnapshot().audit:view==='releases'?s.releases:view==='reporting'?[...reportSnapshot().rows.map(r=>({type:'Metric',...r})),...reportSnapshot().flags.map(f=>({type:'Exception',...f}))]:[E.metrics(s,now(),cycle)];const flat=rows.map(r=>Object.fromEntries(Object.entries(r).map(([k,v])=>[k,v&&typeof v==='object'?JSON.stringify(v):v])));const cols=[...new Set(flat.flatMap(r=>Object.keys(r)))];const normalized=flat.map(r=>Object.fromEntries(cols.map(k=>[k,r[k]??''])));const url=URL.createObjectURL(new Blob([B.csv(normalized)],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='taskflow-'+view+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 render();

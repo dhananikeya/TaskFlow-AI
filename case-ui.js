@@ -12,6 +12,8 @@ cs[2]=W.transition(W.transition(W.transition(cs[2],'Assign',{actor:'Alex'},date)
 cs[3]=W.transition(cs[3],'Assign',{actor:'Maya'},date);
 return cs;}
 if(!Array.isArray(state.cases))state.cases=seedCases();
+// Persist initial valid register so the enterprise reporting view can read it without a user mutation.
+try{const raw=localStorage.getItem('taskflow-v1');if(raw===null||(!Array.isArray(JSON.parse(raw).cases)&&Array.isArray(JSON.parse(raw).tasks)&&Array.isArray(JSON.parse(raw).events)))localStorage.setItem('taskflow-v1',JSON.stringify(state));}catch{/* Do not overwrite an unreadable prior register. */}
 let activeCase=null;
 function stat(label,value,caption){const e=el('div',undefined,'metric '+(label==='Blocked'||label==='SLA overdue'?'metric-alert':label==='Awaiting review'?'metric-review':''));e.append(el('span',label),el('strong',value),el('small',caption));return e;}
 window.renderCases=function(){
