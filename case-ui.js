@@ -13,11 +13,11 @@ cs[3]=W.transition(cs[3],'Assign',{actor:'Maya'},date);
 return cs;}
 if(!Array.isArray(state.cases))state.cases=seedCases();
 let activeCase=null;
-function stat(label,value,caption){const e=el('div',undefined,'metric');e.append(el('span',label),el('strong',value),el('small',caption));return e;}
+function stat(label,value,caption){const e=el('div',undefined,'metric '+(label==='Blocked'||label==='SLA overdue'?'metric-alert':label==='Awaiting review'?'metric-review':''));e.append(el('span',label),el('strong',value),el('small',caption));return e;}
 window.renderCases=function(){
 const cases=state.cases,date=dateNow(),m=W.caseMetrics(cases,date);
 $('caseMetrics').replaceChildren(stat('Open requests',m.open,'Active lifecycle'),stat('Awaiting review',m.review,'Independent decision'),stat('Blocked',m.blocked,'Needs resolution'),stat('SLA overdue',m.breached,'Calendar day target'));
-const stages=['Intake','Assigned','In progress','Blocked','Review','Closed'];$('stageBar').replaceChildren(...stages.map(stage=>{const a=el('div',undefined,'stage');a.append(el('strong',String(cases.filter(c=>c.stage===stage).length)),el('span',stage));return a;}));
+const stages=['Intake','Assigned','In progress','Blocked','Review','Closed'];$('stageBar').replaceChildren(...stages.map(stage=>{const a=el('button',undefined,'stage '+stage.toLowerCase().replaceAll(' ','-'));const isActive=$('caseFilter').value===stage;a.classList.toggle('stage-selected',isActive);a.setAttribute('aria-pressed',String(isActive));a.append(el('strong',String(cases.filter(c=>c.stage===stage).length)),el('span',stage));a.onclick=()=>{$('caseFilter').value=isActive?'All stages':stage;render();};return a;}));
 const q=$('caseSearch').value.toLowerCase(),filter=$('caseFilter').value,list=cases.filter(c=>(filter==='All stages'||filter===c.stage)&&[c.id,c.title,c.team,c.owner].join(' ').toLowerCase().includes(q)).sort((a,b)=>Number(W.breach(b,date))-Number(W.breach(a,date))||a.due.localeCompare(b.due));
 $('caseRows').replaceChildren();for(const c of list){const tr=el('tr'),name=el('td',c.title),group=el('td',c.team),stage=el('td'),due=el('td',c.due,W.breach(c,date)?'late':'');name.append(el('small',c.id+' · '+c.category));group.append(el('small',c.owner||'Unassigned'));stage.append(el('span',c.stage,'pill '+c.stage.toLowerCase().replaceAll(' ','-')));if(W.breach(c,date))due.append(el('small','SLA missed'));const td=el('td'),view=el('button','Open','secondary');view.onclick=()=>openCase(c.id);td.append(view);tr.append(name,group,stage,due,td);$('caseRows').append(tr);}
 if(!list.length){const tr=el('tr'),td=el('td','No matching requests.');td.colSpan=5;tr.append(td);$('caseRows').append(tr);}
