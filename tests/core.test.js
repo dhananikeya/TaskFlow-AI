@@ -1,0 +1,16 @@
+const test=require('node:test'), assert=require('node:assert/strict'), C=require('../core');
+const base={id:'TF-1',title:'Review access request',owner:'',due:'2026-12-17',status:'Blocked',priority:'High',blocker:''};
+const notes='Alex completed the review.';
+const valid={tasks:[{existing_id:'TF-1',title:'Review access request',owner:'Alex',due:'',status:'Done',priority:'Medium',blocker:'',evidence:notes}],summary:'Review completed.',open_questions:[]};
+test('overdue excludes completed work',()=>{assert.equal(C.metrics([base,{...base,status:'Done'}],'2026-12-18').overdue,1);});
+test('controls flag missing owner, overdue, blocked and missing details',()=>assert.equal(C.exceptions([base],'2026-12-18').length,4));
+test('closed tasks do not create exceptions',()=>assert.deepEqual(C.exceptions([{...base,status:'Done'}]),[]));
+test('schema accepts grounded response',()=>assert.deepEqual(C.parseResponse(JSON.stringify(valid),notes,[base]),valid));
+test('rejects fabricated evidence',()=>assert.throws(()=>C.parseResponse(JSON.stringify(valid),'Different notes',[base]),/evidence/));
+test('rejects unknown IDs',()=>assert.throws(()=>C.parseResponse(JSON.stringify(valid),notes,[]),/unknown/));
+test('rejects duplicate update IDs',()=>assert.throws(()=>C.parseResponse(JSON.stringify({...valid,tasks:[valid.tasks[0],valid.tasks[0]]}),notes,[base]),/repeated/));
+test('rejects impossible date',()=>assert.throws(()=>C.parseResponse(JSON.stringify({...valid,tasks:[{...valid.tasks[0],due:'2026-02-30'}]}),notes,[base]),/invalid/));
+test('rejects unsupported status',()=>assert.throws(()=>C.parseResponse(JSON.stringify({...valid,tasks:[{...valid.tasks[0],status:'Maybe'}]}),notes,[base]),/invalid/));
+test('CSV escapes quotes and formula prefixes',()=>assert.ok(C.csv([{...base,title:'=HYPERLINK("x")'}]).includes("'=HYPERLINK")));
+test('comparison reports missing dates without falsely claiming accuracy',()=>assert.equal(C.evaluate(JSON.stringify(valid),notes,[base]).dateCoverage,0));
+test('model prompts include untrusted data and expected schema',()=>{for(const name of ['Claude','Gemini'])assert.ok(C.buildPrompt(name,notes,[base]).includes('DATA JSON:'));});

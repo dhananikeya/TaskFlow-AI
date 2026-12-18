@@ -1,0 +1,16 @@
+const test=require('node:test'),assert=require('node:assert/strict'),W=require('../workflow');
+const date='2026-12-18';
+const fixture=()=>W.createCase({category:'Reporting discrepancy',title:'Reconcile totals',source:'Synthetic input'},'REQ-1',date);
+const assign=()=>W.transition(fixture(),'Assign',{actor:'Alex'},date);
+const start=()=>W.transition(assign(),'Start',{},date);
+const review=()=>W.transition(start(),'Submit for review',{note:'Difference reconciled; check recorded.'},date);
+test('routes request to corresponding team and calendar-day SLA',()=>{const c=fixture();assert.equal(c.team,'Data & Reporting Operations');assert.equal(c.due,'2026-12-20');assert.equal(c.stage,'Intake');});
+test('requires source and supported category',()=>assert.throws(()=>W.createCase({category:'Unknown'},'REQ-X',date)));
+test('requires owner and disallows skipping lifecycle',()=>{assert.throws(()=>W.transition(fixture(),'Assign',{},date));assert.throws(()=>W.transition(fixture(),'Start',{},date));});
+test('blocking and resumption require evidence',()=>{const c=start();assert.throws(()=>W.transition(c,'Block',{},date));const blocked=W.transition(c,'Block',{note:'Waiting on file'},date);assert.throws(()=>W.transition(blocked,'Resume',{},date));assert.equal(W.transition(blocked,'Resume',{note:'File received'},date).stage,'In progress');});
+test('review requires resolution evidence',()=>assert.throws(()=>W.transition(start(),'Submit for review',{},date)));
+test('reporter cannot close own request',()=>assert.throws(()=>W.transition(review(),'Approve and close',{actor:' alex ',note:'Verified'},date),/independent/));
+test('independent reviewer can close and preserves workflow history',()=>{const c=W.transition(review(),'Approve and close',{actor:'Maya',note:'Verified'},date);assert.equal(c.stage,'Closed');assert.equal(c.history.length,5);assert.equal(c.reviewer,'Maya');assert.equal(W.breach(c,'2026-12-30'),false);});
+test('review rejection records and returns case for rework',()=>assert.equal(W.transition(review(),'Return for rework',{actor:'Maya',note:'Incomplete evidence'},date).stage,'In progress'));
+test('SLA breach and missing assignment trigger exceptions',()=>assert.deepEqual(W.exceptions([fixture()],'2026-12-21').map(x=>x.control),['SLA overdue','Unassigned case']));
+test('closed cases cannot be modified through the lifecycle',()=>{const c=W.transition(review(),'Approve and close',{actor:'Maya',note:'Verified'},date);assert.throws(()=>W.transition(c,'Start',{},date));});
