@@ -10,7 +10,7 @@ A business-analysis portfolio prototype for teams that need a reliable daily vie
 
 - **[Guided demo walkthrough](docs/demo-walkthrough.md)** — a two-minute walkthrough using a fictional reporting discrepancy.
 - **[Business analysis and acceptance criteria](docs/business-analysis.md)** — process scope, controls and test scenarios.
-- **22 automated tests passed** locally (Node.js). No external AI credentials are required.
+- **26 automated tests passed** locally (Node.js). No external AI credentials are required.
 
 The public GitHub Pages application is live. Start with the **Guided demo** to follow a synthetic reporting discrepancy through intake, routing, assignment, exception handling, and independent review. The app also runs locally as described below.
 
@@ -32,6 +32,12 @@ Open `index.html` in a modern browser, or serve the directory with `python -m ht
 5. In **AI evaluation**, generate both prompts for identical notes; paste each provider's response and compare structured validation and field coverage.
 6. Review the **Activity log** before/after changes and copy the **Daily report**.
 7. Export request and task CSVs for Google Sheets. Optional bound Apps Script companion: see the instructions below.
+
+## Operational insights and stakeholder discovery
+
+The request intake captures the requesting stakeholder, existing business problem, and desired outcome or acceptance criteria; it previews rule-based workstream routing, SLA date, and independent review requirements. The reporting view calculates stage distribution, open workload by workstream, overdue requests, due-soon commitments, on-time closure rate, and calendar-day cycle time directly from the local request register. When no dated closures exist, the closure metrics display an unavailable indicator rather than a fabricated score.
+
+The AI workspace includes three synthetic scenarios (daily operations, access request follow-up, and control exception review). Sample responses are explicitly labeled as fixtures; actual Claude or Gemini outputs can be pasted for validation.
 
 ## Visual workflow
 
@@ -79,7 +85,7 @@ The Apps Script provides a sheet-native controlled task register and exception r
 Google documentation: https://developers.google.com/apps-script/guides/bound and https://developers.google.com/apps-script/guides/menus
 
 ## Reproducible tests
-Run `node --test tests/*.test.js` with a modern Node.js version. 22 tests currently pass, covering validation, evidence, CSV safety, exception management, routing, SLA and controlled stage transitions. Browser interactions should be checked against the UAT checklist in `docs/business-analysis.md`.
+Run `node --test tests/*.test.js` with a modern Node.js version. 26 tests currently pass, covering validation, evidence, CSV safety, exception management, routing, SLA and controlled stage transitions. Browser interactions should be checked against the UAT checklist in `docs/business-analysis.md`.
 
 ## Limitations and next steps
 Models are accessed through their own UI. No API, automated model invocation, authentication, RBAC or server-side persistence is implemented. Local audit history is editable by the browser user and is not a tamper-proof enterprise audit log. Model comparison reports validation/coverage, not verified accuracy; actual provider outputs must be collected and reviewed. Multi-user concurrency, protected data handling, access controls, and a real deployment require further work.
