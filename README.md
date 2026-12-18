@@ -1,0 +1,84 @@
+# TaskFlow AI — Enterprise Operations Management
+
+A business-analysis portfolio prototype for teams that need a reliable daily view of work, blockers and commitments. Synthetic data only; independent project, not affiliated with any employer.
+
+## Quick showcase
+
+- **[Guided demo walkthrough](docs/demo-walkthrough.md)** — a two-minute walkthrough using a fictional reporting discrepancy.
+- **[Business analysis and acceptance criteria](docs/business-analysis.md)** — process scope, controls and test scenarios.
+- **22 automated tests passed** locally (Node.js). No external AI credentials are required.
+
+To launch a public interactive demo, enable GitHub Pages in repository **Settings → Pages**, select **Deploy from a branch**, then choose **main** and **/(root)**. After deployment, open the URL shown by GitHub. The app also runs locally as described below.
+
+## Business problem
+Daily updates arrive as inconsistent, unstructured notes. Teams spend time reconciling action items, identifying missing owners and dates, and collecting status for stakeholders. TaskFlow AI separates AI-assisted extraction from human-controlled record changes, then runs deterministic operational checks.
+
+## Enterprise request orchestration
+The default work queue demonstrates four synthetic internal banking operations workflows: access requests, reporting discrepancies, process changes, and control exceptions. Each request is routed by category to its accountable team, assigned an illustrative calendar-day SLA, and moved through controlled stages: intake, assignment, execution, review and closure. Exceptions enter a blocked state until a documented resolution is provided. A separate review step checks that the entered reviewer name differs from the owner and records the decision. This is a demonstration of workflow logic, not real identity verification or authorization.
+
+Requests and daily tasks are separate registers: case stages govern end-to-end requests, and the AI studio proposes daily task changes. The Control Center and report combine their exceptions. Role-based access, real event-triggered routing, server-side concurrency, and automated notifications remain production requirements.
+
+## Demo
+Open `index.html` in a modern browser, or serve the directory with `python -m http.server 8000` and visit `http://localhost:8000`. No package installation or API key is required. Data stays in browser local storage. For GitHub Pages, publish the root of the repository.
+
+1. Start with **Guided demo** for the scripted seven-step request simulation, then open **Work queue** and submit a synthetic request. Examine routing and SLA, assign an owner, start, optionally block/resume, submit evidence, then close with an independent reviewer name. Open **Daily tasks** to inspect the separate task register.
+2. In **AI prompt studio**, generate a prompt for Claude or Gemini from meeting notes.
+3. For a no-key demonstration, load the clearly labeled sample response and validate it. Select proposals to approve. For a real test, copy a generated prompt to your own AI account and paste the returned JSON.
+4. In **Control center**, examine missing owners, dates, overdue commitments and blockers.
+5. In **AI evaluation**, generate both prompts for identical notes; paste each provider's response and compare structured validation and field coverage.
+6. Review the **Activity log** before/after changes and copy the **Daily report**.
+7. Export request and task CSVs for Google Sheets. Optional bound Apps Script companion: see the instructions below.
+
+## Visual workflow
+
+```mermaid
+flowchart TD
+    A[Submit business request] --> B[Apply category routing and SLA rules]
+    B --> C[Assign accountable owner]
+    C --> D[Execute work]
+    D --> E{Blocked?}
+    E -->|Yes| F[Record blocker and resolution]
+    F --> D
+    E -->|No| G[Submit resolution evidence]
+    G --> H{Independent reviewer approves?}
+    H -->|Return for rework| D
+    H -->|Approve| I[Close request]
+    I --> J[Audit history and operational report]
+```
+
+## AI-assisted task processing
+```
+Meeting notes -> prompt builder -> external Claude / Gemini
+             -> strict JSON + evidence validation -> human approval
+             -> task register -> exception rules -> stakeholder report
+                              -> local audit history -> CSV / Sheets
+```
+
+## Controls
+- AI output is a proposal, never an automatic write.
+- Existing IDs must exist and may not appear twice in one proposal.
+- Quotes must match the original notes exactly; date and enum values are checked.
+- Exact quotes establish traceability, not semantic correctness. The reviewer must verify each proposed field.
+- Changes store before/after snapshots in local audit history.
+- CSV export mitigates spreadsheet formula injection by prefixing risky values.
+- No credentials, proprietary information or real customer data are included.
+
+## Google Workspace bridge
+1. Create a dedicated Google Sheet. Use a new blank file containing only synthetic data.
+2. Choose Extensions → Apps Script and paste `google-sheets/Code.gs`.
+3. Save, reload the sheet, and choose TaskFlow AI → Initialize tracker. Authorize the required spreadsheet access if prompted.
+4. Import the demo CSV into the Tasks tab (exact header order; replace current sheet). Alternatively paste its rows below the existing header.
+5. Choose TaskFlow AI → Refresh controls. To report on requests, import the separate request CSV into a tab named Requests, then choose TaskFlow AI → Refresh request queue controls.
+
+The Apps Script provides a sheet-native controlled task register and exception report. This is a manual CSV bridge, not a live synchronization service; script requires user setup and has not been executed in a real spreadsheet environment.
+
+Google documentation: https://developers.google.com/apps-script/guides/bound and https://developers.google.com/apps-script/guides/menus
+
+## Reproducible tests
+Run `node --test tests/*.test.js` with a modern Node.js version. 22 tests currently pass, covering validation, evidence, CSV safety, exception management, routing, SLA and controlled stage transitions. Browser interactions should be checked against the UAT checklist in `docs/business-analysis.md`.
+
+## Limitations and next steps
+Models are accessed through their own UI. No API, automated model invocation, authentication, RBAC or server-side persistence is implemented. Local audit history is editable by the browser user and is not a tamper-proof enterprise audit log. Model comparison reports validation/coverage, not verified accuracy; actual provider outputs must be collected and reviewed. Multi-user concurrency, protected data handling, access controls, and a real deployment require further work.
+
+## Technical components
+HTML/CSS/JavaScript; dependency-free business rules and Node test suite; Google Apps Script; structured prompt design; CSV data transfer.
