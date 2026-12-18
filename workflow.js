@@ -10,7 +10,7 @@ const day=(n,date=new Date().toISOString().slice(0,10))=>{const x=new Date(date+
 function createCase(input,id,date=new Date().toISOString().slice(0,10)){
 const template=templates[input.category];
 if(!template||typeof input.title!=='string'||!input.title.trim()||typeof input.source!=='string'||!input.source.trim())throw Error('Category, title and source details are required.');
-return {id,title:input.title.trim(),category:input.category,source:input.source.trim(),team:template.team,created:date,due:day(template.sla,date),stage:'Intake',owner:'',reviewer:'',blocker:'',resolution:'',history:[{date,action:'Created',detail:'Routed to '+template.team}]};
+return {id,title:input.title.trim(),category:input.category,source:input.source.trim(),requester:String(input.requester||'').trim(),outcome:String(input.outcome||'').trim(),team:template.team,created:date,due:day(template.sla,date),stage:'Intake',owner:'',reviewer:'',blocker:'',resolution:'',history:[{date,action:'Created',detail:'Routed to '+template.team}]};
 }
 const nextActions={Intake:['Assign'],Assigned:['Start','Block'],'In progress':['Submit for review','Block'],Blocked:['Resume'],Review:['Approve and close','Return for rework'],Closed:[]};
 function transition(c,action,input={},date=new Date().toISOString()){
@@ -35,6 +35,16 @@ function exceptions(cases,date){return cases.filter(c=>c.stage!=='Closed').flatM
 ...(c.stage==='Blocked'?[{case:c,control:'Blocked case',action:c.blocker}]:[]),
 ...(!c.owner?[{case:c,control:'Unassigned case',action:'Assign an accountable owner'}]:[])
 ]);}
+function analytics(cases,date){
+const stages=['Intake','Assigned','In progress','Blocked','Review','Closed'];
+const closed=cases.filter(c=>c.stage==='Closed'&&c.closed&&c.created);
+const onTime=closed.filter(c=>c.closed<=c.due).length;
+const days=(a,b)=>(Date.parse(b+'T00:00:00Z')-Date.parse(a+'T00:00:00Z'))/86400000;
+const open=cases.filter(c=>c.stage!=='Closed');
+const dueSoon=open.filter(c=>c.due>=date&&days(date,c.due)<=2).length;
+const teams=[...new Set([...Object.values(templates).map(t=>t.team),...cases.map(c=>c.team)])].map(team=>{const list=cases.filter(c=>c.team===team),active=list.filter(c=>c.stage!=='Closed');return {team,total:list.length,open:active.length,blocked:active.filter(c=>c.stage==='Blocked').length,overdue:active.filter(c=>breach(c,date)).length,closed:list.length-active.length};});
+return {total:cases.length,closed:closed.length,onTime,onTimeRate:closed.length?Math.round(onTime/closed.length*100):null,avgCycleDays:closed.length?Math.round(closed.reduce((n,c)=>n+days(c.created,c.closed),0)/closed.length*10)/10:null,dueSoon,stages:stages.map(stage=>({stage,count:cases.filter(c=>c.stage===stage).length})),teams};
+}
 function queueReport(cases,date){const m=caseMetrics(cases,date);return ['Workflow status — '+date, m.open+' open · '+m.review+' awaiting review · '+m.breached+' overdue · '+m.closed+' closed','Exceptions:',...(exceptions(cases,date).map(x=>'- '+x.case.id+' '+x.case.title+': '+x.control+' — '+x.action))].join('\n')}
-return {templates,day,createCase,transition,nextActions,breach,caseMetrics,exceptions,queueReport};
+return {templates,day,createCase,transition,nextActions,breach,caseMetrics,exceptions,analytics,queueReport};
 });
