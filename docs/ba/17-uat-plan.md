@@ -1,11 +1,11 @@
 # UAT test plan
 
-**TaskFlow AI | Keya Dhanani | Candidate v6 | 18 December 2026**
+**TaskFlow AI | Keya Dhanani | Candidate v7 | 18 December 2026**
 
 Status: portfolio working draft; fictional stakeholders and data. Real business approval is not claimed.
 
 ## Objective and entry
-Validate actual browser operation and private Workspace pilot against BRD/FRD/RTM using fictional seed (24 responsibilities and 15 clients as of initialization), isolated storage and test account. Baseline local tests: 82 pass; browser launch previously blocked; Google authorization required.
+Validate actual browser operation and private Workspace pilot against BRD/FRD/RTM using fictional seed (24 responsibilities and 15 clients as of initialization), isolated storage and test account. Baseline local tests: 94 pass; browser launch previously blocked; Google authorization required.
 
 - Roles: process owner approves; BA/dev facilitates; coordinator, task reviewer and relationship lead execute; tech/risk verifies private access.
 - Environments: modern desktop/mobile browser; dedicated new Sheet and owner-only Apps Script deployment. Never use real clients; optional test email only explicitly authorized.

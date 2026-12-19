@@ -1,6 +1,6 @@
 # User story backlog
 
-**TaskFlow AI | Keya Dhanani | Candidate v6 | 18 December 2026**
+**TaskFlow AI | Keya Dhanani | Candidate v7 | 18 December 2026**
 
 Status: portfolio working draft; fictional stakeholders and data. Real business approval is not claimed.
 
@@ -16,5 +16,5 @@ Status: portfolio working draft; fictional stakeholders and data. Real business 
 | US-08 | analyst, to validate AI draft and explicitly apply, so suggestions do not silently change work | Must | AI-01–07 |
 | US-09 | management, to see source-labeled workload and exceptions, so work is accountable | Must | P-01–03 |
 | US-10 | service owner, to verify private Sheet and trigger, so automation can be piloted | Must | X-04 |
-| US-11 | relationship lead, to reassign and close actions, so handoff commitments remain visible | Should | Future, define and test |
+| US-11 | relationship lead, to reassign and close actions, so handoff commitments remain visible | Should | Implemented browser/mock, C-06–09; actual UAT pending |
 | US-12 | IT/risk, to enforce identity and durable audit, so real users can operate safely | Must for production | Future, authorized security design |

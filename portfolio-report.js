@@ -12,11 +12,11 @@ function parseLegacy(raw){
 }
 function build(enterpriseState,legacyRaw,day,cycle,engines){
  const {Enterprise:E,Release:R,TaskFlow:C,Workflow:W}=engines;
- const s=enterpriseState,legacy=parseLegacy(legacyRaw),m=E.metrics(s,day,cycle),r=R.metrics(s.releases||[],day,s.tasks);
+ const s=enterpriseState,legacy=parseLegacy(legacyRaw),m=E.metrics(s,day,cycle),r=R.metrics(s.releases||[],day,s.tasks),rel=E.relationshipMetrics(s.clients,day);
  const row=(register,total,open,completed,blocked,overdue,coverage)=>({register,total,open,completed,blocked,overdue,coverage});
- const rows=[row('Responsibility library',m.total,m.open,m.verified,m.blockedTasks,m.overdue,'Selected review cycle'),row('Client onboarding',m.clientTotal,m.active,m.activated,m.blockedClients,m.overdueClients,'All tracked clients'),row('Release plans',r.total,r.total-r.released,r.released,r.blocked,r.overdue,'All release plans')];
+ const rows=[row('Responsibility library',m.total,m.open,m.verified,m.blockedTasks,m.overdue,'Selected review cycle'),row('Client onboarding',m.clientTotal,m.active,m.activated,m.blockedClients,m.overdueClients,'All tracked clients'),row('Release plans',r.total,r.total-r.released,r.released,r.blocked,r.overdue,'All release plans'),row('Relationship commitments',rel.total,rel.open,rel.completed,rel.escalated,rel.overdue,'All commitment records · '+rel.cancelled+' cancelled; escalated shown as blocked')];
  const clientIds=new Set(s.clients.map(c=>c.id));
- let flags=E.controls({...s,tasks:s.tasks.filter(t=>t.cycle===cycle)},day).map(f=>({...f,source:clientIds.has(f.id)?'Client onboarding':'Responsibility library'}));
+ let flags=E.controls({...s,tasks:s.tasks.filter(t=>t.cycle===cycle)},day).map(f=>({...f,source:f.source||(clientIds.has(f.id)?'Client onboarding':'Responsibility library')}));
  flags.push(...R.exceptions(s.releases||[],day,s.tasks).map(f=>({...f,source:'Release management'})));
  if(legacy.available){
   const t=C.metrics(legacy.tasks,day),c=W.caseMetrics(legacy.cases,day);

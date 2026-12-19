@@ -1,6 +1,6 @@
 # Requirements traceability matrix
 
-**TaskFlow AI | Keya Dhanani | Candidate v6 | 18 December 2026**
+**TaskFlow AI | Keya Dhanani | Candidate v7 | 18 December 2026**
 
 Status: portfolio working draft; fictional stakeholders and data. Real business approval is not claimed.
 
@@ -11,7 +11,7 @@ Status: portfolio working draft; fictional stakeholders and data. Real business 
 | BR-03 | R-01–07 | release.js | release.test.js / real browser and Workspace parity |
 | BR-04 | C-01–03 | enterprise.js; business.js | enterprise/business tests / actual client criteria confirm |
 | BR-05 | C-04 | reminderPreview; Code.gs | preview/duplicate and mocked trigger / authorized actual run |
-| BR-06 | C-05 | enterprise.js interaction | interaction test / future action board |
+| BR-06 | C-05–09 | enterprise.js interaction/relationshipAction | relationship.test.js and mock adapter / actual browser and Workspace UAT |
 | BR-07 | P-01–03 | portfolio-report.js | portfolio-report.test.js / export and reload UAT |
 | BR-08 | AI-01–07 | ai-ba.js and portal.js | ai-ba.test.js and handler / external evaluation |
 | BR-09 | X-04 | Apps Script adapter | apps-script.test.js / Workspace authorization |

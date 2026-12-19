@@ -1,6 +1,6 @@
 # Employee training guide — operations
 
-**TaskFlow AI | Keya Dhanani | Candidate v6 | 18 December 2026**
+**TaskFlow AI | Keya Dhanani | Candidate v7 | 18 December 2026**
 
 Status: portfolio working draft; fictional stakeholders and data. Real business approval is not claimed.
 
@@ -14,7 +14,7 @@ Audience: fictional task owner, reviewer, coordinator, relationship manager and 
 | Release owner | Release management; plan, activities and dependencies; complete with evidence; Submit readiness | readiness gate |
 | Independent release approver | inspect mandatory categories and evidence, approve or return for rework | decision captured |
 | Coordinator | Client onboarding, checklist/advance, block/resolve; run weekly preview and inspect Communication center | no real mail |
-| Relationship manager | Relationship management, record interaction/concern/follow-up | due date and history |
+| Relationship manager | Relationship management, record interaction or commitment; escalate, resolve, close or transfer; accept/return activated handoff | due date, evidence and history |
 | BA | AI assistant, new session, manually transfer prompt/response; review and apply draft; optional task creation | no auto-update |
 | Service owner | Automation Center, Reporting, Audit; export CSV, flag issue; private trigger monitoring if authorized | evidence & escalation |
 

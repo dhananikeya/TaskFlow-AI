@@ -1,6 +1,6 @@
 # UAT test cases and execution record
 
-**TaskFlow AI | Keya Dhanani | Candidate v6 | 18 December 2026**
+**TaskFlow AI | Keya Dhanani | Candidate v7 | 18 December 2026**
 
 Status: portfolio working draft; fictional stakeholders and data. Real business approval is not claimed.
 
@@ -13,7 +13,7 @@ Actual browser/Workspace results below are **not executed**. Local automated evi
 | U03 | create release, circular edit, try premature submit, complete all gates, approve and record | reject invalid graph/readiness; independent go | — | Not executed browser |
 | U04 | create synthetic client; invalid email; block; advance; resolve; complete criteria | stage gates and evidence; activation excludes preview | — | Not executed browser |
 | U05 | preview twice, inspect dates/log | due active only; next +7; no duplicate | — | Not executed browser |
-| U06 | record relationship follow-up and wrong-actor interaction | due flag; invalid actor rejected | — | Not executed browser |
+| U06 | record two follow-ups, wrong-actor interaction, escalate/resolve, close, transfer open actions, submit/accept handoff | due flags, invalid actor rejected, closed owners preserved, activated-only handoff | — | Not executed browser |
 | U07 | open original studio then report; export CSV/reload | distinct scoped counts, flags, persistence and export | — | Not executed browser |
 | U08 | generate AI prompt; paste unsupported quote; valid JSON; approve/apply; create task once | rejected invalid; audit; explicit approval, no duplicate task | — | Not executed browser |
 | U09 | desktop 1440px, phone 390px, keyboard and validation | readable, no unintended overflow; meaningful controls | — | Blocked Chromium |

@@ -60,3 +60,15 @@ Manual UAT additions: resolve seed release blocker; complete activities in order
 | AI-07 | All source quote, provider selection, decisions and links retained, validation failures logged; no email | portal.js; ai-ba.js | UI harness; local inspection |
 
 External provider quality assessment, real browser UAT and Workspace verification remain unexecuted.
+
+## Candidate v7 relationship requirements
+| ID | Acceptance criterion | Implementation | Evidence |
+|---|---|---|---|
+| C-06 | Multiple commitments persist; old follow-up carried once; next date derived | Enterprise.relationshipState/interaction/relationshipAction | relationship.test.js |
+| C-07 | Assigned manager adds, escalates, resolves, completes/cancels with reason; closed immutable via rules | Enterprise.relationshipAction | relationship.test.js; portal smoke |
+| C-08 | Distinct new manager with transfer confirmation; open actions transferred; closed owner preserved | Enterprise.relationshipAction | relationship.test.js; mock Apps Script |
+| C-09 | Activated/unblocked only; coordinator submits; designated recipient accepts/returns; preserve decision history | Enterprise.relationshipAction | relationship.test.js; browser handler; fake Sheets adapter |
+| P-04 | Source-labeled relationship flags and scoped commitment counts | Enterprise.controls/relationshipMetrics; portfolio-report.js | relationship.test.js |
+| X-06 | Dedicated private pilot relationship operations validate roles and persist nested fields | apps-script Code.gs, Enterprise.gs, Portal.html | mock Apps Script adapter only |
+
+Real browser and Workspace UAT remain unexecuted.

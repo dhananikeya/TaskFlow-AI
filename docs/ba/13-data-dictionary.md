@@ -1,6 +1,6 @@
 # Data dictionary
 
-**TaskFlow AI | Keya Dhanani | Candidate v6 | 18 December 2026**
+**TaskFlow AI | Keya Dhanani | Candidate v7 | 18 December 2026**
 
 Status: portfolio working draft; fictional stakeholders and data. Real business approval is not claimed.
 
@@ -15,6 +15,8 @@ Status: portfolio working draft; fictional stakeholders and data. Real business 
 | Release task | id, category, dependencies[], responsibilityId, status, evidence, blocker, completedAt | acyclic, assigned owner, evidence |
 | BA session | id, provider, workflow, title, source, createdAt, importedAt, items[], summary, questions[] | synthetic immutable source in UI; response once |
 | BA item | id, title, fields{}, evidence, status, decision{}, applied{}, responsibilityId | exact quote, constrained profile, explicit review/apply |
+| Relationship commitment | client FU ID, title, owner, due, status, closure evidence, history | preserve multiple open actions; transfer only outstanding work |
+| Handoff and ownership | handoff status, coordinator submission and manager decision evidence, relationshipHistory[] | activated only, recipient decides, transfer rationale |
 | Audit/run | at/event/id/detail; workflow/executed/result/summary/exceptions | local or pilot records; editable, not immutable production logs |
 | Case / daily task | original register task ID/status/due/owner, case ID/stage/SLA/category | preserved original register, read-only aggregation |
 

@@ -52,3 +52,8 @@ No real data, actual stakeholders, productivity gains or production readiness cl
 - Scope change: live demonstration and interview slide preparation belong to the project owner. Future development concentrates on application, Workspace pilot, documentation and QA.
 
 - BA documentation: 25 separate project-specific Markdown working drafts in docs/ba. Includes scope, requirements, RACI, process maps, traceability, risks, UAT, deployment, training, KPIs and sign-off. Actual interviews and signatures remain pending; full revised editable SOP remains open.
+
+## Candidate v7 delta — 18 December 2026
+- Relationship management now supports multiple dated commitments, closure and cancellation evidence, escalation/resolve, manager reassignment with explicit transfer of open commitments, and activated-client coordinator-to-manager handoff with accept/return and preserved decision history. Legacy single next-follow-up value preserved as a carried commitment, and next date is derived from open work. Source-labeled exceptions and separate commitment report row. Browser and shared Sheets rules and pilot UI added; actual Workspace deployment remains unverified.
+- SOP v2.0 replaces outdated baseline operating instructions with current controls and governance, retaining the previously recovered v1 Markdown for lineage. The project owner's live presentation/demo preparation is excluded.
+- Local tests: 94 pass, 12 added. No actual Google runs, browser walkthrough, real communications or stakeholder sign-off claimed.

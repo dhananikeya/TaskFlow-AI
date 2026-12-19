@@ -1,6 +1,6 @@
 # Implementation plan
 
-**TaskFlow AI | Keya Dhanani | Candidate v6 | 18 December 2026**
+**TaskFlow AI | Keya Dhanani | Candidate v7 | 18 December 2026**
 
 Status: portfolio working draft; fictional stakeholders and data. Real business approval is not claimed.
 
@@ -8,7 +8,7 @@ Status: portfolio working draft; fictional stakeholders and data. Real business 
 |---|---|---|
 | Discovery | BA validates interviews, functional areas, baseline; sponsor confirms scope | BRD accepted |
 | Architecture | BA/dev data model, decision rules, migration plan; risk review | FRD and data classification |
-| Build | browser and Apps Script pilot, automated tests | candidate v6 local evidence |
+| Build | browser and Apps Script pilot, automated tests | candidate v7 local evidence |
 | Pilot preparation | new private Sheet, authorize scopes, schedule preview-only triggers | owner and technology approval |
 | UAT | process owners test tasks, clients, releases, AI, CSV, visibility; defect retest | signed UAT or explicit accepted risk |
 | Training | users practice fictional workflows, support route and exceptions | attendance and confidence check |

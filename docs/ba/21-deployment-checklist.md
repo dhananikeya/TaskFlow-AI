@@ -1,10 +1,10 @@
 # Deployment checklist
 
-**TaskFlow AI | Keya Dhanani | Candidate v6 | 18 December 2026**
+**TaskFlow AI | Keya Dhanani | Candidate v7 | 18 December 2026**
 
 Status: portfolio working draft; fictional stakeholders and data. Real business approval is not claimed.
 
-- [ ] Confirm candidate branch, commit ID and 82-test verification; run again on release.
+- [ ] Confirm candidate branch, commit ID and 94-test verification; run again on release.
 - [ ] Confirm no secrets, real client emails, confidential source material or generated personal data in repo.
 - [ ] Execute desktop/mobile UAT, CSV and reload; record defect resolution.
 - [ ] Review GitHub diff under authorized account; merge only after owner approval; do not claim published until verified.

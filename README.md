@@ -12,7 +12,7 @@ Open `index.html` in a modern browser or run `python -m http.server 8000` from t
 - **Responsibility library:** create, assign, submit evidence, approve/reject independently, block/resolve, rollover eligible records without overwriting prior cycles. The demo uses synthetic reviewer names rather than real authentication.
 - **Release management:** release plan, activity owners, dependency validation, UAT/rollback/communications checkpoints, linked verified responsibilities and independent go/no-go.
 - **Client onboarding:** 15 fictional organizations, sequential evidence-backed milestone criteria, blockers, target dates, next reminder and history.
-- **Relationship management:** record interactions, concerns, escalations, handoff notes and follow-up commitments.
+- **Relationship management:** record interactions, separate dated commitments, escalations and closure, reassign owner with transfer of open actions, and accept/return activated-client handoff.
 - **Workflow automation center:** manually execute rollover, weekly reminder preview, exception scan, release readiness scan and KPI report; execution history includes results.
 - **AI assistant:** ten workflow-specific Claude/Gemini manual-transfer prompts, exact-source validation, individual approval/rejection, explicit BA register application and optional one-time responsibility creation. No live provider connection.
 - **Communication center:** deterministic preview messages, dates, recipients, owners and duplicate prevention. No messages are sent.
@@ -41,7 +41,7 @@ flowchart TD
     GS --> LOG[Preview log, never client mail]
 ```
 
-The two browser workspaces share navigation and visual identity; their existing local storage registers are intentionally kept distinct to avoid losing existing data. The Reporting page now reads both saved registers without modifying the original studio or claiming deduplicated totals. Open the original studio once if its saved register is unavailable. A common transactional datastore remains on the backlog. The Workspace pilot provides a smaller compatible task/onboarding view and server-side actions, not full browser parity.
+The two browser workspaces share navigation and visual identity; their existing local storage registers are intentionally kept distinct to avoid losing existing data. The Reporting page now reads both saved registers without modifying the original studio or claiming deduplicated totals. Open the original studio once if its saved register is unavailable. A common transactional datastore remains on the backlog. The Workspace pilot provides a smaller compatible task/onboarding/relationship view and server-side actions, not full browser parity.
 
 ## Automated workflow rules
 | Workflow | Trigger | Output |
@@ -72,7 +72,7 @@ See [apps-script/README.md](apps-script/README.md). Apps Script requires a new d
 
 ## Reproducible testing
 
-`node --test tests/*.test.js` — 82 tests passed in this candidate's local verification: all 67 v5 checks plus 13 AI business analysis rule checks and two UI handler checks.
+`node --test tests/*.test.js` — 94 tests passed in this candidate's local verification: all 82 v6 checks plus 10 relationship rule/report checks, one UI handler check and one mock Workspace adapter check.
 
 For browser UAT: install Playwright and Chromium using your authorized local development environment, then run `node tests/browser-uat.cjs` (set CHROMIUM_PATH if necessary). This script has not completed in the build environment because its Chromium executable is missing. Mock service tests are **not** live Google Workspace tests. See [verification results](docs/verification.md).
 
@@ -90,9 +90,10 @@ For browser UAT: install Playwright and Chromium using your authorized local dev
 ## Business analysis and implementation
 - [Source assessment and prioritized backlog](docs/gap-assessment.md)
 - [Requirements traceability and UAT](docs/requirements-traceability.md)
-- [Recovered SOP — baseline](docs/SOP.md) (v1.0; superseded where this candidate adds controls)
+- [Enterprise SOP — version 2.0](docs/SOP.md) (candidate v7; proposed pilot procedure)
 - [25-document business analysis package](docs/ba/README.md) — charter, requirements, traceability, process maps, UAT, implementation, training, KPI and sign-off templates
 - [Existing business analysis](docs/business-analysis.md)
+- [Relationship management and handoff procedure](docs/relationship-management.md)
 - [AI-assisted business analysis and control procedure](docs/ai-business-analysis.md)
 - [Release procedure and decision gates](docs/release-management.md)
 - [Cross-register reporting and KPI definitions](docs/portfolio-reporting.md)
@@ -102,4 +103,4 @@ For browser UAT: install Playwright and Chromium using your authorized local dev
 The operating assumptions, KPI formulas, interview questions, acceptance criteria and production gates are illustrative. No stakeholder interviews, real activation rates, enterprise deployment, or measured cost savings are claimed.
 
 ## Known limitations
-Browser local persistence is single-user and editable. Mock tests do not verify server deployment, access scopes, scheduling, real email, response time or UI layout. Separate App Script portal still has reduced UI parity. Synthetic owner name checks are not proof of real segregation of duties; production requires authenticated roles, immutable audit, transaction safety, retry and incident handling, spreadsheet permissions, backup/restore and actual UAT. No direct AI-provider integration exists. Release management, cross-register reporting and the v6 AI workbench are browser-candidate features; they have not yet been ported to the private Workspace pilot. Common transactional IDs, bulk migration, provider evaluation and real access controls remain future work. The project owner will prepare the live demonstration and interview presentation separately.
+Browser local persistence is single-user and editable. Mock tests do not verify server deployment, access scopes, scheduling, real email, response time or UI layout. Separate App Script portal still has reduced UI parity. Synthetic owner name checks are not proof of real segregation of duties; production requires authenticated roles, immutable audit, transaction safety, retry and incident handling, spreadsheet permissions, backup/restore and actual UAT. No direct AI-provider integration exists. Release management, cross-register reporting and the AI workbench are browser-candidate features; they have not yet been ported to the private Workspace pilot. Common transactional IDs, bulk migration, provider evaluation and real access controls remain future work. The project owner will prepare the live demonstration and interview presentation separately.

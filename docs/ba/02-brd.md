@@ -1,6 +1,6 @@
 # Business requirements document
 
-**TaskFlow AI | Keya Dhanani | Candidate v6 | 18 December 2026**
+**TaskFlow AI | Keya Dhanani | Candidate v7 | 18 December 2026**
 
 Status: portfolio working draft; fictional stakeholders and data. Real business approval is not claimed.
 
@@ -11,7 +11,7 @@ Status: portfolio working draft; fictional stakeholders and data. Real business 
 | BR-03 | Release readiness visibility | mandatory UAT, rollback, communication and dependency completion before go | Browser rules tested |
 | BR-04 | Standard client onboarding | stage criteria and no active blocker before advance | Browser/mock rules tested |
 | BR-05 | Consistent recurring communication | only due nonactivated clients preview; next date +7; no actual sends | Browser/mock rules tested |
-| BR-06 | Relationship visibility | assigned manager logs interactions and follow-up | Partial; reassignment/action board pending |
+| BR-06 | Relationship visibility | assigned manager logs interactions, multiple commitments, transfer, closure and handoff | Browser and mock-tested commitment/reassignment/handoff controls |
 | BR-07 | Management visibility | per-register counts, labeled scopes, exceptions and CSV | Browser rule tested; distinct stores |
 | BR-08 | AI-assisted analysis without uncontrolled change | evidence quote, explicit decisions and apply | Browser rules tested |
 | BR-09 | Workspace pilot | dedicated private Sheet, authorized owner, revision and triggers | Mock tested; real authorization pending |

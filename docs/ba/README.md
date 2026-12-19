@@ -1,6 +1,6 @@
 # TaskFlow AI — business analysis package
 
-25 separate editable Markdown working documents tied to the candidate v6 browser features, source brief and observed automated verification. All stakeholders, approvals and production outcomes remain hypothetical unless independently evidenced. These are intended for review, not signed enterprise artifacts.
+25 separate editable Markdown working documents tied to the candidate v7 browser features, source brief and observed automated verification. All stakeholders, approvals and production outcomes remain hypothetical unless independently evidenced. These are intended for review, not signed enterprise artifacts.
 
 1. [Project charter](01-project-charter.md)
 2. [Business requirements document](02-brd.md)

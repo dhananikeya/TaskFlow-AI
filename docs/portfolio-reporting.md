@@ -36,3 +36,6 @@ Unmeasurable ratios are displayed as unavailable rather than invented. Reminder 
 
 ## UAT
 Initialize the operations studio, add a synthetic request and daily task, return to reporting, verify separate counts and source-labeled flags and audit; select a prior responsibility cycle and verify only responsibility scope changes; export CSV; compare results to underlying records. Simulate absent/corrupt register and ensure coverage notice is present. Four rule tests and UI smoke test cover reporting logic; real-browser and Workspace verification remain unexecuted.
+
+## Candidate v7 relationship reporting
+Relationship commitments are separately scoped: total includes all commitments; completed excludes cancelled; open includes Open and Escalated; escalated mapped to blocked; overdue = open and due before report date. Coverage notes cancelled count. Source-labeled flags identify due follow-ups, escalations, missing relationship managers and activated clients without accepted handoff. No combined unique total.

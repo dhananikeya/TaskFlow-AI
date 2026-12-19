@@ -7,7 +7,7 @@ const FIELDS=['record_id','record_json'];
 function seedState_(){
  const s=Business.seed(Business.today());
  s.tasks=s.tasks.map(t=>({...t,assignedReviewer:t.reviewer||'Taylor Morgan',description:'Review approved operational procedure',priority:'Medium',recurring:true,history:[]}));
- s.clients=s.clients.map(c=>({...c,relationshipManager:c.owner,requirements:Enterprise.requirements[c.stage],milestoneHistory:[],interactions:[],lastPreview:'',lastCommunication:''}));
+ s.clients=s.clients.map(c=>({...c,relationshipManager:c.owner==='Maya Chen'?'Jordan Lee':'Maya Chen',requirements:Enterprise.requirements[c.stage],milestoneHistory:[],interactions:[],lastPreview:'',lastCommunication:''})).map(Enterprise.relationshipState);
  s.runs=[];return s;
 }
 function actor_(){
@@ -29,7 +29,7 @@ function readState_(){
  const ss=spreadsheet_(),s={};
  STORE_KEYS.forEach((key,i)=>{const sh=ss.getSheetByName(STORE_NAMES[i]);if(!sh)throw Error('Missing sheet '+STORE_NAMES[i]);if(sh.getRange(1,1,1,2).getDisplayValues()[0].join('|')!==FIELDS.join('|'))throw Error('Schema mismatch; use a new dedicated spreadsheet.');
  const vals=sh.getLastRow()>1?sh.getRange(2,1,sh.getLastRow()-1,2).getDisplayValues():[];
- s[key]=vals.filter(r=>r[0]).map(r=>JSON.parse(r[1]));});return s;
+ s[key]=vals.filter(r=>r[0]).map(r=>JSON.parse(r[1]));});s.clients=s.clients.map(Enterprise.relationshipState);return s;
 }
 function writeState_(s){
  // Prepare/validate all cells before mutating any sheet. Cross-tab writes are not atomic.
@@ -48,7 +48,8 @@ function mutateDemo(action,payload,expectedRevision){
  case 'roll':{const r=Enterprise.rollover(s.tasks,f.cycle,Business.nextCycle(f.cycle),Business.cycleDue(Business.nextCycle(f.cycle)),date);s.tasks.push(...r.rows);id=f.cycle;note=r.rows.length+' created; '+r.duplicates+' skipped; '+r.excluded+' excluded';s.runs.unshift({workflow:'roll',executed:new Date().toISOString(),result:'Completed',summary:note,exceptions:''});break;}
  case 'newClient':{if(s.clients.some(c=>c.email.toLowerCase()===String(f.email).toLowerCase()))throw Error('Duplicate email');const c=Enterprise.clientFields(Business.makeClient(f,'C-'+Utilities.getUuid(),date),f,date);s.clients.push(c);id=c.id;note=c.name;break;}
  case 'advance':case 'block':{const i=s.clients.findIndex(c=>c.id===id);if(i<0)throw Error('Unknown client');s.clients[i]=action==='advance'?Enterprise.advanceClient(s.clients[i],f.completed,f.note,date):Business.block(s.clients[i],f.note);note=f.note;break;}
- case 'interaction':{const i=s.clients.findIndex(c=>c.id===id);if(i<0)throw Error('Unknown client');s.clients[i]=Enterprise.interaction(s.clients[i],f,date);note=f.note;break;}
+ case 'interaction':{const i=s.clients.findIndex(c=>c.id===id);if(i<0)throw Error('Unknown client');s.clients[i]=Enterprise.interaction(s.clients[i],f,date);note=f.actor+' · '+f.kind+' · '+f.note;break;}
+ case 'relationshipAction':{const i=s.clients.findIndex(c=>c.id===id);if(i<0)throw Error('Unknown client');s.clients[i]=Enterprise.relationshipAction(s.clients[i],f.action,f,date);note=f.action+' · '+f.actor+' · '+(f.commitmentId||f.newManager||'')+' · '+f.note;break;}
  case 'run':{const r=previewState_(s,date);id='BATCH';note=r.batch.length+' previews';break;}
  default:throw Error('Unsupported action');}
  record(action,id,note);writeState_(s);return {state:s,revision:revision+1};

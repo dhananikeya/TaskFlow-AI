@@ -1,12 +1,12 @@
 # Change request template
 
-**TaskFlow AI | Keya Dhanani | Candidate v6 | 18 December 2026**
+**TaskFlow AI | Keya Dhanani | Candidate v7 | 18 December 2026**
 
 Status: portfolio working draft; fictional stakeholders and data. Real business approval is not claimed.
 
 CR ID: CR-____ | Requestor/role: ____ | Date: ____ | Owner: ____ | Linked BR/FR: ____.
 
-Example candidate: allow reassignment of relationship manager without losing historical interactions (BR-06 / C-05). Proposed, not implemented.
+Example candidate: allow controlled reassignment without losing historical interactions (BR-06 / C-08). Implemented candidate v7; real UAT pending.
 
 - Current behavior / issue with exact source evidence: ____
 - Proposed process, fields, logic, permissions and exceptions: ____

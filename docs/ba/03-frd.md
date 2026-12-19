@@ -1,6 +1,6 @@
 # Functional requirements document
 
-**TaskFlow AI | Keya Dhanani | Candidate v6 | 18 December 2026**
+**TaskFlow AI | Keya Dhanani | Candidate v7 | 18 December 2026**
 
 Status: portfolio working draft; fictional stakeholders and data. Real business approval is not claimed.
 
@@ -18,3 +18,5 @@ Status: portfolio working draft; fictional stakeholders and data. Real business 
 | X-04 | Authenticated owner, expected revision, action | locked write or rejection, typed JSON rows | apps-script/Code.gs |
 
 Nonfunctional baseline: readable 390px/1440px, keyboard navigation and contrast are UAT targets not verified. Client-side data persists in localStorage; production requires multi-user auth, encryption/access review, backups, transaction recovery, retention, audit immutability, concurrency and monitoring. No timing or accessibility SLA measured. See [RTM](10-rtm.md).
+
+**v7 relationship extension:** C-06 multiple dated commitments and derived next follow-up; C-07 escalate/resolve/complete/cancel with evidence; C-08 reassignment with explicit transfer confirmation; C-09 coordinator submits activated handoff and recipient accepts/returns. P-04 source-labeled commitment flags; X-06 shared rules in private pilot. See [procedure](../relationship-management.md).
