@@ -1,4 +1,4 @@
-# Recruiter demo — 2 minutes
+# Guided workflow walkthrough
 
 ## Objective
 Demonstrate a controlled internal operations workflow using synthetic banking operations data. TaskFlow AI is an independent prototype, not an employer system.
