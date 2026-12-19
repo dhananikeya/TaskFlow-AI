@@ -20,6 +20,6 @@ Executed: `node --test tests/*.test.js` on 18 December 2026. Local JavaScript sy
 - Live Workspace deployment, permissions, spreadsheet round-trip, weekly time-driven trigger and optional test email: not executed, authorization required. Release, combined reporting and AI analysis workbench are not part of the Workspace pilot.
 - External Claude/Gemini response generation and evaluation: not executed.
 - Production claims and performance measurement: not applicable to prototype.
-- BA package: 25 separate editable Markdown working drafts created and mapped to features. Stakeholder validation and sign-off pending; enterprise SOP v2.0 revised; business approval still pending. Live interview demonstration and presentation are separately owned by Keya and excluded from this sprint.
+- BA package: 25 separate editable Markdown working drafts created and mapped to features. Stakeholder validation and sign-off pending; enterprise SOP v2.0 revised; business approval still pending.
 
 No email sent. No real client records. No savings or production readiness claims.
