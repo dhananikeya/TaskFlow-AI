@@ -10,7 +10,7 @@ An independent business process automation project for teams that need a reliabl
 
 - **[Guided demo walkthrough](docs/demo-walkthrough.md)** — a two-minute walkthrough using a fictional reporting discrepancy.
 - **[Business analysis and acceptance criteria](docs/business-analysis.md)** — process scope, controls and test scenarios.
-- **57 automated tests passed** locally (Node.js). No external AI credentials are required.
+- **72 automated tests passed** locally (Node.js). No external AI credentials are required.
 
 The public GitHub Pages application is served from this repository. Start with the **Guided demo** to follow a synthetic reporting discrepancy through intake, routing, assignment, exception handling, and independent review. The app also runs locally as described below.
 
@@ -67,6 +67,18 @@ Material edits and reopening reset readiness gates; approved plans cannot be edi
 
 See [release requirements, control rules and UAT](docs/release-management.md).
 
+## Client onboarding and relationship management
+
+Open **Client onboarding** for a fictional client register informed by the public CFPB sample (133 opening-account complaints). The source complaints indicate onboarding friction worth exploring; they are not client profiles or actual onboarding histories.
+
+- Create a fictional organization with an accountable relationship owner, service, outcome and target date. Follow the controlled lifecycle: Intake → Documentation → Verification → Approval → Approved → Activated, with documented holds and rework.
+- Three illustrative checklist items track receipt, verification and evidence references. No real documents, identity numbers or account information should be entered.
+- Independent reviewer names, evidence requirements and explicit activation are enforced by the rules. This is a simulated checklist, not an authenticated KYC, compliance or account-opening decision.
+- Record relationship contact notes to schedule the next seven-day follow-up. Run weekly reminders manually; local drafts flag missing items, holds, overdue targets and due contacts, deduplicating by client/week/reason.
+- Create a linked escalation in the existing work queue for held or overdue clients. Closing the escalation does not silently activate a client. The control center, stakeholder report and activity history include onboarding events.
+
+See [onboarding requirements and UAT](docs/client-onboarding.md).
+
 ## Visual workflow
 
 ```mermaid
@@ -113,7 +125,7 @@ The Apps Script provides a sheet-native controlled task register and exception r
 Google documentation: https://developers.google.com/apps-script/guides/bound and https://developers.google.com/apps-script/guides/menus
 
 ## Reproducible tests
-Run `node --test tests/*.test.js` with a modern Node.js version. 57 tests currently pass, covering validation, evidence, CSV safety, exception management, routing, SLA, controlled stage transitions, semiannual cycles public data integrity/import controls and release readiness/approval gates. Browser interactions should be checked against the UAT checklist in `docs/business-analysis.md`.
+Run `node --test tests/*.test.js` with a modern Node.js version. 72 tests currently pass, covering validation, evidence, CSV safety, exception management, routing, SLA, controlled stage transitions, semiannual cycles public data integrity/import controls release readiness/approval gates, client onboarding, relationship contacts and weekly reminder controls. Browser interactions should be checked against the UAT checklist in `docs/business-analysis.md`.
 
 ## Limitations and next steps
 Models are accessed through their own UI. No API, automated model invocation, authentication, RBAC or server-side persistence is implemented. Local audit history is editable by the browser user and is not a tamper-proof enterprise audit log. Model comparison reports validation/coverage, not verified accuracy; actual provider outputs must be collected and reviewed. Multi-user concurrency, protected data handling, access controls, and a real deployment require further work.

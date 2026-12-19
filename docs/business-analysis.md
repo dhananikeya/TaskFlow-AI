@@ -85,3 +85,6 @@ See [public data provenance and field mapping](public-data.md). The real complai
 
 ## Release plan management — iteration 5
 See [release requirements and UAT](release-management.md) for dependency-linked readiness, independent approval, rescheduling, rollback planning and execution controls. Real CFPB complaint rows remain external references; release approvals and execution are simulated.
+
+## Client onboarding and relationship management — iteration 6
+See [client onboarding requirements and UAT](client-onboarding.md). The CFPB opening-account complaint data provides domain context; client identity, document status, approvals, activation and relationship history are fictional.
