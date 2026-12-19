@@ -8,7 +8,7 @@ An independent business process automation project for teams that need a reliabl
 
 No sign-in, installation or API key is required for the local workflows. The application uses public reference data and explicitly fictional internal work records.
 
-| 1,873 | 2 | 5 | 84 |
+| 1,873 | 2 | 5 | 94 |
 | ---: | ---: | ---: | ---: |
 | Public complaint records | Business use cases | Executable workflows | Automated tests passed |
 
@@ -27,7 +27,7 @@ TaskFlow AI is an independent enterprise operations prototype designed around tw
 | [Public case intelligence](docs/public-data.md) | Real CFPB reference sample, analytics, inspection and CSV export |
 | [Automation and operational impact](docs/automation-impact.md) | On-demand workflow execution, run history and estimated business impact |
 | AI-assisted extraction | Structured Claude/Gemini prompts, evidence validation and human approval |
-| Google Workspace bridge | Manual CSV transfer and bound Apps Script controls |
+| [Google Workspace bridge](docs/google-workspace.md) | Validated snapshot transfer, Apps Script import, summary, exception and import-log tabs |
 
 **Explore the application:** Start from [the live website](https://dhananikeya.github.io/TaskFlow-AI/), visit Public case data to inspect real reference cases, run the controlled workflows in Automation center, then review the execution history and Operational impact page. See the [guided workflow walkthrough](docs/demo-walkthrough.md) and [requirements / acceptance criteria](docs/business-analysis.md).
 
@@ -139,18 +139,13 @@ Meeting notes -> prompt builder -> external Claude / Gemini
 - No credentials, proprietary information or consumer-identifying details are included. The public reference dataset is separate from synthetic operational records.
 
 ## Google Workspace bridge
-1. Create a dedicated Google Sheet. Use a new blank file containing only synthetic data.
-2. Choose Extensions → Apps Script and paste `google-sheets/Code.gs`.
-3. Save, reload the sheet, and choose TaskFlow AI → Initialize tracker. Authorize the required spreadsheet access if prompted.
-4. Import the demo CSV into the Tasks tab (exact header order; replace current sheet). Alternatively paste its rows below the existing header.
-5. Choose TaskFlow AI → Refresh controls. To report on requests, import the separate request CSV into a tab named Requests, then choose TaskFlow AI → Refresh request queue controls.
 
-The Apps Script provides a sheet-native controlled task register and exception report. This is a manual CSV bridge, not a live synchronization service; script requires user setup and has not been executed in a real spreadsheet environment.
+Use **Google Workspace** in the live application to generate a versioned operational snapshot covering seven structured registers. Install [Code.gs](google-sheets/Code.gs) and [WorkspaceCore.gs](google-sheets/WorkspaceCore.gs) in the Apps Script project attached to a dedicated blank Google Sheet, initialize its bridge, then copy the transfer into **TF Import!A2** and run the import menu. The script validates the snapshot, enforces a document lock, checks existing headers, prevents a completed snapshot from being reimported, writes the managed tabs, and produces an as-of summary, exception report and import log. It does not send data to Google automatically.
 
-Google documentation: https://developers.google.com/apps-script/guides/bound and https://developers.google.com/apps-script/guides/menus
+See the [complete installation and test guide](docs/google-workspace.md). Previous single-register CSV controls remain available in the script menu for backwards compatibility. The new bridge has passed local Apps Script-compatible mock-runtime tests; installation and execution in a real Google account remain pending.
 
 ## Reproducible tests
-Run `node --test tests/*.test.js` with a modern Node.js version. 84 tests currently pass, covering validation, evidence, CSV safety, exception management, routing, SLA, controlled stage transitions, semiannual cycles public data integrity/import controls release readiness/approval gates, client onboarding, relationship contacts, weekly reminders, workflow execution and impact modeling. Browser interactions should be checked against the UAT checklist in `docs/business-analysis.md`.
+Run `node --test tests/*.test.js` with a modern Node.js version. 94 tests currently pass, covering validation, evidence, CSV safety, exception management, routing, SLA, controlled stage transitions, semiannual cycles, public data integrity, release readiness, client onboarding, relationship management, weekly reminders, workflow execution, impact modeling and workspace snapshot import. Browser interactions should be checked against the UAT checklist in `docs/business-analysis.md`.
 
 ## Limitations and next steps
 Models are accessed through their own UI. No API, automated model invocation, authentication, RBAC or server-side persistence is implemented. Local audit history is editable by the browser user and is not a tamper-proof enterprise audit log. Model comparison reports validation/coverage, not verified accuracy; actual provider outputs must be collected and reviewed. Multi-user concurrency, protected data handling, access controls, and a real deployment require further work.

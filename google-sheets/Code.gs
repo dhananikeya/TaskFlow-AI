@@ -2,6 +2,9 @@
 const TF_HEADERS = ['id','title','owner','due','status','priority','blocker'];
 function onOpen() {
   SpreadsheetApp.getUi().createMenu('TaskFlow AI')
+    .addItem('Initialize workspace bridge','initializeWorkspaceBridge')
+    .addItem('Import workspace snapshot','importWorkspaceSnapshot')
+    .addSeparator()
     .addItem('Initialize tracker','initializeTracker')
     .addItem('Refresh controls','refreshControls')
     .addItem('Refresh request queue controls','refreshRequestControls')
@@ -70,4 +73,69 @@ function refreshRequestControls() {
   out.getRange(7,1,1,6).setValues([['Control','Request ID','Request','Team','Owner','Action']]).setBackground('#102943').setFontColor('#ffffff').setFontWeight('bold');
   if(exceptions.length)out.getRange(8,1,exceptions.length,6).setValues(exceptions);
   out.autoResizeColumns(1,6);
+}
+
+// Snapshot bridge: install only in a dedicated synthetic sandbox spreadsheet.
+// Managed TF-prefixed tabs are replaceable snapshots, never the source of operational truth.
+const TF_BRIDGE_META = {
+ 'TF Import':['chunk_index','chunk_payload'],
+ 'TF Summary':['metric','value'],
+ 'TF Exceptions':['domain','id','title','owner','finding'],
+ 'TF Import Log':['snapshot_id','source_as_of','imported_at','status','rows']
+};
+function bridgeHeaders(){return Object.assign({},TFWorkspace.schemas,TF_BRIDGE_META);}
+function bridgePreflight(ss){
+ const definitions=bridgeHeaders();
+ for(const [name,headers] of Object.entries(definitions)){
+  const sh=ss.getSheetByName(name);
+  if(sh&&sh.getLastRow()>0&&sh.getRange(1,1,1,headers.length).getDisplayValues()[0].join('|')!==headers.join('|'))throw Error('Existing tab has an unexpected header: '+name+'. Use a dedicated sandbox; no existing tab was replaced.');
+ }
+}
+function bridgeEnsure(ss){
+ bridgePreflight(ss);
+ for(const [name,headers] of Object.entries(bridgeHeaders())){
+  const sh=ss.getSheetByName(name)||ss.insertSheet(name);
+  if(sh.getLastRow()===0)sh.getRange(1,1,1,headers.length).setValues([headers]);
+  sh.setFrozenRows(1);sh.getRange(1,1,1,headers.length).setBackground('#16243a').setFontColor('#ffffff').setFontWeight('bold');
+ }
+}
+function initializeWorkspaceBridge(){
+ const lock=LockService.getDocumentLock();lock.waitLock(30000);
+ try{bridgeEnsure(SpreadsheetApp.getActiveSpreadsheet());SpreadsheetApp.flush();}
+ finally{lock.releaseLock();}
+}
+function bridgeWrite(sh,rows,width){
+ const old=Math.max(0,sh.getLastRow()-1);
+ if(rows.length>sh.getMaxRows()-1)sh.insertRowsAfter(sh.getMaxRows(),rows.length+1-sh.getMaxRows());
+ if(rows.length)sh.getRange(2,1,rows.length,width).setValues(rows.map(row=>row.map(TFWorkspace.safeCell)));
+ if(old>rows.length)sh.getRange(rows.length+2,1,old-rows.length,width).clearContent();
+}
+function importWorkspaceSnapshot(){
+ const lock=LockService.getDocumentLock();lock.waitLock(30000);
+ try{
+  const ss=SpreadsheetApp.getActiveSpreadsheet();bridgePreflight(ss);
+  const staging=ss.getSheetByName('TF Import');if(!staging||staging.getLastRow()<2)throw Error('Initialize the bridge and paste a fresh transfer at TF Import!A2.');
+  const count=staging.getLastRow()-1;if(count>TFWorkspace.maxChunks)throw Error('Too many transfer chunks.');
+  const payload=TFWorkspace.decode(staging.getRange(2,1,count,2).getValues());
+  const report=TFWorkspace.derive(payload);
+  bridgeEnsure(ss);const log=ss.getSheetByName('TF Import Log');
+  const prior=log.getLastRow()>1?log.getRange(2,1,log.getLastRow()-1,4).getValues():[];
+  if(prior.some(row=>String(row[0])===payload.id&&row[3]==='Complete'))return 'Snapshot already imported; no changes.';
+  // All schema/ID/size validation has finished before changing the managed tables.
+  const targets=Object.entries(payload.tables).map(([name,t])=>[name,t.rows,t.headers.length]);
+  targets.push(['TF Summary',report.summary,2],['TF Exceptions',report.flags,5]);
+  const backups=targets.map(([name,rows,width])=>{const sh=ss.getSheetByName(name),old=sh.getLastRow()-1;return [name,old>0?sh.getRange(2,1,old,width).getValues():[],width];});
+  const rowCount=Object.values(payload.tables).reduce((n,t)=>n+t.rows.length,0);
+  try{
+   for(const [name,rows,width] of targets)bridgeWrite(ss.getSheetByName(name),rows,width);
+   SpreadsheetApp.flush();
+   log.appendRow([payload.id,payload.asOf,new Date().toISOString(),'Complete',rowCount]);
+   SpreadsheetApp.flush();
+  } catch(error){
+   let rollbackFailed=false;for(const [name,rows,width] of backups){try{bridgeWrite(ss.getSheetByName(name),rows,width);}catch(e){rollbackFailed=true;}}
+   try{SpreadsheetApp.flush();log.appendRow([payload.id,payload.asOf,new Date().toISOString(),rollbackFailed?'Rollback incomplete':'Failed; restored',rowCount]);SpreadsheetApp.flush();}catch(e){rollbackFailed=true;}
+   throw Error('Import failed; '+(rollbackFailed?'inspect managed tabs and restore from prior export.':'prior values restored.')+' '+error.message);
+  }
+  return 'Imported '+rowCount+' rows for '+payload.asOf+'.';
+ }finally{lock.releaseLock();}
 }

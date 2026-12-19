@@ -292,3 +292,9 @@ footer{font-size:11px;color:var(--muted);padding-top:22px}
 #impactCost{width:240px}
 #automationReport{margin-top:10px}
 @media(max-width:720px){.automation-workflow-row{flex-direction:column;align-items:flex-start}.automation-workflow-actions{flex-wrap:wrap}.automation-workflow-actions button{min-height:34px}}
+/* Google Workspace bridge */
+.workspace-steps{padding-left:20px;color:var(--secondary);font-size:13px;line-height:1.75;margin:12px 0 17px}
+.workspace-steps li{margin:7px 0}
+#workspaceStatus{font-size:12px;margin-top:10px}
+#workspacebridge .actions a{font-size:12px;font-weight:650;color:var(--primary);text-decoration:none}
+#workspacebridge .actions a:hover{text-decoration:underline}
