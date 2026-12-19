@@ -62,7 +62,7 @@ The dependency-free Node suite passed 22/22 tests (including request routing, SL
 | Process change | Business Process Operations | 5 calendar days |
 | Control exception | Operational Controls | 1 calendar day |
 
-These are fictional rules for the portfolio demonstration, not Capital One policies.
+These are fictional rules for the portfolio demonstration, not employer policies.
 
 ### Request lifecycle acceptance criteria
 - Intake retains the source context and assigns the category-specific team and SLA.
@@ -75,4 +75,7 @@ These are fictional rules for the portfolio demonstration, not Capital One polic
 - Exported case CSV can be used with a separate Sheets reporting tab.
 
 ### Demo narrative
-A synthetic reporting discrepancy enters the queue. The business analyst submits the request and source note; the routing rule assigns Data & Reporting Operations. An owner accepts work, records a blocker if data is unavailable, and resumes after receipt. The owner documents reconciliation; an independent reviewer accepts or returns for rework. The dashboard and daily report show open exceptions and lifecycle stage. AI prompt studio separately extracts meeting actions with source evidence and human approval. This mirrors enterprise workflow concepts without reproducing a vendor product or claiming knowledge of Capital One's internal systems.
+A synthetic reporting discrepancy enters the queue. The business analyst submits the request and source note; the routing rule assigns Data & Reporting Operations. An owner accepts work, records a blocker if data is unavailable, and resumes after receipt. The owner documents reconciliation; an independent reviewer accepts or returns for rework. The dashboard and daily report show open exceptions and lifecycle stage. AI prompt studio separately extracts meeting actions with source evidence and human approval. This mirrors enterprise workflow concepts without reproducing a vendor product or claiming knowledge of any employer's internal systems.
+
+## Semiannual review lifecycle — iteration 3
+See [review-cycle requirements and UAT](review-cycle.md) for the scheduled cycle rules, draft reminder controls, acceptance criteria and verified test status.

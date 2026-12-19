@@ -10,9 +10,9 @@ An independent business process automation project for teams that need a reliabl
 
 - **[Guided demo walkthrough](docs/demo-walkthrough.md)** — a two-minute walkthrough using a fictional reporting discrepancy.
 - **[Business analysis and acceptance criteria](docs/business-analysis.md)** — process scope, controls and test scenarios.
-- **26 automated tests passed** locally (Node.js). No external AI credentials are required.
+- **36 automated tests passed** locally (Node.js). No external AI credentials are required.
 
-The public GitHub Pages application is live. Start with the **Guided demo** to follow a synthetic reporting discrepancy through intake, routing, assignment, exception handling, and independent review. The app also runs locally as described below.
+The public GitHub Pages application is served from this repository. Start with the **Guided demo** to follow a synthetic reporting discrepancy through intake, routing, assignment, exception handling, and independent review. The app also runs locally as described below.
 
 ## Business problem
 Daily updates arrive as inconsistent, unstructured notes. Teams spend time reconciling action items, identifying missing owners and dates, and collecting status for stakeholders. TaskFlow AI separates AI-assisted extraction from human-controlled record changes, then runs deterministic operational checks.
@@ -38,6 +38,18 @@ Open `index.html` in a modern browser, or serve the directory with `python -m ht
 The request intake captures the requesting stakeholder, existing business problem, and desired outcome or acceptance criteria; it previews rule-based workstream routing, SLA date, and independent review requirements. The reporting view calculates stage distribution, open workload by workstream, overdue requests, due-soon commitments, on-time closure rate, and calendar-day cycle time directly from the local request register. When no dated closures exist, the closure metrics display an unavailable indicator rather than a fabricated score.
 
 The AI workspace includes three synthetic scenarios (daily operations, access request follow-up, and control exception review). Sample responses are explicitly labeled as fixtures; actual Claude or Gemini outputs can be pasted for validation.
+
+## Semiannual review cycle automation
+
+Open **Semiannual reviews** in the navigation. Choose a year and H1/H2 to preview four synthetic workstream reviews. H1 opens June 1 with a June 30 deadline; H2 opens December 1 with a December 31 deadline. These illustrative dates are configurable in the source and are not an employer policy.
+
+- **Run cycle automation** generates assigned cases with deterministic cycle IDs, a fixed deadline and source evidence requirements. Re-running preserves existing cases and creates only missing ones.
+- Open each review case to execute the same controlled lifecycle as regular requests: work, blockers, resolution evidence, independent approval and closure.
+- **Run reminder scan** creates local draft reminders for open reviews due within seven calendar days or overdue. Drafts are deduplicated per case, type and calendar day. Overdue drafts route to the workstream; upcoming drafts route to the owner.
+- Review metrics, control exceptions, request CSV and activity history reflect the generated work. Copy drafts for manual follow-up; nothing is delivered or scheduled in the background.
+- A late cycle launch retains its original deadline and identifies overdue work rather than moving the goalpost.
+
+See [review-cycle requirements and verification](docs/review-cycle.md).
 
 ## Visual workflow
 
@@ -85,7 +97,7 @@ The Apps Script provides a sheet-native controlled task register and exception r
 Google documentation: https://developers.google.com/apps-script/guides/bound and https://developers.google.com/apps-script/guides/menus
 
 ## Reproducible tests
-Run `node --test tests/*.test.js` with a modern Node.js version. 26 tests currently pass, covering validation, evidence, CSV safety, exception management, routing, SLA and controlled stage transitions. Browser interactions should be checked against the UAT checklist in `docs/business-analysis.md`.
+Run `node --test tests/*.test.js` with a modern Node.js version. 36 tests currently pass, covering validation, evidence, CSV safety, exception management, routing, SLA, controlled stage transitions and semiannual cycle generation/reminders. Browser interactions should be checked against the UAT checklist in `docs/business-analysis.md`.
 
 ## Limitations and next steps
 Models are accessed through their own UI. No API, automated model invocation, authentication, RBAC or server-side persistence is implemented. Local audit history is editable by the browser user and is not a tamper-proof enterprise audit log. Model comparison reports validation/coverage, not verified accuracy; actual provider outputs must be collected and reviewed. Multi-user concurrency, protected data handling, access controls, and a real deployment require further work.
