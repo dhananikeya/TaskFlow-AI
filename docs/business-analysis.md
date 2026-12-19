@@ -82,3 +82,6 @@ See [review-cycle requirements and UAT](review-cycle.md) for the scheduled cycle
 
 ## Public reference records — iteration 4
 See [public data provenance and field mapping](public-data.md). The real complaint register is a read-only external reference and does not change the fictional internal workstreams, timestamps, assignments or evidence requirements.
+
+## Release plan management — iteration 5
+See [release requirements and UAT](release-management.md) for dependency-linked readiness, independent approval, rescheduling, rollback planning and execution controls. Real CFPB complaint rows remain external references; release approvals and execution are simulated.

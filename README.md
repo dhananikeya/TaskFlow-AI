@@ -10,7 +10,7 @@ An independent business process automation project for teams that need a reliabl
 
 - **[Guided demo walkthrough](docs/demo-walkthrough.md)** — a two-minute walkthrough using a fictional reporting discrepancy.
 - **[Business analysis and acceptance criteria](docs/business-analysis.md)** — process scope, controls and test scenarios.
-- **44 automated tests passed** locally (Node.js). No external AI credentials are required.
+- **57 automated tests passed** locally (Node.js). No external AI credentials are required.
 
 The public GitHub Pages application is served from this repository. Start with the **Guided demo** to follow a synthetic reporting discrepancy through intake, routing, assignment, exception handling, and independent review. The app also runs locally as described below.
 
@@ -59,6 +59,14 @@ Open **Semiannual reviews** in the navigation. Choose a year and H1/H2 to previe
 
 See [review-cycle requirements and verification](docs/review-cycle.md).
 
+## Release plan management
+
+Open **Release plans** to create a planned operational change or load a fictional intake form improvement linked to the existing process change case. Each plan includes an accountable owner, planned date, scope, rollback strategy and one or more live request dependencies. Approvals require every dependency to be closed, all three evidence gates completed (business acceptance, technical validation, change readiness), decision notes and a reviewer name different from the owner.
+
+Material edits and reopening reset readiness gates; approved plans cannot be edited until reopened. Recording execution requires approval, continuing readiness, an execution note and reaching the planned date. No real deployments, change approvals or notifications are performed. Release risks and portfolio summary join the control center, stakeholder report and local activity history.
+
+See [release requirements, control rules and UAT](docs/release-management.md).
+
 ## Visual workflow
 
 ```mermaid
@@ -105,7 +113,7 @@ The Apps Script provides a sheet-native controlled task register and exception r
 Google documentation: https://developers.google.com/apps-script/guides/bound and https://developers.google.com/apps-script/guides/menus
 
 ## Reproducible tests
-Run `node --test tests/*.test.js` with a modern Node.js version. 44 tests currently pass, covering validation, evidence, CSV safety, exception management, routing, SLA, controlled stage transitions, semiannual cycles and public data integrity/import controls. Browser interactions should be checked against the UAT checklist in `docs/business-analysis.md`.
+Run `node --test tests/*.test.js` with a modern Node.js version. 57 tests currently pass, covering validation, evidence, CSV safety, exception management, routing, SLA, controlled stage transitions, semiannual cycles public data integrity/import controls and release readiness/approval gates. Browser interactions should be checked against the UAT checklist in `docs/business-analysis.md`.
 
 ## Limitations and next steps
 Models are accessed through their own UI. No API, automated model invocation, authentication, RBAC or server-side persistence is implemented. Local audit history is editable by the browser user and is not a tamper-proof enterprise audit log. Model comparison reports validation/coverage, not verified accuracy; actual provider outputs must be collected and reviewed. Multi-user concurrency, protected data handling, access controls, and a real deployment require further work.

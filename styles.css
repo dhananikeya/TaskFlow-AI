@@ -241,3 +241,26 @@ footer{font-size:11px;color:var(--muted);padding-top:22px}
 #publicDetailInfo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;margin-bottom:16px}
 #publicDetailStatus{margin-top:9px;font-size:12px;color:var(--danger)}
 @media(max-width:720px){.public-source{flex-wrap:wrap;gap:8px}.public-filters .search-field{min-width:100%}.public-filters select{max-width:100%;flex:1}.public-pagination{flex-wrap:wrap}#publicDetailInfo{grid-template-columns:1fr}}
+/* Release portfolio */
+.release-filters{margin-bottom:14px}
+#releaseMessage,#releaseError,#releaseEditorError{font-size:12px;margin-top:10px;color:var(--danger)}
+#releaseMessage{color:var(--secondary)}
+#releaseEditor,#releaseDetail{width:min(750px,94vw)}
+.release-info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;margin-bottom:20px}
+.release-dependency-list,.release-gate-list,.dependency-picker{border:1px solid var(--line);border-radius:7px;margin:10px 0 20px;overflow:hidden}
+.release-list-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px;border-bottom:1px solid var(--line-subtle)}
+.release-list-row:last-child{border:0}.release-list-row>div{min-width:0;flex:1}
+.release-list-row strong,.dependency-option strong{font-size:12px;font-weight:650;display:block;color:var(--ink);overflow-wrap:anywhere}
+.release-list-row small,.dependency-option small{display:block;font-size:11px;color:var(--muted);line-height:1.5;overflow-wrap:anywhere;margin-top:4px}
+.release-list-row button{flex:none;font-size:12px;padding:6px 10px;min-height:32px}
+.dependency-picker{max-height:230px;overflow:auto}
+.dependency-option{display:flex;align-items:flex-start;gap:10px;margin:0;padding:12px;border-bottom:1px solid var(--line-subtle)}
+.dependency-option:last-child{border:0}.dependency-option input{width:auto;min-height:0;margin:2px 0;flex:none}
+.form-hint{font-size:12px;margin-top:5px}
+.release-action-form{background:#f5f7fa;border:1px solid var(--line);border-radius:8px;padding:15px;margin-bottom:16px}
+.release-action-form label:first-child{margin-top:0}
+.release-action-form .actions{justify-content:flex-start;margin-top:12px}
+.release-risk{color:var(--danger);font-weight:650}
+#releaseHistory{padding-left:19px;font-size:12px;color:var(--secondary);line-height:1.7}
+#releaseReport{margin-top:10px}
+@media(max-width:720px){.release-info{grid-template-columns:1fr}}
