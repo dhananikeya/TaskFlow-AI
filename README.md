@@ -1,8 +1,8 @@
 # TaskFlow AI — Enterprise Business Process Automation
 
-**Project owner:** Keya Dhanani · Independent portfolio prototype · Synthetic data only
+**Project owner:** Keya Dhanani · Independent software development project · Synthetic data only
 
-TaskFlow AI demonstrates how an internal solutions team can analyze operational inefficiencies, translate requirements into business rules, build workflows, and validate a working solution. This is an enterprise portfolio candidate, not production software or an employer-affiliated project.
+TaskFlow AI demonstrates how an internal solutions team can analyze operational inefficiencies, translate requirements into business rules, build workflows, and validate a working solution. The project is under active development using synthetic data; it is not production software or affiliated with an employer.
 
 ## Start the demonstration
 
@@ -21,7 +21,7 @@ Open `index.html` in a modern browser or run `python -m http.server 8000` from t
 
 ## Business context
 
-Two illustrative use cases address dispersed semiannual responsibility spreadsheets and manual follow-up for approximately 10–20 clients. Five functional labels (Client Support, Manager Task Cases, Digital, Disputes / Arbitrators, Relationship Group) represent possible business areas; the organization of four departments remains an interview/discovery question.
+Two illustrative use cases address dispersed semiannual responsibility spreadsheets and manual follow-up for approximately 10–20 clients. Five functional labels (Client Support, Manager Task Cases, Digital, Disputes / Arbitrators, Relationship Group) represent possible business areas; department boundaries are configurable assumptions to validate during stakeholder discovery.
 
 ## Architecture
 ```mermaid
@@ -54,7 +54,7 @@ The two browser workspaces share navigation and visual identity; their existing 
 | Release readiness | Manual run and submission gate | Evidence-backed dependencies, required checkpoints, go/no-go decision and exception history |
 | Management report | Manual run; proposed weekly schedule | Cross-register calculated KPI snapshot and execution log |
 
-## 10–15 minute interview demo
+## Workflow walkthrough
 
 1. Show overview, explain source problems and synthetic sample records.
 2. Create a responsibility with separate owner and reviewer; submit evidence. Try approval as the owner, show rejection, then approve as designated reviewer.
@@ -64,7 +64,7 @@ The two browser workspaces share navigation and visual identity; their existing 
 6. Open Release management; resolve the sample UAT blocker, complete UAT, rollback and communication checkpoints, submit readiness, approve as the independent reviewer, and record the synthetic release.
 7. Record a fictional relationship interaction; inspect the cross-register report and audit after opening the operations studio.
 8. Open Task & case / AI studio, demonstrate guided lifecycle and safe AI proposal approval.
-9. Discuss Apps Script companion, limitations, SOP, UAT and next steps. Do not imply live Workspace execution unless actually verified.
+9. Review the Apps Script companion, operating procedures, verification status and outstanding integration work.
 
 ## Google Workspace setup
 
@@ -100,7 +100,7 @@ For browser UAT: install Playwright and Chromium using your authorized local dev
 - [Original case demo walkthrough](docs/demo-walkthrough.md)
 - [Verification and release gates](docs/verification.md)
 
-The operating assumptions, KPI formulas, interview questions, acceptance criteria and production gates are illustrative. No stakeholder interviews, real activation rates, enterprise deployment, or measured cost savings are claimed.
+The operating assumptions, KPI formulas, discovery questions, acceptance criteria and production gates are illustrative. No stakeholder interviews, real activation rates, enterprise deployment, or measured cost savings are claimed.
 
 ## Known limitations
-Browser local persistence is single-user and editable. Mock tests do not verify server deployment, access scopes, scheduling, real email, response time or UI layout. Separate App Script portal still has reduced UI parity. Synthetic owner name checks are not proof of real segregation of duties; production requires authenticated roles, immutable audit, transaction safety, retry and incident handling, spreadsheet permissions, backup/restore and actual UAT. No direct AI-provider integration exists. Release management, cross-register reporting and the AI workbench are browser-candidate features; they have not yet been ported to the private Workspace pilot. Common transactional IDs, bulk migration, provider evaluation and real access controls remain future work. The project owner will prepare the live demonstration and interview presentation separately.
+Browser local persistence is single-user and editable. Mock tests do not verify server deployment, access scopes, scheduling, real email, response time or UI layout. Separate App Script portal still has reduced UI parity. Synthetic owner name checks are not proof of real segregation of duties; production requires authenticated roles, immutable audit, transaction safety, retry and incident handling, spreadsheet permissions, backup/restore and actual UAT. No direct AI-provider integration exists. Release management, cross-register reporting and the AI workbench are browser-candidate features; they have not yet been ported to the private Workspace pilot. Common transactional IDs, bulk migration, provider evaluation and real access controls remain future work. 
