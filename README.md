@@ -2,17 +2,34 @@
 
 An independent business process automation project for teams that need a reliable daily view of work, blockers and commitments. Public reference data and simulated workspace records; independent project, not affiliated with any employer.
 
-## Getting started
+## Live application
 
-[**Launch the live TaskFlow AI application**](https://dhananikeya.github.io/TaskFlow-AI/) · [**View the guided walkthrough**](docs/demo-walkthrough.md)
+**[Open TaskFlow AI — interactive website ↗](https://dhananikeya.github.io/TaskFlow-AI/)**
 
-**Project scope:** Business process analysis, rules-based automation, internal request tracking, and responsible AI-assisted task extraction. The guided demo illustrates a complete request lifecycle with an auditable sequence of stage transitions.
+No sign-in, installation or API key is required for the local workflows. The application uses public reference data and explicitly fictional internal work records.
 
-- **[Guided demo walkthrough](docs/demo-walkthrough.md)** — a two-minute walkthrough using a fictional reporting discrepancy.
-- **[Business analysis and acceptance criteria](docs/business-analysis.md)** — process scope, controls and test scenarios.
-- **72 automated tests passed** locally (Node.js). No external AI credentials are required.
+| 1,873 | 2 | 5 | 84 |
+| ---: | ---: | ---: | ---: |
+| Public complaint records | Business use cases | Executable workflows | Automated tests passed |
 
-The public GitHub Pages application is served from this repository. Start with the **Guided demo** to follow a synthetic reporting discrepancy through intake, routing, assignment, exception handling, and independent review. The app also runs locally as described below.
+![TaskFlow AI workflow architecture: public reference data informs two simulated workstreams, executed through shared operational controls, reporting and impact measurement.](docs/assets/workflow-architecture.png)
+
+## Product overview
+
+TaskFlow AI is an independent enterprise operations prototype designed around two business problems: fragmented task and case management, and inconsistent client onboarding and relationship follow-up.
+
+| Module | Capability |
+|---|---|
+| [Centralized case management](docs/business-analysis.md) | Intake, accountable routing, SLA, evidence, exceptions and independent review |
+| [Semiannual review cycles](docs/review-cycle.md) | Recurring work creation and review reminder drafts |
+| [Release management](docs/release-management.md) | Live case dependencies, readiness evidence and approval gates |
+| [Client onboarding](docs/client-onboarding.md) | Checklist verification, controlled activation and weekly relationship follow-up |
+| [Public case intelligence](docs/public-data.md) | Real CFPB reference sample, analytics, inspection and CSV export |
+| [Automation and operational impact](docs/automation-impact.md) | On-demand workflow execution, run history and estimated business impact |
+| AI-assisted extraction | Structured Claude/Gemini prompts, evidence validation and human approval |
+| Google Workspace bridge | Manual CSV transfer and bound Apps Script controls |
+
+**Explore the application:** Start from [the live website](https://dhananikeya.github.io/TaskFlow-AI/), visit Public case data to inspect real reference cases, run the controlled workflows in Automation center, then review the execution history and Operational impact page. See the [guided workflow walkthrough](docs/demo-walkthrough.md) and [requirements / acceptance criteria](docs/business-analysis.md).
 
 ## Real-world reference dataset
 
@@ -79,6 +96,14 @@ Open **Client onboarding** for a fictional client register informed by the publi
 
 See [onboarding requirements and UAT](docs/client-onboarding.md).
 
+## Workflow automation and operational impact
+
+The **Automation center** centralizes five operator-run workflows: semiannual generation, review reminders, weekly client reminders, cross-workstream exception scanning, and release readiness scanning. Runs preserve status, scope, counts, outputs, findings, error details and local elapsed time. Existing review and onboarding run buttons use the same engine. Idempotency protects generated review cases and draft reminders; no-op and failed runs are recorded.
+
+The **Operational impact** view calculates actual generated-output counts from the new execution log, applies editable illustrative manual/assisted minutes per output and hourly labor rate, and estimates labor value, net benefit and ROI for the corresponding attributable period cost. Read-only scans, failed runs, pre-console activity and no-ops are excluded from modeled savings. Estimates are not measured business outcomes. ROI is unavailable when period cost is zero.
+
+See [automation and impact methodology](docs/automation-impact.md).
+
 ## Visual workflow
 
 ```mermaid
@@ -125,7 +150,7 @@ The Apps Script provides a sheet-native controlled task register and exception r
 Google documentation: https://developers.google.com/apps-script/guides/bound and https://developers.google.com/apps-script/guides/menus
 
 ## Reproducible tests
-Run `node --test tests/*.test.js` with a modern Node.js version. 72 tests currently pass, covering validation, evidence, CSV safety, exception management, routing, SLA, controlled stage transitions, semiannual cycles public data integrity/import controls release readiness/approval gates, client onboarding, relationship contacts and weekly reminder controls. Browser interactions should be checked against the UAT checklist in `docs/business-analysis.md`.
+Run `node --test tests/*.test.js` with a modern Node.js version. 84 tests currently pass, covering validation, evidence, CSV safety, exception management, routing, SLA, controlled stage transitions, semiannual cycles public data integrity/import controls release readiness/approval gates, client onboarding, relationship contacts, weekly reminders, workflow execution and impact modeling. Browser interactions should be checked against the UAT checklist in `docs/business-analysis.md`.
 
 ## Limitations and next steps
 Models are accessed through their own UI. No API, automated model invocation, authentication, RBAC or server-side persistence is implemented. Local audit history is editable by the browser user and is not a tamper-proof enterprise audit log. Model comparison reports validation/coverage, not verified accuracy; actual provider outputs must be collected and reviewed. Multi-user concurrency, protected data handling, access controls, and a real deployment require further work.

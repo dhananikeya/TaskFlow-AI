@@ -34,23 +34,7 @@ window.renderReviews=function(){
 function changeCycle(){$('reviewStatus').textContent='';renderReviews();}
 $('reviewYear').oninput=changeCycle;
 $('reviewHalf').onchange=changeCycle;
-$('launchReviews').onclick=()=>{
-  try{
-    const result=R.launch(state.cases,...selection());
-    if(!result.created.length)return $('reviewStatus').textContent='All review cases already exist.';
-    state.cases=result.cases;
-    record('Review cycle launched · '+result.cycle.id,null,{cycle:result.cycle,created:result.created,skipped:result.skipped});
-    $('reviewStatus').textContent=result.created.length+' assigned cases created; '+result.skipped+' existing cases preserved. Open any row to complete its review.';
-  }catch(e){$('reviewStatus').textContent=e.message;}
-};
-$('scanReminders').onclick=()=>{
-  try{
-    const p=reviewPlan(),drafts=R.reminders(state.cases,state.reviewOutbox,reviewToday(),p.cycle.id);
-    if(!drafts.length)return $('reviewStatus').textContent='No new reminder drafts qualify today.';
-    state.reviewOutbox.push(...drafts);
-    record('Review reminder scan · '+p.cycle.id,null,{drafts});
-    $('reviewStatus').textContent=drafts.length+' draft(s) added to the local outbox; no messages were sent.';
-  }catch(e){$('reviewStatus').textContent=e.message;}
-};
+$('launchReviews').onclick=()=>{const [year,half]=selection(),run=runAutomation('cycle-launch',{year,half});$('reviewStatus').textContent=run.message;};
+$('scanReminders').onclick=()=>{const [year,half]=selection(),run=runAutomation('review-reminders',{year,half});$('reviewStatus').textContent=run.message;};
 $('copyReminders').onclick=()=>{const p=reviewPlan(),drafts=state.reviewOutbox.filter(x=>x.cycle===p.cycle.id);copy(drafts.map(x=>x.date+' | '+x.recipient+' | '+x.message).join('\n'));};
 renderReviews();

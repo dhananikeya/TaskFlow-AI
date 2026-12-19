@@ -88,3 +88,6 @@ See [release requirements and UAT](release-management.md) for dependency-linked 
 
 ## Client onboarding and relationship management — iteration 6
 See [client onboarding requirements and UAT](client-onboarding.md). The CFPB opening-account complaint data provides domain context; client identity, document status, approvals, activation and relationship history are fictional.
+
+## Central execution and modeled impact — iteration 7
+See [automation and impact methodology](automation-impact.md) for operator trigger semantics, recorded outputs, no-op/failure handling and the distinction between actual counts and estimated savings.
