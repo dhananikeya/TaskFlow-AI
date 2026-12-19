@@ -1,6 +1,7 @@
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.Workflow=api;})(typeof globalThis!=='undefined'?globalThis:this,function(){
 'use strict';
 const templates={
+'Public complaint exercise':{team:'Customer Operations (sandbox)',sla:5,steps:['Intake','Assigned','In progress','Review','Closed'],review:'Verify simulated investigation and evidence; public CFPB response is reference data only.'},
 'Semiannual review':{team:'Operational Controls',sla:30,steps:['Intake','Assigned','In progress','Review','Closed'],review:'Confirm review evidence, documented exceptions and independent approval.'},
 'Access request':{team:'Identity & Access Operations',sla:3,steps:['Intake','Assigned','In progress','Review','Closed'],review:'Confirm access decision and evidence; reviewer must differ from owner.'},
 'Reporting discrepancy':{team:'Data & Reporting Operations',sla:2,steps:['Intake','Assigned','In progress','Review','Closed'],review:'Verify reconciliation evidence and accept or reject the correction.'},

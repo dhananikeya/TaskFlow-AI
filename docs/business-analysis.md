@@ -79,3 +79,6 @@ A synthetic reporting discrepancy enters the queue. The business analyst submits
 
 ## Semiannual review lifecycle — iteration 3
 See [review-cycle requirements and UAT](review-cycle.md) for the scheduled cycle rules, draft reminder controls, acceptance criteria and verified test status.
+
+## Public reference records — iteration 4
+See [public data provenance and field mapping](public-data.md). The real complaint register is a read-only external reference and does not change the fictional internal workstreams, timestamps, assignments or evidence requirements.

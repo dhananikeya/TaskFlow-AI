@@ -1,6 +1,6 @@
 # TaskFlow AI — Enterprise Operations Management
 
-An independent business process automation project for teams that need a reliable daily view of work, blockers and commitments. Synthetic data only; independent project, not affiliated with any employer.
+An independent business process automation project for teams that need a reliable daily view of work, blockers and commitments. Public reference data and simulated workspace records; independent project, not affiliated with any employer.
 
 ## Getting started
 
@@ -10,9 +10,17 @@ An independent business process automation project for teams that need a reliabl
 
 - **[Guided demo walkthrough](docs/demo-walkthrough.md)** — a two-minute walkthrough using a fictional reporting discrepancy.
 - **[Business analysis and acceptance criteria](docs/business-analysis.md)** — process scope, controls and test scenarios.
-- **36 automated tests passed** locally (Node.js). No external AI credentials are required.
+- **44 automated tests passed** locally (Node.js). No external AI credentials are required.
 
 The public GitHub Pages application is served from this repository. Start with the **Guided demo** to follow a synthetic reporting discrepancy through intake, routing, assignment, exception handling, and independent review. The app also runs locally as described below.
+
+## Real-world reference dataset
+
+**Public case data** provides a historical read-only sample of **1,873 real consumer complaints** on checking and savings accounts received October 1–7, 2026, from the [CFPB Consumer Complaint Database](https://www.consumerfinance.gov/data-research/consumer-complaints/). The Bureau makes the published data freely available for use. It is relevant to intake, issue classification, routing, documented responses and reported timeliness in financial-services operations.
+
+The snapshot retains only structured source fields; no narratives, ZIP, state or consumer demographics. Search and filter the register, inspect actual source records, view computed distributions and download filtered CSV. Create a **sandbox investigation** from a selected complaint to exercise the separate TaskFlow workflow. Simulated owner, deadline, evidence and review are not real company internal data or inferred outcomes. The reported forwarding time is not case resolution time. The sample is not representative of all customer experiences or company performance.
+
+See [source provenance, field mapping and validation](docs/public-data.md).
 
 ## Business problem
 Daily updates arrive as inconsistent, unstructured notes. Teams spend time reconciling action items, identifying missing owners and dates, and collecting status for stakeholders. TaskFlow AI separates AI-assisted extraction from human-controlled record changes, then runs deterministic operational checks.
@@ -83,7 +91,7 @@ Meeting notes -> prompt builder -> external Claude / Gemini
 - Exact quotes establish traceability, not semantic correctness. The reviewer must verify each proposed field.
 - Changes store before/after snapshots in local audit history.
 - CSV export mitigates spreadsheet formula injection by prefixing risky values.
-- No credentials, proprietary information or real customer data are included.
+- No credentials, proprietary information or consumer-identifying details are included. The public reference dataset is separate from synthetic operational records.
 
 ## Google Workspace bridge
 1. Create a dedicated Google Sheet. Use a new blank file containing only synthetic data.
@@ -97,7 +105,7 @@ The Apps Script provides a sheet-native controlled task register and exception r
 Google documentation: https://developers.google.com/apps-script/guides/bound and https://developers.google.com/apps-script/guides/menus
 
 ## Reproducible tests
-Run `node --test tests/*.test.js` with a modern Node.js version. 36 tests currently pass, covering validation, evidence, CSV safety, exception management, routing, SLA, controlled stage transitions and semiannual cycle generation/reminders. Browser interactions should be checked against the UAT checklist in `docs/business-analysis.md`.
+Run `node --test tests/*.test.js` with a modern Node.js version. 44 tests currently pass, covering validation, evidence, CSV safety, exception management, routing, SLA, controlled stage transitions, semiannual cycles and public data integrity/import controls. Browser interactions should be checked against the UAT checklist in `docs/business-analysis.md`.
 
 ## Limitations and next steps
 Models are accessed through their own UI. No API, automated model invocation, authentication, RBAC or server-side persistence is implemented. Local audit history is editable by the browser user and is not a tamper-proof enterprise audit log. Model comparison reports validation/coverage, not verified accuracy; actual provider outputs must be collected and reviewed. Multi-user concurrency, protected data handling, access controls, and a real deployment require further work.
