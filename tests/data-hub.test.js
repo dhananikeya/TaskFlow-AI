@@ -116,3 +116,36 @@ test('expanded workflow conditions apply inclusive boundaries and never treat mi
  h.ctx.rule={name:'Rule',field:'Date',operator:'after',comparison:'2026-02-30',instruction:'Review',action:'Flag exception'};
  assert.throws(()=>h.run('makeRule(selected(),rule)'),/valid date/);
 });
+test('storage quota failure leaves previously saved dataset and workflow state intact',()=>{
+ const h=harness();seed(h);
+ const prior=h.saved.get('taskflow-data-hub-v2');
+ h.ctx.localStorage.setItem=()=>{throw Error('Quota exceeded');};
+ assert.throws(()=>h.run('commitLibrary([...library,parse(fixture,"second.csv")],1)'),/No changes saved/);
+ assert.equal(h.run('library.length'),1);
+ assert.equal(h.saved.get('taskflow-data-hub-v2'),prior);
+});
+test('Daily Tasks retains source lineage across manual and AI-approved edits and audit records',()=>{
+ const nodes=new Map(),sourceRef={kind:'data-hub-workflow',datasetId:'ds-1',row:7,actionId:'act',ruleId:'rule'};
+ const task={id:'TF-HUB-QA',title:'Review data',owner:'',due:'',status:'To do',priority:'Medium',blocker:'',source:sourceRef};
+ const stored=new Map([['taskflow-v1',JSON.stringify({tasks:[task],events:[]})]]);
+ const node=()=>({children:[],value:'',textContent:'',dataset:{},style:{},append(...x){this.children.push(...x)},replaceChildren(...x){this.children=x},close(){},querySelectorAll(){return this.children.filter(c=>c.type==='checkbox')}});
+ const doc={getElementById(id){if(!nodes.has(id))nodes.set(id,node());return nodes.get(id)},createElement:node,querySelectorAll(){return []}};
+ doc.getElementById('filter').value='All statuses';
+ const ctx=vm.createContext({TaskFlow:require('../core.js'),document:doc,window:{},localStorage:{getItem:k=>stored.get(k)||null,setItem:(k,v)=>stored.set(k,v)},setTimeout:()=>{},crypto:require('node:crypto').webcrypto,FormData:class {constructor(form){return Object.entries(form.values);}}});
+ const run=s=>vm.runInContext(s,ctx);
+ vm.runInContext(fs.readFileSync(path.join(__dirname,'../app.js'),'utf8'),ctx);
+ assert.match(doc.getElementById('rows').children[0].children[0].children[0].textContent,/Data Hub source row 7/);
+ run('editing="TF-HUB-QA";$("taskForm").onsubmit({preventDefault(){},target:{values:{title:"Review data",owner:"Maya",due:"",status:"In progress",priority:"Medium",blocker:""}}})');
+ assert.deepEqual(plain(run('state.tasks[0].source')),sourceRef);
+ assert.deepEqual(plain(run('state.events[0].after.source')),sourceRef);
+ ctx.response=JSON.stringify({tasks:[{existing_id:task.id,title:'Review data',owner:'Maya',due:'',status:'Done',priority:'Medium',blocker:'',evidence:'Maya completed Review data.'}],summary:'Completed',open_questions:[]});
+ run('$("notes").value="Maya completed Review data.";$("model").value="Claude";$("generate").onclick();$("response").value=response;$("validate").onclick()');
+ const preview=doc.getElementById('preview');
+ assert.equal(preview.children.length,6);
+ const checkbox=preview.children[4].children[0].children[0];
+ preview.querySelectorAll=()=>[checkbox];
+ preview.children[5].onclick();
+ assert.equal(run('state.tasks[0].status'),'Done');
+ assert.deepEqual(plain(run('state.tasks[0].source')),sourceRef);
+ assert.deepEqual(JSON.parse(stored.get('taskflow-v1')).events[0].after.source,sourceRef);
+});
