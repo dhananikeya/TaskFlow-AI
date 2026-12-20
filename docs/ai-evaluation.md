@@ -31,11 +31,31 @@ The fixed reference date is December 19, 2026. The same frozen task register, no
 - **Expected action matching**: each candidate must cite a source excerpt of at least 12 characters uniquely contained in one expected source sentence. Only one candidate can match each expected action. Other candidates are counted as unmatched/extra. Missing actions have zero field checks.
 - **Reference field checks**: six per expected action: existing ID, owner, due date, status, priority, blocker presence/absence. Text comparison for the first five ignores surrounding whitespace and case. Blocker meaning, task title, summary, and action intent remain human review requirements.
 - **Coverage metrics**: proportion of proposed candidates with owner/date/evidence present; coverage is not correctness. Unknown owners and dates can be intentional. Zero candidates or zero reference fields have no applicable rate.
+- **Scenario reference outcome**: Meets checks only when all expected actions match, every reference field passes, and there are zero unmatched candidates; otherwise Review required. A structural validation failure or custom case has no reference outcome. This does not certify semantic accuracy.
 - Empty response fields are not submitted, not model failures. A failed validation gate produces no reference score. A no-action case passes the expected-action condition only if no candidates are returned.
 - Provider/model metadata is self-reported; the harness does not authenticate the external service. Results cannot establish comparative model quality beyond these examples.
 
 ## QA and findings
 
-The local automated suite includes nine evaluation tests covering fixed context isolation, reference scoring, wrong fields despite valid schema, omissions, fabricated evidence, extra candidates, no-action cases, unsubmitted responses and custom notes. Fixtures are authored solely for testing, not provider outputs.
+The local automated suite includes ten evaluation tests covering fixed context isolation, reference scoring, wrong fields despite valid schema, omissions, fabricated evidence, extra candidates, no-action cases, unsubmitted responses and custom notes. Fixtures are authored solely for testing, not provider outputs.
 
 Actual provider-run evidence: **pending**. Do not infer or report a Claude/Gemini winner before actual outputs are collected. The evaluation tool never applies proposed changes to the operational workspace. Human approval is handled separately in AI prompt studio.
+
+## Live QA acceptance — December 19, 2026 (Eastern)
+
+The deployed evaluation workspace was tested with manually authored synthetic fixtures, not actual provider responses.
+
+| Check | Observed result |
+| --- | --- |
+| OPS-01 fixed scenario preloaded | Three expected actions; identical shared prompts |
+| Positive fixture | Structural validation passed; 3/3 expected actions, 18/18 reference fields, zero extras |
+| Negative fixture | Invented source quote rejected; reference results unavailable |
+| Local evidence export | Downloaded JSON verified to contain the scenario ID, labeled fixture responses and corresponding scores |
+| Switch to OPS-02 | Prior responses cleared and export disabled |
+| No-action fixture | Zero candidates, zero extra actions |
+| Embedded-instruction negative fixture | Structural validation passed but one extra candidate was detected |
+| Final reset | Restored OPS-01 with empty response fields |
+
+![Deployed evaluation test with explicitly labeled authored QA fixtures, not actual model responses](assets/evaluation-qa.jpg)
+
+The observed extra-candidate result motivated a separate scenario reference outcome, implemented and covered by the automated suite (112 tests). Actual provider runs remain pending; no model ranking is claimed.

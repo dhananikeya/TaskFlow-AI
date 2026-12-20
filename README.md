@@ -10,7 +10,7 @@ No login, installation, or API key is required to explore the browser sandbox.
 
 | Public reference records | Business use cases | Executable workflows | Automated tests |
 | ---: | ---: | ---: | ---: |
-| 1,873 | 2 | 5 | 111 passing |
+| 1,873 | 2 | 5 | 112 passing |
 
 ![Live operations overview showing request metrics, workstream workload, operational exceptions and case queue.](docs/assets/operations-overview.jpg)
 
@@ -73,11 +73,12 @@ The public register supports filtering, source-record inspection, analytics, and
 
 | Verification | Result |
 | --- | --- |
-| Automated Node.js tests | **111/111 passed** — rule validation, controls, data integrity, workflows, stakeholder reporting, AI evaluation and Apps Script mock integration |
+| Automated Node.js tests | **112/112 passed** — rule validation, controls, data integrity, workflows, stakeholder reporting, AI evaluation and Apps Script mock integration |
 | Deployed browser exception scan | **Completed** — 10 checked, 5 findings |
 | Google Sheets sandbox initialization and web transfer | **Complete** — 25 seeded records; subsequent 10-record website snapshot |
 | Sheets summary reconciliation | **Matched** — 5 open tasks, 4 open requests, 5 exception findings |
 | Duplicate snapshot / invalid chunk rejection | **Observed** — duplicate avoided; malformed index rejected |
+| Deployed AI evaluation | **Verified with authored QA fixtures** — valid extraction, fabricated-evidence rejection, no-action / extra-candidate detection, evidence download; actual provider runs pending |
 | Deployed stakeholder report | **Verified** — baseline counts, workstream/priority filtering, empty-result control and CSV download |
 | Live post-rejection preservation check | **Pending** — covered by automated mock tests; live follow-up verification remains open |
 
@@ -98,6 +99,7 @@ The Operational impact module combines actual local generated-output counts with
 
 | Artifact | Contents |
 | --- | --- |
+| [Prototype acceptance register](docs/acceptance.md) | Verified results, pending UAT and production boundaries |
 | [Business analysis](docs/business-analysis.md) | Requirements, workflow controls, acceptance criteria and UAT |
 | [Platform guide](docs/platform-guide.md) | Detailed features, business logic, AI workflow and implementation boundaries |
 | [Guided walkthrough](docs/demo-walkthrough.md) | Step-by-step application walkthrough |

@@ -21,7 +21,7 @@ const empty=v=>!String(v||'').trim();
 function score(raw,context){
  if(empty(raw))return {submitted:false,valid:null};
  const validation=C.evaluate(raw,context.notes,context.existing);
- if(!validation.valid)return {...validation,submitted:true};
+ if(!validation.valid)return {...validation,submitted:true,referenceResult:null};
  if(!Array.isArray(context.expected))return {...validation,submitted:true};
  const parsed=C.parseResponse(raw,context.notes,context.existing),matches=new Map(),extra=[];
  for(const t of parsed.tasks){
@@ -36,7 +36,8 @@ function score(raw,context){
   return {source:e.line,matched:!!t,checks,actual:t||null};
  });
  const correct=checks.reduce((n,x)=>n+Object.values(x.checks).filter(Boolean).length,0);
- return {...validation,submitted:true,expected:context.expected.length,matched:matches.size,extra:extra.length,extraTitles:extra,fieldCorrect:correct,fieldTotal:fields.length*context.expected.length,checks};
+ const fieldTotal=fields.length*context.expected.length,referenceResult=matches.size===context.expected.length&&extra.length===0&&correct===fieldTotal?'Meets checks':'Review required';
+ return {...validation,submitted:true,expected:context.expected.length,matched:matches.size,extra:extra.length,extraTitles:extra,fieldCorrect:correct,fieldTotal,referenceResult,checks};
 }
 return {cases:cases.map(({id,name,description})=>({id,name,description})),get,sharedPrompt,score};
 });
