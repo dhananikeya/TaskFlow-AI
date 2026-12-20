@@ -10,7 +10,7 @@ No login, installation, or API key is required to explore the browser sandbox.
 
 | Public reference records | Business use cases | Executable workflows | Automated tests |
 | ---: | ---: | ---: | ---: |
-| 1,873 | 2 | 5 | 102 passing |
+| 1,873 | 2 | 5 | 111 passing |
 
 ![Live operations overview showing request metrics, workstream workload, operational exceptions and case queue.](docs/assets/operations-overview.jpg)
 
@@ -33,7 +33,7 @@ TaskFlow AI brings these activities into a shared workflow model with explicit d
 
 The application uses a dependency-free HTML/CSS/JavaScript interface and business-rule modules. Browser-local registers support the operational sandbox. A versioned snapshot transfers selected records into a dedicated Google Sheet through bound Apps Script validation and reporting. The transfer is manually initiated; it is not a continuously synchronized backend.
 
-AI-assisted extraction uses generated prompts for Claude or Gemini, structured JSON validation, exact evidence-quote checks and selective human approval. The application does not invoke either model through an API.
+AI-assisted extraction uses generated prompts for Claude or Gemini, structured JSON validation, exact evidence-quote checks and selective human approval. The application does not invoke either model through an API. The controlled evaluation workspace supplies identical prompts, two fixed synthetic scenarios, reference field checks and local JSON evidence exports. Actual provider responses must be supplied manually; no provider performance results are claimed.
 
 ## Workflow automation
 
@@ -73,7 +73,7 @@ The public register supports filtering, source-record inspection, analytics, and
 
 | Verification | Result |
 | --- | --- |
-| Automated Node.js tests | **102/102 passed** — rule validation, controls, data integrity, workflows, stakeholder reporting and Apps Script mock integration |
+| Automated Node.js tests | **111/111 passed** — rule validation, controls, data integrity, workflows, stakeholder reporting, AI evaluation and Apps Script mock integration |
 | Deployed browser exception scan | **Completed** — 10 checked, 5 findings |
 | Google Sheets sandbox initialization and web transfer | **Complete** — 25 seeded records; subsequent 10-record website snapshot |
 | Sheets summary reconciliation | **Matched** — 5 open tasks, 4 open requests, 5 exception findings |
@@ -91,7 +91,7 @@ The Operational impact module combines actual local generated-output counts with
 2. Explore **Public case data** and create a synthetic investigation.
 3. Select **Automation center** and run an operational exception scan; inspect the resulting findings and history.
 4. Generate a review cycle or exercise the client onboarding workflow; inspect the related controls and **Stakeholder report**. Export the brief or filter findings by workstream and priority.
-5. Use **AI prompt studio** to validate a sample proposal, or test with your own Claude/Gemini response.
+5. Use **AI evaluation** to compare actual Claude/Gemini responses against a shared synthetic scenario, or **AI prompt studio** to validate a proposal before approval.
 6. Use **Google Workspace** to copy a snapshot for manual import into an authorized test spreadsheet.
 
 ## Documentation
@@ -102,6 +102,7 @@ The Operational impact module combines actual local generated-output counts with
 | [Platform guide](docs/platform-guide.md) | Detailed features, business logic, AI workflow and implementation boundaries |
 | [Guided walkthrough](docs/demo-walkthrough.md) | Step-by-step application walkthrough |
 | [Review cycle](docs/review-cycle.md) · [Release management](docs/release-management.md) · [Client onboarding](docs/client-onboarding.md) | Domain requirements and verification |
+| [AI evaluation](docs/ai-evaluation.md) | Controlled scenarios, scoring definitions, evidence protocol and acceptance checks |
 | [Public data](docs/public-data.md) · [Automation and impact](docs/automation-impact.md) | Source lineage, rules and calculation methodology |
 | [Google Workspace](docs/google-workspace.md) | Apps Script installation, snapshot format, controls and integration tests |
 

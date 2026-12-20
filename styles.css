@@ -317,3 +317,9 @@ footer{font-size:11px;color:var(--muted);padding-top:22px}
 #stakeholderSummary{margin-top:12px;white-space:pre-wrap}
 @media(max-width:1050px){.report-portfolios{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.report-filters span{margin-left:0;width:100%}.stakeholder-header .actions{justify-content:flex-start}.report-portfolios{gap:8px}.report-portfolio{padding:12px}}
+/* Controlled AI evaluation */
+.eval-scenario{padding:14px 16px;background:#f6f8fb;border:1px solid var(--line);border-radius:8px;margin:16px 0}
+.eval-scenario label{margin-top:0}.eval-scenario select{max-width:420px}.eval-scenario p{font-size:12px;margin:9px 0 0;color:var(--muted)}
+.eval-details{margin:14px 0;border:1px solid var(--line);border-radius:8px;padding:12px}
+.eval-details summary{font-weight:650;cursor:pointer}.eval-details .tablewrap{margin:10px 0}
+#evaluationResult h2{margin:18px 0 12px}#evaluationResult .notice{margin-top:14px}
