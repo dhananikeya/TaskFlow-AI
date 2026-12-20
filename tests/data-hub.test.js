@@ -61,3 +61,58 @@ test('governance findings and reviewer decisions preserve underlying rows',()=>{
  assert.equal(h.run('selected().rows.length'),3);
  assert.match(h.run('governanceBrief(governanceSnapshot(library))'),/Open quality findings: 1/);
 });
+
+test('spreadsheet paste preserves trailing empty fields, whitespace, and quoted delimiters',()=>{
+ const h=harness();
+ h.ctx.tsv='Name\tDescription\tOwner\r\nA\t  preserve me  \t';
+ const data=plain(h.run('parse(tsv,"Pasted dataset")'));
+ assert.equal(data.sourceFormat,'TSV');
+ assert.deepEqual(data.rows,[{Name:'A',Description:'  preserve me  ',Owner:''}]);
+ h.ctx.csv='Name,"Notes\twith tab",Owner\r\nA,"line 1\r\nline ""2""",';
+ const result=plain(h.run('parse(csv,"sample.csv")'));
+ assert.equal(result.sourceFormat,'CSV');
+ assert.equal(result.rows[0]['Notes\twith tab'],'line 1\r\nline "2"');
+ assert.equal(result.rows[0].Owner,'');
+ h.ctx.bad='A,B\n"x"oops,y';
+ assert.throws(()=>h.run('parse(bad,"bad.csv")'),/Unexpected character/);
+});
+test('cross-domain data, typed JSON, and 20,000-row boundary',()=>{
+ const h=harness();
+ h.ctx.support='Ticket,Severity,Assignee\nT1,High,Sam\nT2,Low,';
+ h.ctx.inventory='SKU,Quantity,Warehouse\n0007,12,North\n0008,0,South';
+ h.ctx.hr=JSON.stringify([{employee:'0001',active:true,team:{name:'QA'}},{employee:'0002',active:false,team:null}]);
+ assert.equal(h.run('parse(support,"support.csv").rows.length'),2);
+ assert.equal(h.run('parse(inventory,"stock.csv").rows[0].SKU'),'0007');
+ assert.equal(h.run('parse(hr,"staff.json").rows[0].active'),true);
+ assert.equal(h.run('parse(hr,"staff.json").rows[0].team.name'),'QA');
+ h.ctx.big='ID,Amount\n'+Array.from({length:20000},(_,i)=>i+','+(i*2)).join('\n');
+ assert.equal(h.run('parse(big,"volume.csv").rows.length'),20000);
+ h.ctx.big+='\n20000,40000';
+ assert.throws(()=>h.run('parse(big,"volume.csv")'),/20,000/);
+});
+test('automatic field recognition excludes identifiers and allows explicit measure override',()=>{
+ const h=harness();
+ h.ctx.records='EmployeeID,Quantity,Region,Date\n100,5,North,2026-12-01\n200,7,South,2026-12-02';
+ h.run('commitLibrary([parse(records,"test.csv")],0)');
+ assert.equal(h.run('inferredRole("EmployeeID",[100,200])'),'identifier');
+ assert.equal(h.run('inferredRole("Quantity",[5,7])'),'measure');
+ assert.equal(h.run('inferredRole("Region",["North","South"])'),'category');
+ assert.equal(h.run('inferredRole("Date",["2026-12-01","2026-12-02"])'),'date');
+ assert.equal(h.run('el("numeric").children.length'),1);
+ assert.equal(h.run('el("numeric").children[0].children[0].textContent'),'Quantity');
+ h.run('el("roleField").value="EmployeeID";el("roleValue").value="measure";el("saveRole").onclick()');
+ assert.equal(h.run('el("numeric").children.length'),2);
+});
+test('expanded workflow conditions apply inclusive boundaries and never treat missing as not-equal',()=>{
+ const h=harness();seed(h);
+ for(const [field,operator,comparison,want] of [
+  ['Amount','gte','10',[1,2,3]],['Amount','lte','10',[1,2]],
+  ['Date','after','2026-12-01',[3]],['Owner','present','',[3]],
+  ['Owner','not_equals','Sam',[]],['Status','not_equals','Done',[1,2]]
+ ]){
+  h.ctx.rule={name:'Rule',field,operator,comparison,instruction:'Review',action:'Flag exception'};
+  assert.deepEqual(plain(h.run('evaluateRule(selected(),makeRule(selected(),rule))')),want);
+ }
+ h.ctx.rule={name:'Rule',field:'Date',operator:'after',comparison:'2026-02-30',instruction:'Review',action:'Flag exception'};
+ assert.throws(()=>h.run('makeRule(selected(),rule)'),/valid date/);
+});
