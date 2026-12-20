@@ -38,10 +38,11 @@ The repository owner installed both script files in a dedicated personal Google 
 | Initial sandbox import | One completed import of 25 seeded operational records | Complete; 25 rows | Pass |
 | Browser clipboard transfer | Valid versioned snapshot with seven registers | Transfer contained six tasks and four requests, with five empty registers | Pass |
 | Changed snapshot import | A second completed import of 10 records, preserving import history | Both completed log rows remained visible (25 and 10) | Pass |
-| Same-snapshot retry | No additional completed log row | Not explicitly verified in live sheet | Pending |
-| Reconcile current summary and register rows | Five open tasks, four open requests, five snapshot exception findings; no stale records | Log row count verified; detail/summary not yet inspected | Pending |
-| Reject malformed transfer | Existing managed data unchanged | Verified in mock runtime only | Pending live |
+| Same-snapshot retry | No additional completed log row | After replay, the same two completed rows remained | Pass |
+| Reconcile current summary | Five open tasks, four open requests, five snapshot exception findings, zero active releases and onboarding clients | All five metrics matched in TF Summary; previously populated aggregate counts reset | Pass |
+| Reject malformed transfer | Reject chunk index 2 when chunk 1 is expected | Google Sheets displayed `Invalid or out-of-order import chunk 1` | Pass |
+| Preservation after malformed transfer | Prior managed data unchanged | Validation rejected the input before writes; independent live post-error inspection pending | Pending inspection |
 
-The live import evidence establishes installation, clipboard transfer, successful processing and retained run history. It does not establish continuous synchronization, production readiness, platform quota behavior, or all control scenarios. Private workbook URLs and account details are not published.
+The live import evidence establishes installation, clipboard transfer, successful processing, retained run history, reconciled summary, duplicate suppression, and malformed-chunk rejection. It does not establish continuous synchronization, production readiness, platform quota behavior, or all control scenarios. Private workbook URLs and account details are not published.
 
 Official Google documentation: [Container-bound scripts](https://developers.google.com/apps-script/guides/bound), [custom menus](https://developers.google.com/apps-script/guides/menus), [LockService](https://developers.google.com/apps-script/reference/lock/lock-service).
