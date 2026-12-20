@@ -29,6 +29,19 @@ Seven structured tabs: TF Tasks, TF Requests, TF Releases, TF Clients, TF Review
 
 94 automated Node tests pass, including 10 workspace tests: byte-identical portable script, seven-register extraction, omission of narrative fields, UTF-8 transfer round-trip, invalid schema/duplicate IDs/order/date rejection, formula injection mitigation, derived metrics, and Apps Script-compatible mock tests for guarded initialization, import, duplicate suppression, replacement and unrelated-tab preservation.
 
-**Actual Google Apps Script execution has not yet been performed.** The mock runtime verifies the code path, not real Google permissions, paste behavior, spreadsheet rendering or platform quotas. Validate in a dedicated sandbox with the following checklist: initialize tabs, paste one transfer, import, compare row counts and source date to the browser, repeat to confirm no duplicate log, import a changed snapshot and confirm old rows removed, test an invalid chunk and confirm previous data remains. Do not claim live integration until this passes.
+### Live sandbox acceptance testing — December 19, 2026 (ET)
+
+The repository owner installed both script files in a dedicated personal Google Sheet, initialized the bridge, and ran the import menu. Import log screenshots confirmed two completed imports; the second transfer came from the deployed TaskFlow AI application. No real client information or external production systems were used.
+
+| Check | Expected | Observed | Result |
+|---|---|---|---|
+| Initial sandbox import | One completed import of 25 seeded operational records | Complete; 25 rows | Pass |
+| Browser clipboard transfer | Valid versioned snapshot with seven registers | Transfer contained six tasks and four requests, with five empty registers | Pass |
+| Changed snapshot import | A second completed import of 10 records, preserving import history | Both completed log rows remained visible (25 and 10) | Pass |
+| Same-snapshot retry | No additional completed log row | Not explicitly verified in live sheet | Pending |
+| Reconcile current summary and register rows | Five open tasks, four open requests, five snapshot exception findings; no stale records | Log row count verified; detail/summary not yet inspected | Pending |
+| Reject malformed transfer | Existing managed data unchanged | Verified in mock runtime only | Pending live |
+
+The live import evidence establishes installation, clipboard transfer, successful processing and retained run history. It does not establish continuous synchronization, production readiness, platform quota behavior, or all control scenarios. Private workbook URLs and account details are not published.
 
 Official Google documentation: [Container-bound scripts](https://developers.google.com/apps-script/guides/bound), [custom menus](https://developers.google.com/apps-script/guides/menus), [LockService](https://developers.google.com/apps-script/reference/lock/lock-service).

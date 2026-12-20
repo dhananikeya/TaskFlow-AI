@@ -93,4 +93,4 @@ See [client onboarding requirements and UAT](client-onboarding.md). The CFPB ope
 See [automation and impact methodology](automation-impact.md) for operator trigger semantics, recorded outputs, no-op/failure handling and the distinction between actual counts and estimated savings.
 
 ## Google Workspace reporting — iteration 8
-See [Google Workspace integration specification](google-workspace.md) for versioned transfer, validation, managed-tab ownership, snapshot exception derivation and local mock verification. The browser remains the operational system of record; Google Sheets is a point-in-time reporting destination.
+See [Google Workspace integration specification](google-workspace.md) for versioned transfer, validation, managed-tab ownership, snapshot exception derivation, local mock verification and live sandbox acceptance evidence (two completed imports: 25 and 10 records). The browser remains the operational system of record; Google Sheets is a point-in-time reporting destination.
