@@ -1,20 +1,38 @@
 # TaskFlow AI
 
-**Business process automation · Operational intelligence · Controlled workflow management**
+**Configurable data intelligence · Business process automation · Controlled workflow management**
 
-TaskFlow AI is an independent operations platform prototype developed by Keya Dhanani to centralize work, surface exceptions, and automate repeatable business processes. It combines business analysis, deterministic workflow rules, AI-assisted task extraction, and a Google Workspace reporting integration.
+TaskFlow AI is an independent operations platform prototype developed by Keya Dhanani to centralize work, surface exceptions, and automate repeatable business processes. It combines schema-independent tabular data ingestion, business analysis, deterministic workflow rules, source-grounded AI-assisted recommendations, explicit human review, and a Google Workspace reporting bridge. The existing operations workflows are retained alongside the configurable Data Hub.
 
-**[Launch the live application →](https://dhananikeya.github.io/TaskFlow-AI/)** · [Explore the workflow](docs/demo-walkthrough.md) · [Business requirements](docs/business-analysis.md)
+**[Launch the live application →](https://dhananikeya.github.io/TaskFlow-AI/)** · **[Universal Data Hub](https://dhananikeya.github.io/TaskFlow-AI/data-hub.html)** · [Explore the workflow](docs/demo-walkthrough.md) · [Business requirements](docs/business-analysis.md)
 
 No login, installation, or API key is required to explore the browser sandbox.
 
-| Public reference records | Business use cases | Executable workflows | Automated tests |
+| Public reference records | Example operational use cases | Built-in operational workflows | Prior regression baseline |
 | ---: | ---: | ---: | ---: |
-| 1,873 | 2 | 5 | 112 passing |
+| 1,873 | 2 | 5 | 112 previously reported passing |
 
 ![Live operations overview showing request metrics, workstream workload, operational exceptions and case queue.](docs/assets/operations-overview.jpg)
 
 *Live application, December 19, 2026. The internal work register contains simulated records.*
+
+## Universal Data Hub
+
+The Data Hub supports different user-supplied tabular schemas without hardcoded department templates. It complements the original operations sandbox.
+
+| Capability | Implementation |
+| --- | --- |
+| Data ingestion | CSV, TSV, JSON arrays, XLSX worksheet selection, spreadsheet clipboard paste |
+| Data intelligence | Inferred field types, numeric summaries, selectable distributions, search and sorting |
+| Data quality | Missing cells, repeated records, field roles, non-destructive cleaning and lineage |
+| AI workspace | Dataset-specific prompts for Claude or Gemini, exact evidence-value validation, selective recommendation approval |
+| Workflow studio | Field-based conditions, reusable saved rules, manual execution, approval-gated follow-up drafts |
+| Operational integration | Explicit transfer of approved follow-up drafts into Daily Tasks with a stable source-action ID |
+| Governance | Dataset portfolio, review dispositions and rationale, local history, executive brief and JSON export |
+
+**[Data Hub operating guide, architecture and UAT](docs/data-hub.md)**
+
+The Data Hub uses browser-local storage. Native XLSX support is limited to ordinary tabular worksheet data; Google Sheets ingestion is via pasted cells or CSV export. Provider calls, scheduled workflows, live cloud sync and authenticated access are not implemented.
 
 ## Business problem and solution
 
@@ -73,7 +91,8 @@ The public register supports filtering, source-record inspection, analytics, and
 
 | Verification | Result |
 | --- | --- |
-| Automated Node.js tests | **112/112 passed** — rule validation, controls, data integrity, workflows, stakeholder reporting, AI evaluation and Apps Script mock integration |
+| Prior automated Node.js regression baseline | **112/112 previously reported passed; not rerun in this update** — rule validation, controls, data integrity, workflows, stakeholder reporting, AI evaluation and Apps Script mock integration |
+| Data Hub regression suite | **5/5 grouped tests passed** — simulated DOM/storage and actual task bridge; complete current browser UAT pending |
 | Deployed browser exception scan | **Completed** — 10 checked, 5 findings |
 | Google Sheets sandbox initialization and web transfer | **Complete** — 25 seeded records; subsequent 10-record website snapshot |
 | Sheets summary reconciliation | **Matched** — 5 open tasks, 4 open requests, 5 exception findings |
@@ -88,6 +107,7 @@ The Operational impact module combines actual local generated-output counts with
 
 ## Explore the application
 
+0. Open the [Universal Data Hub](https://dhananikeya.github.io/TaskFlow-AI/data-hub.html) and follow the [data-to-task operating guide](docs/data-hub.md) using a synthetic dataset.
 1. Open the [live application](https://dhananikeya.github.io/TaskFlow-AI/) and inspect the work queue or select **Guided demo**.
 2. Explore **Public case data** and create a synthetic investigation.
 3. Select **Automation center** and run an operational exception scan; inspect the resulting findings and history.
@@ -99,6 +119,7 @@ The Operational impact module combines actual local generated-output counts with
 
 | Artifact | Contents |
 | --- | --- |
+| [Universal Data Hub guide](docs/data-hub.md) | Configurable import, architecture, AI, workflows, governance, limitations and manual UAT |
 | [Prototype acceptance register](docs/acceptance.md) | Verified results, pending UAT and production boundaries |
 | [Business analysis](docs/business-analysis.md) | Requirements, workflow controls, acceptance criteria and UAT |
 | [Platform guide](docs/platform-guide.md) | Detailed features, business logic, AI workflow and implementation boundaries |
@@ -120,6 +141,8 @@ Visit `http://localhost:8000`. To reproduce the automated tests with modern Node
 
 ```sh
 node --test tests/*.test.js
+# Focused Data Hub regression
+node --test tests/data-hub.test.js
 ```
 
 Optional Google Sheets integration: follow the [Apps Script setup](docs/google-workspace.md) using a dedicated sandbox. Keep the private spreadsheet and account credentials out of the public repository.
