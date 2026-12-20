@@ -10,7 +10,7 @@ No login, installation, or API key is required to explore the browser sandbox.
 
 | Public reference records | Example operational use cases | Built-in operational workflows | Verified automated tests |
 | ---: | ---: | ---: | ---: |
-| 1,873 | 2 | 5 | 123/123 passing |
+| 1,873 | 2 | 5 | 124/124 passing |
 
 ![Live operations overview showing request metrics, workstream workload, operational exceptions and case queue.](docs/assets/operations-overview.jpg)
 
@@ -91,7 +91,7 @@ The public register supports filtering, source-record inspection, analytics, and
 
 | Verification | Result |
 | --- | --- |
-| Full automated Node.js regression suite | **123/123 passed, December 20, 2026 (ET), Node 24.24.0** — rule validation, controls, data integrity, workflows, stakeholder reporting, AI evaluation and Apps Script mock integration |
+| Full automated Node.js regression suite | **124/124 passed, December 20, 2026 (ET), Node 24.24.0** — rule validation, controls, data integrity, workflows, stakeholder reporting, AI evaluation and Apps Script mock integration |
 | Data Hub regression suite | **11/11 grouped tests passed (included in the 123 total)** — simulated DOM/storage and actual task bridge |
 | Deployed Data Hub import-to-task UAT | **Passed, December 19, 2026 (ET)** — 3 records, 5 fields, 2 pending matches, 2 approved drafts, 2 new local tasks, repeat guard and audit entries verified; broader browser and mobile UAT pending |
 | Deployed governance and AI controls | **Passed with authored QA fixtures** — reviewer disposition and approved recommendation persisted; fabricated evidence rejected; no actual provider call |
@@ -101,6 +101,7 @@ The public register supports filtering, source-record inspection, analytics, and
 | Duplicate snapshot / invalid chunk rejection | **Observed** — duplicate avoided; malformed index rejected |
 | Deployed AI evaluation | **Verified with authored QA fixtures** — valid extraction, fabricated-evidence rejection, no-action / extra-candidate detection, evidence download; actual provider runs pending |
 | Deployed stakeholder report | **Verified** — baseline counts, workstream/priority filtering, empty-result control and CSV download |
+| Deployed release lifecycle persistence and reporting | **Verified, December 20, 2026** — closed dependency, three recorded gates, independent approval, simulated execution, audit entries and 0 active / 1 completed / 0 findings; date-boundary correction regression passed; live post-fix retest pending |
 | Live post-rejection preservation check | **Pending** — covered by automated mock tests; live follow-up verification remains open |
 
 The Operational impact module combines actual local generated-output counts with editable assumptions for manual versus assisted time and labor cost. It estimates potential labor value and ROI, rather than claiming measured organizational savings. Read-only scans do not count as saved labor in this model.

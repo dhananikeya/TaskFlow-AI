@@ -9,14 +9,15 @@ const templates={
 'Process change':{team:'Business Process Operations',sla:5,steps:['Intake','Assigned','In progress','Review','Closed'],review:'Confirm documented impact and acceptance criteria.'},
 'Control exception':{team:'Operational Controls',sla:1,steps:['Intake','Assigned','In progress','Review','Closed'],review:'Review remediation evidence and document the closure decision.'}
 };
-const day=(n,date=new Date().toISOString().slice(0,10))=>{const x=new Date(date+'T00:00:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};
-function createCase(input,id,date=new Date().toISOString().slice(0,10)){
+const businessDate=()=>new Date().toLocaleDateString('en-CA');
+const day=(n,date=businessDate())=>{const x=new Date(date+'T00:00:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};
+function createCase(input,id,date=businessDate()){
 const template=templates[input.category];
 if(!template||typeof input.title!=='string'||!input.title.trim()||typeof input.source!=='string'||!input.source.trim())throw Error('Category, title and source details are required.');
 return {id,title:input.title.trim(),category:input.category,source:input.source.trim(),requester:String(input.requester||'').trim(),outcome:String(input.outcome||'').trim(),team:template.team,created:date,due:day(template.sla,date),stage:'Intake',owner:'',reviewer:'',blocker:'',resolution:'',history:[{date,action:'Created',detail:'Routed to '+template.team}]};
 }
 const nextActions={Intake:['Assign'],Assigned:['Start','Block'],'In progress':['Submit for review','Block'],Blocked:['Resume'],Review:['Approve and close','Return for rework'],Closed:[]};
-function transition(c,action,input={},date=new Date().toISOString()){
+function transition(c,action,input={},date=businessDate()){
 if(!nextActions[c.stage]?.includes(action))throw Error('Invalid transition for '+c.stage);
 const note=String(input.note||'').trim(),actor=String(input.actor||'').trim();
 const next={...c,history:[...c.history]};
