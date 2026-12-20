@@ -79,9 +79,22 @@ This is one successful desktop journey, not blanket production acceptance. Curre
 
 Using the same synthetic dataset, a reviewer named QA Analyst recorded an Accepted disposition with rationale for the repeated-record finding. Open findings decreased from 2 to 1; all 3 original records remained. A generated AI prompt included 3 of 3 rows. An authored QA fixture with fabricated Status evidence was rejected; a corrected fixture with row 1, Status = Pending passed exact-value validation. Selecting approval created one recommendation, and both the disposition and recommendation persisted after reload. No external model was called; this is application-control evidence, not a Claude/Gemini evaluation.
 
-The task editor was also updated to retain existing Data Hub source metadata during manual edits and AI-approved updates, and display the source row. Syntax verification passed; the live browser still showed the prior deployment when checked, so deployment and behavioral validation of that patch remain pending.
+The task editor was also updated to retain existing Data Hub source metadata during manual edits and AI-approved updates, and display the source row. Syntax verification passed; the live browser still showed the prior deployment when checked, so deployment and live behavioral validation of that patch remain pending. Automated behavioral verification passed in the finalization pass below.
 
 [Formal operating procedure](data-hub-sop.md)
+
+## Finalization pass — December 19, 2026
+
+| Acceptance area | Evidence |
+|---|---|
+| Import hardening | Synthetic support, inventory and HR data; CSV/TSV quoting, trailing blanks, nested JSON and 20,000-record parsing boundary pass. Importing a 20,000-record dataset into browser storage remains quota-dependent. |
+| Excel | Real generated two-sheet XLSX archive indexed and decompressed successfully using Node's native stream APIs. Browser XML parsing and worksheet picker still require live acceptance testing; the local Chromium binary could not launch. |
+| Automatic field roles | Field names and observed types suggest identifier, measure, date, category or text; likely identifier fields are excluded from numeric totals by default. Explicit numeric role overrides remain available. |
+| Workflow conditions | Present, not equal, at least, at most and date after are validated and evaluated; missing values never match not-equal. Existing explicit draft approval remains unchanged. |
+| Controls | Simulated storage quota failure leaves prior data intact; manual and AI-approved task edits retain source metadata and audit references in the simulated DOM/storage harness. |
+| Regression | 123/123 automated tests passed including 11 Data Hub groups, using Node 24.24.0. |
+
+The final desktop/mobile browser acceptance pass and verification of the deployed release remain open. No external provider calls or real customer datasets were used for these checks.
 
 ## Operational boundaries
 
