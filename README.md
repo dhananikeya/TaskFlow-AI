@@ -92,7 +92,8 @@ The public register supports filtering, source-record inspection, analytics, and
 | Verification | Result |
 | --- | --- |
 | Prior automated Node.js regression baseline | **112/112 previously reported passed; not rerun in this update** — rule validation, controls, data integrity, workflows, stakeholder reporting, AI evaluation and Apps Script mock integration |
-| Data Hub regression suite | **5/5 grouped tests passed** — simulated DOM/storage and actual task bridge; complete current browser UAT pending |
+| Data Hub regression suite | **5/5 grouped tests passed** — simulated DOM/storage and actual task bridge |
+| Deployed Data Hub import-to-task UAT | **Passed, December 19, 2026 (ET)** — 3 records, 5 fields, 2 pending matches, 2 approved drafts, 2 new local tasks, repeat guard and audit entries verified; broader browser and mobile UAT pending |
 | Deployed browser exception scan | **Completed** — 10 checked, 5 findings |
 | Google Sheets sandbox initialization and web transfer | **Complete** — 25 seeded records; subsequent 10-record website snapshot |
 | Sheets summary reconciliation | **Matched** — 5 open tasks, 4 open requests, 5 exception findings |
