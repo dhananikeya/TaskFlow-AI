@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Plan changes, dependencies, readiness evidence and independent approval."><title>Release
+management — business requirements and UAT | TaskFlow AI</title><link rel="stylesheet" href="../showcase.css?v=20261220-1"><link rel="stylesheet" href="guide.css?v=20261220-1"></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="nav-shell"><a class="brand" href="../" aria-label="TaskFlow AI home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>TaskFlow<span class="brand-ai"> AI</span></span></a><nav aria-label="Main navigation"><a href="../#platform">Platform</a><a href="./" aria-current="page">Documentation</a><a href="../#validation">Validation</a></nav><a class="button nav-cta" href="../workspace.html">Launch workspace <span aria-hidden="true">↗</span></a></div></header><main id="main" class="doc-shell"><aside class="doc-sidebar"><a class="doc-home" href="./">Documentation home</a><nav aria-label="Documentation chapters"><p>Start here</p><ul><li><a href="platform-guide.html">Platform overview</a></li><li><a href="demo-walkthrough.html">Guided walkthrough</a></li><li><a href="business-analysis.html">Business analysis</a></li></ul><p>Operational workflows</p><ul><li><a href="release-management.html" aria-current="page">Release management</a></li><li><a href="client-onboarding.html">Client onboarding</a></li><li><a href="review-cycle.html">Semiannual reviews</a></li><li><a href="automation-impact.html">Automation &amp; impact</a></li><li><a href="stakeholder-reporting.html">Stakeholder reporting</a></li></ul><p>Data &amp; intelligence</p><ul><li><a href="data-hub.html">Universal Data Hub</a></li><li><a href="data-hub-sop.html">Standard operating procedure</a></li><li><a href="ai-evaluation.html">AI evaluation</a></li><li><a href="google-workspace.html">Google Workspace</a></li><li><a href="public-data.html">Public data &amp; provenance</a></li></ul><p>Quality assurance</p><ul><li><a href="acceptance.html">Acceptance register</a></li></ul></nav></aside><article class="doc-article"><div class="crumb"><a href="./">Documentation</a> <span>/</span> Operational workflows</div><h1>Release
+management — business requirements and UAT</h1><p class="doc-description">Plan changes, dependencies, readiness evidence and independent approval.</p><div class="doc-content">
+<h2 id="objective">Objective</h2>
+<p>A change portfolio should connect planned releases to the individual
+business requests that must be completed first. The release plan should
+show prerequisites, evidence, independent decision history and readiness
+without falsely claiming to deploy software or deliver notifications.
+This is a simulated internal change-management workflow; the historical
+CFPB source register does not contain real company release dates,
+approvers or change plans.</p>
+<h2 id="current-to-future-workflow">Current-to-future workflow</h2>
+<div class="doc-table" tabindex="0" role="region" aria-label="Documentation table"><table>
+<thead>
+<tr class="header">
+<th>Illustrative problem</th>
+<th>Prototype capability</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Teams track release dates across disconnected notes</td>
+<td>Centralized plans, owner, target date and scope</td>
+</tr>
+<tr class="even">
+<td>Readiness is reported manually without supporting evidence</td>
+<td>Three readiness gates with actor, date and outcome</td>
+</tr>
+<tr class="odd">
+<td>Dependencies are stale copies</td>
+<td>Live lookup of linked TaskFlow request state</td>
+</tr>
+<tr class="even">
+<td>Decisions occur before prerequisite work completes</td>
+<td>Enforced dependency and evidence checks before approval</td>
+</tr>
+<tr class="odd">
+<td>Scope changes invalidate earlier review</td>
+<td>Draft-only edit; all evidence reset after material edits or
+reopening</td>
+</tr>
+<tr class="even">
+<td>Go-live risk is difficult to monitor</td>
+<td>Release risks in control center and stakeholder reporting</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="requirements-and-acceptance-criteria">Requirements and
+acceptance criteria</h2>
+<div class="doc-table" tabindex="0" role="region" aria-label="Documentation table"><table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Requirement</th>
+<th>Acceptance</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>REL-01</td>
+<td>Capture plan</td>
+<td>Title, owner, valid date, scope, rollback and at least one unique
+existing dependency are required</td>
+</tr>
+<tr class="even">
+<td>REL-02</td>
+<td>Evaluate live dependency status</td>
+<td>A closed request counts complete; blocked, overdue or missing open
+dependencies generate risk</td>
+</tr>
+<tr class="odd">
+<td>REL-03</td>
+<td>Record readiness evidence</td>
+<td>Business acceptance/UAT, technical validation and change readiness
+require evidence and a responsible name</td>
+</tr>
+<tr class="even">
+<td>REL-04</td>
+<td>Gate approval</td>
+<td>All linked requests closed and all three readiness gates recorded;
+approving name differs from owner; decision note required</td>
+</tr>
+<tr class="odd">
+<td>REL-05</td>
+<td>Prevent unauthorized editing</td>
+<td>Only Draft can edit or record evidence; Approved must reopen with
+reason; material changes/reopening clear evidence</td>
+</tr>
+<tr class="even">
+<td>REL-06</td>
+<td>Record execution separately</td>
+<td>Approved and still ready, actual date on/after planned date, actor
+and execution note required</td>
+</tr>
+<tr class="odd">
+<td>REL-07</td>
+<td>Maintain traceability</td>
+<td>Plan history plus before/after activity log snapshots; released
+plans excluded from active risk counts</td>
+</tr>
+<tr class="even">
+<td>REL-08</td>
+<td>Avoid false deployment claims</td>
+<td>"Mark released" records a simulated execution event only; no
+external deployment or notification occurs</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="operator-walkthrough">Operator walkthrough</h2>
+<ol type="1">
+<li>In Release plans, choose <strong>Load example plan</strong> to link
+the existing fictional operational intake process change request.
+Alternatively create a custom release linked to one or more relevant
+request cases. The sample is an illustrative plan, not a real CFPB or
+employer release.</li>
+<li>Inspect readiness: the plan remains Draft until the linked request
+is closed. Use <strong>Open request</strong> to review the original
+request, record evidence, then obtain an independent closure
+decision.</li>
+<li>Record each of three readiness gates with actual evidence from the
+sandbox exercise and a fictional responsible reviewer. Try approving
+before all gates complete; it must fail.</li>
+<li>Try approving with the plan owner's name; it must fail. Enter a
+distinct reviewer and a meaningful approval note.</li>
+<li>If a material scope or target change is needed, reopen with a
+reason. Confirm prior approval and readiness evidence are invalidated;
+edit the draft and re-enter required evidence.</li>
+<li>When the approved target date arrives, mark released with execution
+evidence. Confirm status, risk metrics, workstream controls and report
+reflect the decision.</li>
+<li>Reload the browser to verify local persistence; review the activity
+log.</li>
+</ol>
+<h2 id="test-status-and-limitations">Test status and limitations</h2>
+<p>The initial release iteration passed 57 Node tests, including 13
+release tests covering field validation, dependency integrity, live
+readiness, independent approval, invalidation when scope changes,
+reapproval, execution timing and risk metrics. Static UI-binding checks
+also pass. On December 20, 2026 (ET), a persisted deployed sample,
+<code>REL-EXAMPLE-INTAKE</code>, was inspected without creating or
+changing records: one closed linked request (<code>REQ-1003</code>),
+three recorded readiness gates, independent approval (owner Alex,
+reviewer Maya), simulated execution, and corresponding activity history
+were visible. Stakeholder reporting reconciled 0 active releases, 1
+completed release and 0 release findings. The case history labeled
+closure December 20 while the activity log recorded it locally on
+December 19; request lifecycle defaults used UTC rather than the
+browser-local calendar. The source was corrected to use the same local
+calendar as the release module. Full regression: 124/124 passed,
+including the new date-boundary test. Previously stored historical
+records are untouched. A deployed post-fix retest, and live negative
+approval/reopen and early-execution tests, remain pending; those control
+rules already have automated coverage.</p>
+<p>Dates, gate policy and role names are illustrative. Local browser
+storage is not a production approval system; entered names are not
+authenticated identities, evidence is not verified independently and no
+actual release deployment is initiated. A production implementation
+needs authorized identity, immutable audit, calendar conventions,
+transactional dependency checking, role permissions, approved change
+policy, monitoring and rollback procedure validation.</p>
+</div><nav class="doc-paging" aria-label="Previous and next chapters"><a href="business-analysis.html"><span>Previous</span>Business analysis</a><a href="client-onboarding.html"><span>Next</span>Client onboarding</a></nav><a class="source-link" href="https://github.com/dhananikeya/TaskFlow-AI/blob/main/docs/release-management.md">View Markdown source ↗</a></article><aside class="doc-toc"><p>ON THIS PAGE</p><a href="#objective">Objective</a><a href="#current-to-future-workflow">Current-to-future workflow</a><a href="#requirements-and-acceptance-criteria">Requirements and
+acceptance criteria</a><a href="#operator-walkthrough">Operator walkthrough</a><a href="#test-status-and-limitations">Test status and limitations</a></aside></main><footer><div class="shell footer-inner"><div><a class="brand" href="../">TaskFlow AI</a><p>Designed and developed by Keya Dhanani.</p></div><div class="footer-links"><a href="./">Documentation</a><a href="../workspace.html">Launch workspace</a><a href="https://github.com/dhananikeya/TaskFlow-AI">Source code ↗</a></div></div><div class="shell footer-note">Independent portfolio prototype. All internal workflows and records are simulated; see the acceptance register for verified scope and limitations.</div></footer></body></html>

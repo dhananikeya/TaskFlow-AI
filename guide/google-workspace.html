@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Install and validate the point-in-time reporting bridge."><title>Google Workspace integration | TaskFlow AI</title><link rel="stylesheet" href="../showcase.css?v=20261220-1"><link rel="stylesheet" href="guide.css?v=20261220-1"></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="nav-shell"><a class="brand" href="../" aria-label="TaskFlow AI home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>TaskFlow<span class="brand-ai"> AI</span></span></a><nav aria-label="Main navigation"><a href="../#platform">Platform</a><a href="./" aria-current="page">Documentation</a><a href="../#validation">Validation</a></nav><a class="button nav-cta" href="../workspace.html">Launch workspace <span aria-hidden="true">↗</span></a></div></header><main id="main" class="doc-shell"><aside class="doc-sidebar"><a class="doc-home" href="./">Documentation home</a><nav aria-label="Documentation chapters"><p>Start here</p><ul><li><a href="platform-guide.html">Platform overview</a></li><li><a href="demo-walkthrough.html">Guided walkthrough</a></li><li><a href="business-analysis.html">Business analysis</a></li></ul><p>Operational workflows</p><ul><li><a href="release-management.html">Release management</a></li><li><a href="client-onboarding.html">Client onboarding</a></li><li><a href="review-cycle.html">Semiannual reviews</a></li><li><a href="automation-impact.html">Automation &amp; impact</a></li><li><a href="stakeholder-reporting.html">Stakeholder reporting</a></li></ul><p>Data &amp; intelligence</p><ul><li><a href="data-hub.html">Universal Data Hub</a></li><li><a href="data-hub-sop.html">Standard operating procedure</a></li><li><a href="ai-evaluation.html">AI evaluation</a></li><li><a href="google-workspace.html" aria-current="page">Google Workspace</a></li><li><a href="public-data.html">Public data &amp; provenance</a></li></ul><p>Quality assurance</p><ul><li><a href="acceptance.html">Acceptance register</a></li></ul></nav></aside><article class="doc-article"><div class="crumb"><a href="./">Documentation</a> <span>/</span> Data &amp; intelligence</div><h1>Google Workspace integration</h1><p class="doc-description">Install and validate the point-in-time reporting bridge.</p><div class="doc-content">
+<h2 id="purpose">Purpose</h2>
+<p>The browser prototype manages operational workflows. The Google
+Workspace bridge enables a stakeholder to move a structured snapshot
+into a dedicated spreadsheet and generate reports with container-bound
+Apps Script. It intentionally uses a user-initiated transfer instead of
+a public Apps Script endpoint or automatic transmission. The browser
+remains the source of operational workflow changes.</p>
+<h2 id="installation">Installation</h2>
+<ol type="1">
+<li>Open the <a
+href="https://dhananikeya.github.io/TaskFlow-AI/workspace.html">live
+TaskFlow application</a>. Generate fictional workflow records and
+execute at least one automation.</li>
+<li>Create a dedicated blank Google Sheet in your own account. Do not
+use a production workbook or real client data.</li>
+<li>In the Sheet, open <strong>Extensions → Apps Script</strong>. Paste
+<a href="https://github.com/dhananikeya/TaskFlow-AI/blob/main/google-sheets/Code.gs">Code.gs</a> into the original script
+editor file. Create another script file named <code>WorkspaceCore</code>
+and paste <a
+href="https://github.com/dhananikeya/TaskFlow-AI/blob/main/google-sheets/WorkspaceCore.gs">WorkspaceCore.gs</a>. Save
+both.</li>
+<li>Reload the spreadsheet. Choose <strong>TaskFlow AI → Initialize
+workspace bridge</strong>. If Google prompts for authorization, inspect
+the requested access and authorize only if comfortable. The script uses
+the active spreadsheet and a document lock; no external-service keys are
+required.</li>
+<li>In TaskFlow's Google Workspace page, click <strong>Copy Sheets
+transfer</strong>. On the Sheet tab named <code>TF Import</code>, remove
+prior staging data below the header, then paste at A2. The transfer is
+two columns: chunk index and prefixed JSON fragment. Do not edit or
+reorder the fragments.</li>
+<li>Choose <strong>TaskFlow AI → Import workspace snapshot</strong>.
+Inspect <strong>TF Summary</strong>, <strong>TF Exceptions</strong>,
+<strong>TF Import Log</strong> and the managed registers. Import
+replaces only managed TF snapshot data below its headers; it does not
+write back to the browser.</li>
+<li>For the next update, create a fresh snapshot by changing the
+underlying browser data, clear prior staging rows, paste again and run
+import. Re-running the same completed snapshot ID is a no-op. New data
+remains separate in the browser.</li>
+</ol>
+<h2 id="contract">Contract</h2>
+<p>Seven structured tabs: TF Tasks, TF Requests, TF Releases, TF
+Clients, TF Review Drafts, TF Client Drafts, TF Runs. Additional managed
+tabs: TF Import, TF Summary, TF Exceptions, TF Import Log. The source
+as-of date is retained; the derived report uses it rather than the date
+the file is opened. No full CFPB public dataset, narrative, document
+evidence, internal contact notes, credentials, or client identity
+documents are transferred. Source complaint IDs and fictional record
+titles/owners remain so reports can trace records.</p>
+<ul>
+<li>Versioned schema, strict header and date/ID checks, duplicate ID
+detection, finite numeric counts, size limits and ordered chunk
+validation.</li>
+<li>Document lock serializes runs; existing unexpected managed-tab
+headers stop initialization/import before replacement.</li>
+<li>Formula-like text is prefixed with an apostrophe before managed cell
+writes. No user text is evaluated as a formula.</li>
+<li>New snapshots replace the managed registers; unrelated tabs are
+preserved. Prior values are backed up in memory during each import and
+restored on write failure where possible. Apps Script writes across
+multiple tabs are <strong>not transactional</strong>; incomplete
+rollback requires inspection and restore from the earlier export. Review
+the import log and keep prior JSON exports.</li>
+<li>Reports derive findings across overdue/missing-owner tasks,
+requests, release dependency risks, and onboarding/follow-up exceptions
+using imported fields. Some richer browser checks (e.g. blocker
+evidence) are deliberately excluded, so the summary is a reporting
+snapshot rather than an exact mirror of all browser control counts.</li>
+<li>Legacy task and request CSV functions remain in the menu.</li>
+</ul>
+<h2 id="verification">Verification</h2>
+<p>The December 20, 2026 full regression passed 123 automated Node
+tests, including 10 workspace tests: byte-identical portable script,
+seven-register extraction, omission of narrative fields, UTF-8 transfer
+round-trip, invalid schema/duplicate IDs/order/date rejection, formula
+injection mitigation, derived metrics, and Apps Script-compatible mock
+tests for guarded initialization, import, duplicate suppression,
+replacement and unrelated-tab preservation.</p>
+<h3 id="live-sandbox-acceptance-testing--december-19-2026-et">Live
+sandbox acceptance testing — December 19, 2026 (ET)</h3>
+<p>The repository owner installed both script files in a dedicated
+personal Google Sheet, initialized the bridge, and ran the import menu.
+Import log screenshots confirmed two completed imports; the second
+transfer came from the deployed TaskFlow AI application. No real client
+information or external production systems were used.</p>
+<div class="doc-table" tabindex="0" role="region" aria-label="Documentation table"><table>
+<thead>
+<tr class="header">
+<th>Check</th>
+<th>Expected</th>
+<th>Observed</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Initial sandbox import</td>
+<td>One completed import of 25 seeded operational records</td>
+<td>Complete; 25 rows</td>
+<td>Pass</td>
+</tr>
+<tr class="even">
+<td>Browser clipboard transfer</td>
+<td>Valid versioned snapshot with seven registers</td>
+<td>Transfer contained six tasks and four requests, with five empty
+registers</td>
+<td>Pass</td>
+</tr>
+<tr class="odd">
+<td>Changed snapshot import</td>
+<td>A second completed import of 10 records, preserving import
+history</td>
+<td>Both completed log rows remained visible (25 and 10)</td>
+<td>Pass</td>
+</tr>
+<tr class="even">
+<td>Same-snapshot retry</td>
+<td>No additional completed log row</td>
+<td>After replay, the same two completed rows remained</td>
+<td>Pass</td>
+</tr>
+<tr class="odd">
+<td>Reconcile current summary</td>
+<td>Five open tasks, four open requests, five snapshot exception
+findings, zero active releases and onboarding clients</td>
+<td>All five metrics matched in TF Summary; previously populated
+aggregate counts reset</td>
+<td>Pass</td>
+</tr>
+<tr class="even">
+<td>Reject malformed transfer</td>
+<td>Reject chunk index 2 when chunk 1 is expected</td>
+<td>Google Sheets displayed
+<code>Invalid or out-of-order import chunk 1</code></td>
+<td>Pass</td>
+</tr>
+<tr class="odd">
+<td>Preservation after malformed transfer</td>
+<td>Prior managed data unchanged</td>
+<td>Validation rejected the input before writes; independent live
+post-error inspection pending</td>
+<td>Pending inspection</td>
+</tr>
+</tbody>
+</table></div>
+<p>The live import evidence establishes installation, clipboard
+transfer, successful processing, retained run history, reconciled
+summary, duplicate suppression, and malformed-chunk rejection. It does
+not establish continuous synchronization, production readiness, platform
+quota behavior, or all control scenarios. Private workbook URLs and
+account details are not published.</p>
+<p>Official Google documentation: <a
+href="https://developers.google.com/apps-script/guides/bound">Container-bound
+scripts</a>, <a
+href="https://developers.google.com/apps-script/guides/menus">custom
+menus</a>, <a
+href="https://developers.google.com/apps-script/reference/lock/lock-service">LockService</a>.</p>
+</div><nav class="doc-paging" aria-label="Previous and next chapters"><a href="ai-evaluation.html"><span>Previous</span>AI evaluation</a><a href="public-data.html"><span>Next</span>Public data &amp; provenance</a></nav><a class="source-link" href="https://github.com/dhananikeya/TaskFlow-AI/blob/main/docs/google-workspace.md">View Markdown source ↗</a></article><aside class="doc-toc"><p>ON THIS PAGE</p><a href="#purpose">Purpose</a><a href="#installation">Installation</a><a href="#contract">Contract</a><a href="#verification">Verification</a></aside></main><footer><div class="shell footer-inner"><div><a class="brand" href="../">TaskFlow AI</a><p>Designed and developed by Keya Dhanani.</p></div><div class="footer-links"><a href="./">Documentation</a><a href="../workspace.html">Launch workspace</a><a href="https://github.com/dhananikeya/TaskFlow-AI">Source code ↗</a></div></div><div class="shell footer-note">Independent portfolio prototype. All internal workflows and records are simulated; see the acceptance register for verified scope and limitations.</div></footer></body></html>

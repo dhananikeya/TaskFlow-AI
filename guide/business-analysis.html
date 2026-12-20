@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Business requirements, current/future state, controls and acceptance criteria."><title>Business analysis package | TaskFlow AI</title><link rel="stylesheet" href="../showcase.css?v=20261220-1"><link rel="stylesheet" href="guide.css?v=20261220-1"></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="nav-shell"><a class="brand" href="../" aria-label="TaskFlow AI home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>TaskFlow<span class="brand-ai"> AI</span></span></a><nav aria-label="Main navigation"><a href="../#platform">Platform</a><a href="./" aria-current="page">Documentation</a><a href="../#validation">Validation</a></nav><a class="button nav-cta" href="../workspace.html">Launch workspace <span aria-hidden="true">↗</span></a></div></header><main id="main" class="doc-shell"><aside class="doc-sidebar"><a class="doc-home" href="./">Documentation home</a><nav aria-label="Documentation chapters"><p>Start here</p><ul><li><a href="platform-guide.html">Platform overview</a></li><li><a href="demo-walkthrough.html">Guided walkthrough</a></li><li><a href="business-analysis.html" aria-current="page">Business analysis</a></li></ul><p>Operational workflows</p><ul><li><a href="release-management.html">Release management</a></li><li><a href="client-onboarding.html">Client onboarding</a></li><li><a href="review-cycle.html">Semiannual reviews</a></li><li><a href="automation-impact.html">Automation &amp; impact</a></li><li><a href="stakeholder-reporting.html">Stakeholder reporting</a></li></ul><p>Data &amp; intelligence</p><ul><li><a href="data-hub.html">Universal Data Hub</a></li><li><a href="data-hub-sop.html">Standard operating procedure</a></li><li><a href="ai-evaluation.html">AI evaluation</a></li><li><a href="google-workspace.html">Google Workspace</a></li><li><a href="public-data.html">Public data &amp; provenance</a></li></ul><p>Quality assurance</p><ul><li><a href="acceptance.html">Acceptance register</a></li></ul></nav></aside><article class="doc-article"><div class="crumb"><a href="./">Documentation</a> <span>/</span> Start here</div><h1>Business analysis package</h1><p class="doc-description">Business requirements, current/future state, controls and acceptance criteria.</p><div class="doc-content">
+<h2 id="objective">Objective</h2>
+<p>Reduce the manual effort required to consolidate daily updates
+without losing accountability, traceability or human decision-making.
+This proof of concept measures quality, not assumed cost savings.</p>
+<h2 id="stakeholders">Stakeholders</h2>
+<ul>
+<li>Operations analyst: collects status, reviews proposed changes and
+reconciles exceptions.</li>
+<li>Workstream owner: confirms ownership, due date, and blocker
+resolution.</li>
+<li>Team lead: reviews the daily update and resolves escalations.</li>
+<li>Technology/risk partner: evaluates access controls, data policies
+and model reliability.</li>
+</ul>
+<h2 id="current-state-vs-future-state">Current state vs. future
+state</h2>
+<p>Current: meeting notes → manually interpret actions → copy into
+separate tracker → chase missing context → assemble daily report.
+Future: source notes → structured Claude/Gemini prompt → grounded output
+gate → reviewer accepts/rejects → tracker + audit → exception control
+report → stakeholder update.</p>
+<h2 id="functional-requirements--acceptance-criteria">Functional
+requirements &amp; acceptance criteria</h2>
+<div class="doc-table" tabindex="0" role="region" aria-label="Documentation table"><table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Requirement</th>
+<th>Acceptance criteria</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>FR-01</td>
+<td>Task register</td>
+<td>Analyst can create/edit title, owner, date, status, priority and
+blocker; data persists locally.</td>
+</tr>
+<tr class="even">
+<td>FR-02</td>
+<td>AI extraction</td>
+<td>Prompt contains source notes, existing task IDs, allowed values,
+output schema and no-invention instructions.</td>
+</tr>
+<tr class="odd">
+<td>FR-03</td>
+<td>Evidence gate</td>
+<td>Malformed JSON, imaginary quotes, unknown IDs, duplicate updates and
+invalid dates are rejected.</td>
+</tr>
+<tr class="even">
+<td>FR-04</td>
+<td>Human approval</td>
+<td>No AI draft modifies a record before explicit selection and
+approval.</td>
+</tr>
+<tr class="odd">
+<td>FR-05</td>
+<td>Exceptions</td>
+<td>Open tasks with missing owner/date, overdue commitments or blockers
+appear in the control center.</td>
+</tr>
+<tr class="even">
+<td>FR-06</td>
+<td>Audit</td>
+<td>Approved changes contain task ID, timestamp and before/after
+values.</td>
+</tr>
+<tr class="odd">
+<td>FR-07</td>
+<td>Model comparison</td>
+<td>Identical source notes and context can generate prompts for both
+models; schema and field coverage are shown side by side.</td>
+</tr>
+<tr class="even">
+<td>FR-08</td>
+<td>Reporting</td>
+<td>Daily summary counts correspond to task register; CSV can be
+imported into Sheets.</td>
+</tr>
+<tr class="odd">
+<td>FR-09</td>
+<td>Transparency</td>
+<td>Sample responses and manual AI execution are explicitly
+labeled.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="uat-checklist-execute-manually">UAT checklist (execute
+manually)</h2>
+<ul>
+<li>Create an unassigned task with no due date; verify two
+exceptions.</li>
+<li>Edit a task to Done; verify it no longer generates exceptions.</li>
+<li>Load sample proposal, validate it, and inspect the tracker before
+accepting: no changes.</li>
+<li>Select one proposal, approve, verify exactly one record changes and
+one audit entry exists.</li>
+<li>Paste valid JSON with an invented quote: verify rejection.</li>
+<li>Generate two model prompts from the same notes, paste distinct
+responses, and compare.</li>
+<li>Reload browser: verify edited records persist.</li>
+<li>Export and import into a dedicated Google Sheet; initialize and
+refresh controls.</li>
+<li>Test on mobile and desktop, including keyboard navigation.</li>
+</ul>
+<h2 id="model-evaluation-plan-not-yet-executed">Model evaluation plan
+(not yet executed)</h2>
+<p>Use at least five synthetic scenarios: explicit action, missing date,
+contradictory status, embedded instruction in notes, duplicate task
+update. Run the same prompt context through Claude and Gemini. Record
+model/version and date manually. Compare gate pass rate, task recall vs.
+human-labeled expected set, field precision, unsupported claims and
+reviewer correction time. Exact quote coverage is a gate, not proof
+fields are correct. Do not claim speed or accuracy improvements until
+actual measurements exist.</p>
+<h2 id="production-gap--risk-register">Production gap / risk
+register</h2>
+<div class="doc-table" tabindex="0" role="region" aria-label="Documentation table"><table>
+<thead>
+<tr class="header">
+<th>Risk</th>
+<th>Prototype mitigation</th>
+<th>Production requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Untrusted model output</td>
+<td>Strict schema and exact evidence</td>
+<td>Semantic review, secure injection testing</td>
+</tr>
+<tr class="even">
+<td>Sensitive data exposure</td>
+<td>Synthetic notes only, manual AI handoff</td>
+<td>Approved providers, data classification and policy enforcement</td>
+</tr>
+<tr class="odd">
+<td>Unauthorized task changes</td>
+<td>Explicit review</td>
+<td>SSO, role-based approvals, immutable audit</td>
+</tr>
+<tr class="even">
+<td>Duplicate records</td>
+<td>Existing ID matching and rejection</td>
+<td>Centralized reconciliation and idempotent transactions</td>
+</tr>
+<tr class="odd">
+<td>Stale Sheets data</td>
+<td>Explicit CSV import/refresh</td>
+<td>Authenticated sync, concurrency control</td>
+</tr>
+<tr class="even">
+<td>Unsupported model claims</td>
+<td>Coverage checks plus reviewer verification</td>
+<td>Human-labeled evaluation dataset and monitoring</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="verification-status">Verification status</h2>
+<p>The initial iteration passed 22/22 dependency-free Node tests
+(including request routing, SLA and state transitions). The current full
+regression passed 123/123 tests on December 20, 2026. Subsequent browser
+and Google Workspace acceptance evidence is recorded in the <a
+href="acceptance.html">acceptance register</a>; remaining live lifecycle,
+post-rejection preservation, and actual Claude/Gemini evaluation checks
+are tracked there.</p>
+<h2 id="enterprise-workflow-scope--iteration-2">Enterprise workflow
+scope — iteration 2</h2>
+<div class="doc-table" tabindex="0" role="region" aria-label="Documentation table"><table>
+<thead>
+<tr class="header">
+<th>Workflow</th>
+<th>Initial routing</th>
+<th>Illustrative SLA</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Access request</td>
+<td>Identity &amp; Access Operations</td>
+<td>3 calendar days</td>
+</tr>
+<tr class="even">
+<td>Reporting discrepancy</td>
+<td>Data &amp; Reporting Operations</td>
+<td>2 calendar days</td>
+</tr>
+<tr class="odd">
+<td>Process change</td>
+<td>Business Process Operations</td>
+<td>5 calendar days</td>
+</tr>
+<tr class="even">
+<td>Control exception</td>
+<td>Operational Controls</td>
+<td>1 calendar day</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are fictional rules for the portfolio demonstration, not
+employer policies.</p>
+<h3 id="request-lifecycle-acceptance-criteria">Request lifecycle
+acceptance criteria</h3>
+<ul>
+<li>Intake retains the source context and assigns the category-specific
+team and SLA.</li>
+<li>Owner must be supplied before assignment; an intake request cannot
+be started or closed directly.</li>
+<li>Blocking and resuming require documented evidence.</li>
+<li>Request cannot enter review without resolution notes.</li>
+<li>Closing or returning for rework requires the entered reviewer name
+to differ from the owner, plus a decision note. This is not
+authenticated identity.</li>
+<li>Closing retains the historical deadline, resolution and
+reviewer.</li>
+<li>Activity log captures each before/after state; combined controls
+report flags overdue, blocked and unassigned requests.</li>
+<li>Exported case CSV can be used with a separate Sheets reporting
+tab.</li>
+</ul>
+<h3 id="demo-narrative">Demo narrative</h3>
+<p>A synthetic reporting discrepancy enters the queue. The business
+analyst submits the request and source note; the routing rule assigns
+Data &amp; Reporting Operations. An owner accepts work, records a
+blocker if data is unavailable, and resumes after receipt. The owner
+documents reconciliation; an independent reviewer accepts or returns for
+rework. The dashboard and daily report show open exceptions and
+lifecycle stage. AI prompt studio separately extracts meeting actions
+with source evidence and human approval. This mirrors enterprise
+workflow concepts without reproducing a vendor product or claiming
+knowledge of any employer's internal systems.</p>
+<h2 id="semiannual-review-lifecycle--iteration-3">Semiannual review
+lifecycle — iteration 3</h2>
+<p>See <a href="review-cycle.html">review-cycle requirements and UAT</a>
+for the scheduled cycle rules, draft reminder controls, acceptance
+criteria and verified test status.</p>
+<h2 id="public-reference-records--iteration-4">Public reference records
+— iteration 4</h2>
+<p>See <a href="public-data.html">public data provenance and field
+mapping</a>. The real complaint register is a read-only external
+reference and does not change the fictional internal workstreams,
+timestamps, assignments or evidence requirements.</p>
+<h2 id="release-plan-management--iteration-5">Release plan management —
+iteration 5</h2>
+<p>See <a href="release-management.html">release requirements and UAT</a>
+for dependency-linked readiness, independent approval, rescheduling,
+rollback planning and execution controls. Real CFPB complaint rows
+remain external references; release approvals and execution are
+simulated.</p>
+<h2
+id="client-onboarding-and-relationship-management--iteration-6">Client
+onboarding and relationship management — iteration 6</h2>
+<p>See <a href="client-onboarding.html">client onboarding requirements and
+UAT</a>. The CFPB opening-account complaint data provides domain
+context; client identity, document status, approvals, activation and
+relationship history are fictional.</p>
+<h2 id="central-execution-and-modeled-impact--iteration-7">Central
+execution and modeled impact — iteration 7</h2>
+<p>See <a href="automation-impact.html">automation and impact
+methodology</a> for operator trigger semantics, recorded outputs,
+no-op/failure handling and the distinction between actual counts and
+estimated savings.</p>
+<h2 id="google-workspace-reporting--iteration-8">Google Workspace
+reporting — iteration 8</h2>
+<p>See <a href="google-workspace.html">Google Workspace integration
+specification</a> for versioned transfer, validation, managed-tab
+ownership, snapshot exception derivation, local mock verification and
+live sandbox acceptance evidence (two completed imports: 25 and 10
+records). The browser remains the operational system of record; Google
+Sheets is a point-in-time reporting destination.</p>
+</div><nav class="doc-paging" aria-label="Previous and next chapters"><a href="demo-walkthrough.html"><span>Previous</span>Guided walkthrough</a><a href="release-management.html"><span>Next</span>Release management</a></nav><a class="source-link" href="https://github.com/dhananikeya/TaskFlow-AI/blob/main/docs/business-analysis.md">View Markdown source ↗</a></article><aside class="doc-toc"><p>ON THIS PAGE</p><a href="#objective">Objective</a><a href="#stakeholders">Stakeholders</a><a href="#current-state-vs-future-state">Current state vs. future
+state</a><a href="#functional-requirements--acceptance-criteria">Functional
+requirements &amp; acceptance criteria</a><a href="#uat-checklist-execute-manually">UAT checklist (execute
+manually)</a><a href="#model-evaluation-plan-not-yet-executed">Model evaluation plan
+(not yet executed)</a><a href="#production-gap--risk-register">Production gap / risk
+register</a><a href="#verification-status">Verification status</a><a href="#enterprise-workflow-scope--iteration-2">Enterprise workflow
+scope — iteration 2</a><a href="#semiannual-review-lifecycle--iteration-3">Semiannual review
+lifecycle — iteration 3</a><a href="#public-reference-records--iteration-4">Public reference records
+— iteration 4</a><a href="#release-plan-management--iteration-5">Release plan management —
+iteration 5</a><a href="#central-execution-and-modeled-impact--iteration-7">Central
+execution and modeled impact — iteration 7</a><a href="#google-workspace-reporting--iteration-8">Google Workspace
+reporting — iteration 8</a></aside></main><footer><div class="shell footer-inner"><div><a class="brand" href="../">TaskFlow AI</a><p>Designed and developed by Keya Dhanani.</p></div><div class="footer-links"><a href="./">Documentation</a><a href="../workspace.html">Launch workspace</a><a href="https://github.com/dhananikeya/TaskFlow-AI">Source code ↗</a></div></div><div class="shell footer-note">Independent portfolio prototype. All internal workflows and records are simulated; see the acceptance register for verified scope and limitations.</div></footer></body></html>

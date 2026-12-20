@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Verified results, open UAT items and production boundaries."><title>Prototype validation
+and release readiness | TaskFlow AI</title><link rel="stylesheet" href="../showcase.css?v=20261220-1"><link rel="stylesheet" href="guide.css?v=20261220-1"></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="nav-shell"><a class="brand" href="../" aria-label="TaskFlow AI home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>TaskFlow<span class="brand-ai"> AI</span></span></a><nav aria-label="Main navigation"><a href="../#platform">Platform</a><a href="./" aria-current="page">Documentation</a><a href="../#validation">Validation</a></nav><a class="button nav-cta" href="../workspace.html">Launch workspace <span aria-hidden="true">↗</span></a></div></header><main id="main" class="doc-shell"><aside class="doc-sidebar"><a class="doc-home" href="./">Documentation home</a><nav aria-label="Documentation chapters"><p>Start here</p><ul><li><a href="platform-guide.html">Platform overview</a></li><li><a href="demo-walkthrough.html">Guided walkthrough</a></li><li><a href="business-analysis.html">Business analysis</a></li></ul><p>Operational workflows</p><ul><li><a href="release-management.html">Release management</a></li><li><a href="client-onboarding.html">Client onboarding</a></li><li><a href="review-cycle.html">Semiannual reviews</a></li><li><a href="automation-impact.html">Automation &amp; impact</a></li><li><a href="stakeholder-reporting.html">Stakeholder reporting</a></li></ul><p>Data &amp; intelligence</p><ul><li><a href="data-hub.html">Universal Data Hub</a></li><li><a href="data-hub-sop.html">Standard operating procedure</a></li><li><a href="ai-evaluation.html">AI evaluation</a></li><li><a href="google-workspace.html">Google Workspace</a></li><li><a href="public-data.html">Public data &amp; provenance</a></li></ul><p>Quality assurance</p><ul><li><a href="acceptance.html" aria-current="page">Acceptance register</a></li></ul></nav></aside><article class="doc-article"><div class="crumb"><a href="./">Documentation</a> <span>/</span> Quality assurance</div><h1>Prototype validation
+and release readiness</h1><p class="doc-description">Verified results, open UAT items and production boundaries.</p><div class="doc-content">
+<p><strong>Scope:</strong> TaskFlow AI independent operations sandbox,
+updated December 20, 2026 (Eastern). Public CFPB reference records are
+distinct from simulated internal operations. This is a portfolio
+prototype, not an enterprise production authorization.</p>
+<h2 id="acceptance-register">Acceptance register</h2>
+<div class="doc-table" tabindex="0" role="region" aria-label="Documentation table"><table>
+<thead>
+<tr class="header">
+<th>Area</th>
+<th>Acceptance condition</th>
+<th>Evidence / status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Public data</td>
+<td>1,873 source records, documented provenance and separate synthetic
+investigations</td>
+<td>Automated integrity checks; <a href="public-data.html">data
+documentation</a></td>
+</tr>
+<tr class="even">
+<td>Task and case management</td>
+<td>Required routing, ownership, SLA, lifecycle and independent review
+controls</td>
+<td>Automated rule checks; public landing queue visually verified; <a
+href="business-analysis.html">requirements</a></td>
+</tr>
+<tr class="odd">
+<td>Semiannual reviews</td>
+<td>New cases only, deterministic cycle IDs, preserved existing
+cases</td>
+<td>Automated cycle and reminder checks; real scheduling not
+implemented</td>
+</tr>
+<tr class="even">
+<td>Release plans</td>
+<td>Dependencies and readiness gates required for approval; no premature
+execution</td>
+<td>Persisted deployed release verified December 20: one closed
+dependency, 3/3 gates, independent approval and simulated execution;
+activity and report reconciled. Calendar-day mismatch found and fixed in
+source; post-fix deployed retest and live negative-gate/reopen checks
+remain open.</td>
+</tr>
+<tr class="odd">
+<td>Client relationships</td>
+<td>Verification, hold/rework, approval, activation and weekly
+follow-up</td>
+<td>Automated onboarding checks; live end-to-end acceptance pending</td>
+</tr>
+<tr class="even">
+<td>Automation center</td>
+<td>Run results and findings recorded without changing source records
+during read-only scan</td>
+<td>Live: 10 records checked, 5 findings; <a
+href="../docs/assets/automation-run.jpg">execution evidence</a></td>
+</tr>
+<tr class="odd">
+<td>Stakeholder reporting</td>
+<td>Baseline active/finding counts, unique affected records, priority
+filters, scoped CSV</td>
+<td>Live: 9 active register records, 5 findings, 3 affected records, 2
+escalation records; filter and CSV verified</td>
+</tr>
+<tr class="even">
+<td>Google Workspace</td>
+<td>Valid import, reconciled summary, duplicate protection, invalid
+chunk rejection</td>
+<td>Live: 25 seeded and 10 website snapshot records; summary matched;
+duplicate and invalid chunk rejection observed; live post-error
+preservation pending</td>
+</tr>
+<tr class="odd">
+<td>AI evaluation</td>
+<td>Fixed source, structural validation, scenario reference checks,
+exported evidence</td>
+<td>Live QA fixtures: 3/3 actions, 18/18 fields; fabricated quote
+rejected; extra action detected; JSON export verified. Separate
+reference outcome added and unit-tested. Actual provider runs
+pending</td>
+</tr>
+<tr class="even">
+<td>Universal Data Hub</td>
+<td>Configurable ingestion, evidence validation, approval-gated
+workflows and task transfer</td>
+<td>11 automated groups passed; deployed synthetic import-to-task and
+governance/AI fixture checks documented in <a href="data-hub.html">Data
+Hub guide</a>; broader browser UAT remains open</td>
+</tr>
+<tr class="odd">
+<td>Accessibility / responsive layout</td>
+<td>Keyboard navigation, accessible form labels, mobile overflow and
+screen-reader review</td>
+<td>Partial visual and accessibility-tree inspection; formal
+accessibility conformance and mobile UAT pending</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="test-evidence">Test evidence</h2>
+<p>Run <code>node --test tests/*.test.js</code> from the repository
+root. The full suite was independently rerun against main commit
+<code>8c4e4bcc8f891488e9b3a3870768f5a4974c6a3c</code> on December 20,
+2026 (ET) with Node.js 24.24.0: <strong>123 passed, 0 failed, 0
+skipped</strong>. This total includes the 11 Data Hub tests and 10
+Workspace tests (not additional tests). The Workspace mock confirms that
+invalid imports do not replace values, but this does not resolve the
+pending live post-error check. A subsequent regression after correcting
+the request date boundary passed <strong>124/124 tests</strong>, zero
+failed or skipped; the additional test covers New York and Tokyo
+calendar days across UTC midnight. Automated checks cover domain logic
+and mock integration; they do not replace all live browser and user
+acceptance testing.</p>
+<h2 id="open-acceptance-items">Open acceptance items</h2>
+<ul>
+<li>Run OPS-01 and OPS-02 with actual Claude and Gemini responses,
+record model label and review semantic correctness.</li>
+<li>Retest the request date correction and negative approval/reopen
+controls in the deployed browser. Verify the client onboarding lifecycle
+and downstream reports.</li>
+<li>Reconfirm preservation of previously imported data after the
+rejected Google Sheets import.</li>
+<li>Verify clipboard transfers in a supported browser.</li>
+<li>Complete mobile and keyboard accessibility review.</li>
+</ul>
+<h2 id="production-boundary">Production boundary</h2>
+<p>Authentication, authorization, centralized storage, multi-user
+concurrency, durable audit controls, real notifications, scheduled
+execution, enterprise change approvals, security and privacy reviews
+remain outside the present prototype. Labor-value estimates are
+illustrative, not realized savings. No external model response is
+represented as authentic unless it was supplied from a real provider and
+its provenance is recorded.</p>
+</div><nav class="doc-paging" aria-label="Previous and next chapters"><a href="public-data.html"><span>Previous</span>Public data &amp; provenance</a></nav><a class="source-link" href="https://github.com/dhananikeya/TaskFlow-AI/blob/main/docs/acceptance.md">View Markdown source ↗</a></article><aside class="doc-toc"><p>ON THIS PAGE</p><a href="#acceptance-register">Acceptance register</a><a href="#test-evidence">Test evidence</a><a href="#open-acceptance-items">Open acceptance items</a><a href="#production-boundary">Production boundary</a></aside></main><footer><div class="shell footer-inner"><div><a class="brand" href="../">TaskFlow AI</a><p>Designed and developed by Keya Dhanani.</p></div><div class="footer-links"><a href="./">Documentation</a><a href="../workspace.html">Launch workspace</a><a href="https://github.com/dhananikeya/TaskFlow-AI">Source code ↗</a></div></div><div class="shell footer-note">Independent portfolio prototype. All internal workflows and records are simulated; see the acceptance register for verified scope and limitations.</div></footer></body></html>

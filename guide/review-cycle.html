@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Recurring review generation and controlled reminder drafts."><title>Semiannual review automation | TaskFlow AI</title><link rel="stylesheet" href="../showcase.css?v=20261220-1"><link rel="stylesheet" href="guide.css?v=20261220-1"></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="nav-shell"><a class="brand" href="../" aria-label="TaskFlow AI home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>TaskFlow<span class="brand-ai"> AI</span></span></a><nav aria-label="Main navigation"><a href="../#platform">Platform</a><a href="./" aria-current="page">Documentation</a><a href="../#validation">Validation</a></nav><a class="button nav-cta" href="../workspace.html">Launch workspace <span aria-hidden="true">↗</span></a></div></header><main id="main" class="doc-shell"><aside class="doc-sidebar"><a class="doc-home" href="./">Documentation home</a><nav aria-label="Documentation chapters"><p>Start here</p><ul><li><a href="platform-guide.html">Platform overview</a></li><li><a href="demo-walkthrough.html">Guided walkthrough</a></li><li><a href="business-analysis.html">Business analysis</a></li></ul><p>Operational workflows</p><ul><li><a href="release-management.html">Release management</a></li><li><a href="client-onboarding.html">Client onboarding</a></li><li><a href="review-cycle.html" aria-current="page">Semiannual reviews</a></li><li><a href="automation-impact.html">Automation &amp; impact</a></li><li><a href="stakeholder-reporting.html">Stakeholder reporting</a></li></ul><p>Data &amp; intelligence</p><ul><li><a href="data-hub.html">Universal Data Hub</a></li><li><a href="data-hub-sop.html">Standard operating procedure</a></li><li><a href="ai-evaluation.html">AI evaluation</a></li><li><a href="google-workspace.html">Google Workspace</a></li><li><a href="public-data.html">Public data &amp; provenance</a></li></ul><p>Quality assurance</p><ul><li><a href="acceptance.html">Acceptance register</a></li></ul></nav></aside><article class="doc-article"><div class="crumb"><a href="./">Documentation</a> <span>/</span> Operational workflows</div><h1>Semiannual review automation</h1><p class="doc-description">Recurring review generation and controlled reminder drafts.</p><div class="doc-content">
+<p><strong>Scope:</strong> Independent portfolio prototype; fictional
+departments, owners, deadlines and records.</p>
+<h2 id="business-objective">Business objective</h2>
+<p>Replace repeated manual creation of review assignments with a
+predictable, traceable cycle while retaining independent evidence review
+and human-controlled closure.</p>
+<h2 id="process-change">Process change</h2>
+<div class="doc-table" tabindex="0" role="region" aria-label="Documentation table"><table>
+<thead>
+<tr class="header">
+<th>Current illustrative process</th>
+<th>Proposed prototype</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Analyst maintains a recurring checklist and manually creates
+work</td>
+<td>Select the period and execute a deterministic cycle generation</td>
+</tr>
+<tr class="even">
+<td>Department ownership is copied into separate trackers</td>
+<td>Assigned review cases join the existing request register</td>
+</tr>
+<tr class="odd">
+<td>Repeated generation risks duplicates</td>
+<td>Stable cycle/workstream case IDs preserve existing cases</td>
+</tr>
+<tr class="even">
+<td>Late work is discovered manually</td>
+<td>Fixed deadlines populate existing SLA controls; reminder scan drafts
+follow-up</td>
+</tr>
+<tr class="odd">
+<td>Completion and approval are recorded inconsistently</td>
+<td>Evidence and independent-review transitions enforce required
+fields</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="rules-and-acceptance-criteria">Rules and acceptance
+criteria</h2>
+<div class="doc-table" tabindex="0" role="region" aria-label="Documentation table"><table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Rule</th>
+<th>Acceptance</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>RV-01</td>
+<td>H1 opens June 1; H2 opens December 1; due at period end</td>
+<td>Before opening, launch is disabled and core rejects it</td>
+</tr>
+<tr class="even">
+<td>RV-02</td>
+<td>Catalog has four synthetic workstream reviews</td>
+<td>One assigned case per catalog item, with owner, team, evidence
+requirement and fixed due date</td>
+</tr>
+<tr class="odd">
+<td>RV-03</td>
+<td>Case identifier is unique by period and item</td>
+<td>Re-run creates no duplicates; partially generated periods generate
+only missing records</td>
+</tr>
+<tr class="even">
+<td>RV-04</td>
+<td>Catch-up retains historical deadline</td>
+<td>Late launch is flagged as overdue</td>
+</tr>
+<tr class="odd">
+<td>RV-05</td>
+<td>Existing request controls remain in force</td>
+<td>Review requires resolution evidence; owner cannot approve their own
+case</td>
+</tr>
+<tr class="even">
+<td>RV-06</td>
+<td>Reminders are deterministic</td>
+<td>Open cases due within 7 days produce owner drafts; past due dates
+produce team escalation drafts; closed cases excluded</td>
+</tr>
+<tr class="odd">
+<td>RV-07</td>
+<td>Repeating a reminder scan today is safe</td>
+<td>No duplicate case/date/type drafts</td>
+</tr>
+<tr class="even">
+<td>RV-08</td>
+<td>Browser storage and event log retain results</td>
+<td>Reload preserves cases, drafts and launch/scan event snapshots</td>
+</tr>
+<tr class="odd">
+<td>RV-09</td>
+<td>No claim of automatic delivery</td>
+<td>Outbox is labeled local draft; scan is manual with no external
+calls</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="user-acceptance-checklist">User acceptance checklist</h2>
+<ol type="1">
+<li>Choose an unopened period, confirm launch cannot run. Select an open
+period.</li>
+<li>Confirm the planned rows, owners and deadline; launch. Confirm four
+assigned cases and no duplicate generation on re-run.</li>
+<li>Open one case, start work, submit evidence, try same-owner approval,
+then record independent approval. Confirm the approved metric increases
+and the work queue reflects the status.</li>
+<li>Choose a historical period past its deadline, launch and run the
+reminder scan. Verify escalation drafts and no duplicates on repeat
+scan.</li>
+<li>Refresh the browser; confirm cases and drafts remain available.
+Confirm the activity log contains launch and reminder events.</li>
+<li>Export the request CSV and inspect the generated case IDs and
+deadlines; optionally import into an isolated synthetic Sheets
+tracker.</li>
+<li>Inspect desktop and mobile layouts and keyboard navigation.</li>
+</ol>
+<h2 id="verification-and-production-gaps">Verification and production
+gaps</h2>
+<p>36 dependency-free Node tests passed, including 10 new review cases,
+calendar validation, idempotency, catch-up, reminder rules and approval
+controls. Browser UAT was attempted but could not start because the
+Chromium binary was unavailable. Live Google Workspace UAT is not
+completed.</p>
+<p>The prototype runs when an operator clicks a button, with local
+persistence. No background timer, delivered email, authenticated
+ownership, protected audit log, multi-user coordination or enterprise
+system connection is implemented. A production build would require
+configurable approved schedules/owners, server-side storage and
+idempotent transactions, authenticated reviewers, protected audit
+history, monitoring, authorized messaging, and calendar/timezone
+conventions validated by the business. Do not claim a realized ROI
+before measuring the actual baseline and pilot.</p>
+</div><nav class="doc-paging" aria-label="Previous and next chapters"><a href="client-onboarding.html"><span>Previous</span>Client onboarding</a><a href="automation-impact.html"><span>Next</span>Automation &amp; impact</a></nav><a class="source-link" href="https://github.com/dhananikeya/TaskFlow-AI/blob/main/docs/review-cycle.md">View Markdown source ↗</a></article><aside class="doc-toc"><p>ON THIS PAGE</p><a href="#business-objective">Business objective</a><a href="#process-change">Process change</a><a href="#rules-and-acceptance-criteria">Rules and acceptance
+criteria</a><a href="#user-acceptance-checklist">User acceptance checklist</a><a href="#verification-and-production-gaps">Verification and production
+gaps</a></aside></main><footer><div class="shell footer-inner"><div><a class="brand" href="../">TaskFlow AI</a><p>Designed and developed by Keya Dhanani.</p></div><div class="footer-links"><a href="./">Documentation</a><a href="../workspace.html">Launch workspace</a><a href="https://github.com/dhananikeya/TaskFlow-AI">Source code ↗</a></div></div><div class="shell footer-note">Independent portfolio prototype. All internal workflows and records are simulated; see the acceptance register for verified scope and limitations.</div></footer></body></html>

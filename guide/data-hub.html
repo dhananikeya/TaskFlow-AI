@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Configurable ingestion, data quality, rules and governance."><title>Universal
+Data Hub — operating guide and implementation boundaries | TaskFlow AI</title><link rel="stylesheet" href="../showcase.css?v=20261220-1"><link rel="stylesheet" href="guide.css?v=20261220-1"></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="nav-shell"><a class="brand" href="../" aria-label="TaskFlow AI home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>TaskFlow<span class="brand-ai"> AI</span></span></a><nav aria-label="Main navigation"><a href="../#platform">Platform</a><a href="./" aria-current="page">Documentation</a><a href="../#validation">Validation</a></nav><a class="button nav-cta" href="../workspace.html">Launch workspace <span aria-hidden="true">↗</span></a></div></header><main id="main" class="doc-shell"><aside class="doc-sidebar"><a class="doc-home" href="./">Documentation home</a><nav aria-label="Documentation chapters"><p>Start here</p><ul><li><a href="platform-guide.html">Platform overview</a></li><li><a href="demo-walkthrough.html">Guided walkthrough</a></li><li><a href="business-analysis.html">Business analysis</a></li></ul><p>Operational workflows</p><ul><li><a href="release-management.html">Release management</a></li><li><a href="client-onboarding.html">Client onboarding</a></li><li><a href="review-cycle.html">Semiannual reviews</a></li><li><a href="automation-impact.html">Automation &amp; impact</a></li><li><a href="stakeholder-reporting.html">Stakeholder reporting</a></li></ul><p>Data &amp; intelligence</p><ul><li><a href="data-hub.html" aria-current="page">Universal Data Hub</a></li><li><a href="data-hub-sop.html">Standard operating procedure</a></li><li><a href="ai-evaluation.html">AI evaluation</a></li><li><a href="google-workspace.html">Google Workspace</a></li><li><a href="public-data.html">Public data &amp; provenance</a></li></ul><p>Quality assurance</p><ul><li><a href="acceptance.html">Acceptance register</a></li></ul></nav></aside><article class="doc-article"><div class="crumb"><a href="./">Documentation</a> <span>/</span> Data &amp; intelligence</div><h1>Universal
+Data Hub — operating guide and implementation boundaries</h1><p class="doc-description">Configurable ingestion, data quality, rules and governance.</p><div class="doc-content">
+<h2 id="purpose">Purpose</h2>
+<p>The Universal Data Hub extends TaskFlow AI beyond fixed operational
+schemas. An analyst can import supported tabular data, profile it,
+review findings, define business rules, evaluate AI recommendations and
+transfer approved follow-up drafts into the local operational task
+register. Use synthetic or authorized public data only.</p>
+<h2 id="process-and-architecture">Process and architecture</h2>
+<pre class="mermaid"><code>flowchart TD
+  A[CSV / TSV / JSON / XLSX / clipboard] --&gt; B[Local import and schema discovery]
+  B --&gt; C[Browser-local dataset library]
+  C --&gt; D[Profiles, analytics and quality findings]
+  C --&gt; E[AI prompt and exact source-value checks]
+  C --&gt; F[Configurable deterministic rules]
+  E --&gt; G[Human-approved recommendations]
+  F --&gt; H[Human-approved draft actions]
+  H --&gt; I[Explicit import to Daily Tasks]
+  I --&gt; J[Operational task and activity register]
+  D --&gt; K[Governance reviews and reports]
+  G --&gt; K
+  H --&gt; K</code></pre>
+<ul>
+<li><code>data-hub.html</code>: UI, parsing, profiling, cleaning, AI
+prompts, rule execution, governance, and local persistence.</li>
+<li><code>hub-task-bridge.js</code>: eligible draft discovery and
+creation of local task records after explicit selection, with duplicate
+prevention using a stable source-action ID.</li>
+<li><code>taskflow-data-hub-v2</code>: browser-local dataset library.
+<code>taskflow-v1</code>: existing browser-local task and event
+register.</li>
+<li>Existing Google Workspace bridge remains a separate manually
+transferred snapshot of supported operational records. It is not a live
+database or authenticated spreadsheet-import connection.</li>
+</ul>
+<h2 id="operating-procedure">Operating procedure</h2>
+<div class="doc-table" tabindex="0" role="region" aria-label="Documentation table"><table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Analyst action</th>
+<th>Expected control</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Ingest</td>
+<td>Select CSV, TSV, JSON array, XLSX worksheet, or paste cells copied
+from a spreadsheet</td>
+<td>Unique nonempty headers, supported format, import size and row
+limits</td>
+</tr>
+<tr class="even">
+<td>2. Profile</td>
+<td>Inspect field types, missing cells, repeated records and numeric
+summaries</td>
+<td>No automatic source mutation; confirm numeric IDs versus
+measures</td>
+</tr>
+<tr class="odd">
+<td>3. Clean</td>
+<td>Preview duplicate exclusion or missing-required-field exclusion;
+create a cleaned copy</td>
+<td>Original remains unchanged; cleaned dataset records source ID</td>
+</tr>
+<tr class="even">
+<td>4. Analyze</td>
+<td>Enter a business objective, generate a prompt, review included rows
+and paste actual Claude or Gemini JSON</td>
+<td>Model receives no data automatically; exact evidence values and
+references must match included rows</td>
+</tr>
+<tr class="odd">
+<td>5. Approve</td>
+<td>Select AI recommendations or run a saved workflow and approve
+matched draft actions</td>
+<td>No unapproved actions applied; repeat runs avoid additional drafts
+for already-approved rule/row pairs</td>
+</tr>
+<tr class="even">
+<td>6. Transfer</td>
+<td>Open Daily Tasks, select Import approved Data Hub drafts, choose
+eligible follow-ups</td>
+<td>Only approved follow-up drafts are eligible; owner and due date
+remain blank; initial priority Medium and status To do</td>
+</tr>
+<tr class="odd">
+<td>7. Govern</td>
+<td>Review quality findings with reviewer name, disposition and
+rationale; export summary</td>
+<td>Accepted findings are not treated as repaired data; local activity
+and disposition history retained</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="validation-and-uat">Validation and UAT</h2>
+<p>Run <code>node --test tests/data-hub.test.js</code> from the
+repository root. Five grouped regression tests cover parsing,
+persistence and cleaning, AI grounding, rule-to-task integration, and
+governance. They use a simulated DOM and storage plus the actual bridge
+module. Separate development checks exercised actual XLSX archives with
+inline and shared strings using an XML adapter; they are not included in
+the five-test count.</p>
+<p>For manual browser UAT, use a fresh browser profile or export
+existing datasets first. Import this synthetic dataset:</p>
+<pre class="csv"><code>ID,Amount,Status,Owner,Date
+A,10,Pending,,2026-12-01
+A,10,Pending,,2026-12-01
+B,20,Done,Sam,2026-12-22</code></pre>
+<p>Expected: three rows, five fields, two missing cells, one repeated
+record, sum of Amount = 40. Cleaned copy with duplicate removal retains
+two records. A Pending status rule produces two matches on the original;
+explicitly approve two follow-up drafts, then create two tasks.
+Reopening the import dialog should show no eligible drafts for those two
+action IDs while the task records remain. Confirm the source rows are
+unchanged and activity-log entries exist. The financial and employee
+samples were user-tested in earlier Data Hub versions. A live desktop
+browser import-to-task journey was verified on December 19, 2026
+(Eastern time); see results below. Broader browser UAT and mobile
+inspection remain pending.</p>
+<h2 id="live-acceptance-evidence--december-19-2026">Live acceptance
+evidence — December 19, 2026</h2>
+<p>The deployed GitHub Pages application was exercised in a separate
+browser test session using the synthetic CSV above, named <strong>QA
+synthetic transactions</strong>. No external notifications or provider
+calls occurred.</p>
+<div class="doc-table" tabindex="0" role="region" aria-label="Documentation table"><table>
+<thead>
+<tr class="header">
+<th>Acceptance check</th>
+<th>Observed result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Deployed navigation and Data Hub</td>
+<td>All seven section links and panels visible</td>
+</tr>
+<tr class="even">
+<td>Import and schema detection</td>
+<td>3 records, 5 fields</td>
+</tr>
+<tr class="odd">
+<td>Data quality</td>
+<td>2 missing cells, 1 repeated record, 2 open quality findings</td>
+</tr>
+<tr class="even">
+<td>Numeric summary</td>
+<td>Amount count 3, sum 40, minimum 10, maximum 20</td>
+</tr>
+<tr class="odd">
+<td>Persistence</td>
+<td>Renamed dataset and source records survived a page refresh</td>
+</tr>
+<tr class="even">
+<td>Workflow</td>
+<td>Pending status condition matched 2 rows</td>
+</tr>
+<tr class="odd">
+<td>Approval</td>
+<td>2 draft actions approved; source unchanged</td>
+</tr>
+<tr class="even">
+<td>Workflow repeat guard</td>
+<td>Rerun reported 2 previously approved, 0 pending</td>
+</tr>
+<tr class="odd">
+<td>Task bridge</td>
+<td>2 approved follow-up drafts eligible; explicit selection created 2
+tasks</td>
+</tr>
+<tr class="even">
+<td>Task repeat guard</td>
+<td>Immediately after import, 0 eligible drafts; create control
+disabled</td>
+</tr>
+<tr class="odd">
+<td>Task register</td>
+<td>Total tasks increased 6 to 8; both new records To do, Medium,
+unassigned with no due date</td>
+</tr>
+<tr class="even">
+<td>Operational activity log</td>
+<td>Two creation events referenced the dataset name and source rows 1
+and 2</td>
+</tr>
+</tbody>
+</table></div>
+<p>This is one successful desktop journey, not blanket production
+acceptance. Current mobile layout, full AI provider comparison, live
+Excel import and cleaning still need broader browser testing. Governance
+disposition and AI response control checks were subsequently verified
+below. Local simulated tests cover several of those behaviors.</p>
+<h2 id="additional-live-control-validation--december-19-2026">Additional
+live control validation — December 19, 2026</h2>
+<p>Using the same synthetic dataset, a reviewer named QA Analyst
+recorded an Accepted disposition with rationale for the repeated-record
+finding. Open findings decreased from 2 to 1; all 3 original records
+remained. A generated AI prompt included 3 of 3 rows. An authored QA
+fixture with fabricated Status evidence was rejected; a corrected
+fixture with row 1, Status = Pending passed exact-value validation.
+Selecting approval created one recommendation, and both the disposition
+and recommendation persisted after reload. No external model was called;
+this is application-control evidence, not a Claude/Gemini
+evaluation.</p>
+<p>The task editor was also updated to retain existing Data Hub source
+metadata during manual edits and AI-approved updates, and display the
+source row. Syntax verification passed; the live browser still showed
+the prior deployment when checked, so deployment and live behavioral
+validation of that patch remain pending. Automated behavioral
+verification passed in the finalization pass below.</p>
+<p><a href="data-hub-sop.html">Formal operating procedure</a></p>
+<h2 id="finalization-pass--december-19-2026">Finalization pass —
+December 19, 2026</h2>
+<div class="doc-table" tabindex="0" role="region" aria-label="Documentation table"><table>
+<thead>
+<tr class="header">
+<th>Acceptance area</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Import hardening</td>
+<td>Synthetic support, inventory and HR data; CSV/TSV quoting, trailing
+blanks, nested JSON and 20,000-record parsing boundary pass. Importing a
+20,000-record dataset into browser storage remains quota-dependent.</td>
+</tr>
+<tr class="even">
+<td>Excel</td>
+<td>Real generated two-sheet XLSX archive indexed and decompressed
+successfully using Node's native stream APIs. Browser XML parsing and
+worksheet picker still require live acceptance testing; the local
+Chromium binary could not launch.</td>
+</tr>
+<tr class="odd">
+<td>Automatic field roles</td>
+<td>Field names and observed types suggest identifier, measure, date,
+category or text; likely identifier fields are excluded from numeric
+totals by default. Explicit numeric role overrides remain
+available.</td>
+</tr>
+<tr class="even">
+<td>Workflow conditions</td>
+<td>Present, not equal, at least, at most and date after are validated
+and evaluated; missing values never match not-equal. Existing explicit
+draft approval remains unchanged.</td>
+</tr>
+<tr class="odd">
+<td>Controls</td>
+<td>Simulated storage quota failure leaves prior data intact; manual and
+AI-approved task edits retain source metadata and audit references in
+the simulated DOM/storage harness.</td>
+</tr>
+<tr class="even">
+<td>Regression</td>
+<td>123/123 automated tests passed including 11 Data Hub groups, using
+Node 24.24.0.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The final desktop/mobile browser acceptance pass and verification of
+the deployed release remain open. No external provider calls or real
+customer datasets were used for these checks.</p>
+<h2 id="operational-boundaries">Operational boundaries</h2>
+<ul>
+<li>Browser storage is quota-limited, per-origin and per-browser. It is
+not synchronized or authenticated. Export important records before
+deleting browser data. Concurrent tabs are not coordinated.</li>
+<li>CSV/TSV require a header row. JSON must be an array of objects. XLSX
+supports ordinary worksheet data, shared or inline strings and cached
+formulas; serial dates are numeric and formulas are not evaluated.
+Unsupported archive formats are rejected. Google Sheets supports copying
+cells or importing exported CSV, not OAuth/live sync.</li>
+<li>Initial limits: 5 MB source files, up to 20,000 records, 200 fields
+and ten datasets, subject to browser storage capacity. XLSX inflation is
+bounded. AI context uses the first selected 25/50/100 records, bounded
+by 24,000 serialized record characters, not necessarily the entire
+dataset.</li>
+<li>Evidence validation confirms exact data references, not that every
+interpretation or recommendation is true. Prompts and response transfer
+are manual. No AI provider performance claims are made.</li>
+<li>Workflow runs are operator-initiated. Approved actions are drafts;
+explicit Daily Tasks import creates only local follow-up tasks. No
+email, external task, or scheduled action executes automatically.</li>
+<li>Governance dispositions and audit history are local workflow
+records, not independent authentication, authorization or
+tamper-resistant evidence. A portfolio prototype is not a production
+enterprise deployment.</li>
+</ul>
+<h2 id="next-improvements">Next improvements</h2>
+<p>Broader desktop and mobile UAT, authenticated multi-user storage,
+concurrency safeguards, permission-aware integrations, scheduled
+execution, and independently verified acceptance evidence.</p>
+</div><nav class="doc-paging" aria-label="Previous and next chapters"><a href="stakeholder-reporting.html"><span>Previous</span>Stakeholder reporting</a><a href="data-hub-sop.html"><span>Next</span>Standard operating procedure</a></nav><a class="source-link" href="https://github.com/dhananikeya/TaskFlow-AI/blob/main/docs/data-hub.md">View Markdown source ↗</a></article><aside class="doc-toc"><p>ON THIS PAGE</p><a href="#purpose">Purpose</a><a href="#process-and-architecture">Process and architecture</a><a href="#operating-procedure">Operating procedure</a><a href="#validation-and-uat">Validation and UAT</a><a href="#live-acceptance-evidence--december-19-2026">Live acceptance
+evidence — December 19, 2026</a><a href="#additional-live-control-validation--december-19-2026">Additional
+live control validation — December 19, 2026</a><a href="#finalization-pass--december-19-2026">Finalization pass —
+December 19, 2026</a><a href="#operational-boundaries">Operational boundaries</a><a href="#next-improvements">Next improvements</a></aside></main><footer><div class="shell footer-inner"><div><a class="brand" href="../">TaskFlow AI</a><p>Designed and developed by Keya Dhanani.</p></div><div class="footer-links"><a href="./">Documentation</a><a href="../workspace.html">Launch workspace</a><a href="https://github.com/dhananikeya/TaskFlow-AI">Source code ↗</a></div></div><div class="shell footer-note">Independent portfolio prototype. All internal workflows and records are simulated; see the acceptance register for verified scope and limitations.</div></footer></body></html>

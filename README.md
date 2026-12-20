@@ -4,7 +4,7 @@
 
 TaskFlow AI is an independent operations platform prototype developed by Keya Dhanani to centralize work, surface exceptions, and automate repeatable business processes. It combines schema-independent tabular data ingestion, business analysis, deterministic workflow rules, source-grounded AI-assisted recommendations, explicit human review, and a Google Workspace reporting bridge. The existing operations workflows are retained alongside the configurable Data Hub.
 
-**[Visit the TaskFlow AI project website →](https://dhananikeya.github.io/TaskFlow-AI/)** · [Launch the live workspace](https://dhananikeya.github.io/TaskFlow-AI/workspace.html) · **[Universal Data Hub](https://dhananikeya.github.io/TaskFlow-AI/data-hub.html)** · [Explore the workflow](docs/demo-walkthrough.md) · [Business requirements](docs/business-analysis.md)
+**[Visit the TaskFlow AI project website →](https://dhananikeya.github.io/TaskFlow-AI/)** · [Launch the live workspace](https://dhananikeya.github.io/TaskFlow-AI/workspace.html) · **[Universal Data Hub](https://dhananikeya.github.io/TaskFlow-AI/data-hub.html)** · **[Project documentation](https://dhananikeya.github.io/TaskFlow-AI/guide/)** · [Explore the workflow](docs/demo-walkthrough.md) · [Business requirements](docs/business-analysis.md)
 
 No login, installation, or API key is required to explore the browser sandbox.
 
@@ -156,3 +156,6 @@ Optional Google Sheets integration: follow the [Apps Script setup](docs/google-w
 TaskFlow AI is a working independent prototype, not a bank production system. Roadmap items include authenticated multi-user access, server-side data persistence, concurrency control, tamper-resistant auditing, scheduled execution, permission-aware notifications and verified model evaluation. All current internal scenarios are synthetic and all approvals are workflow simulations.
 
 **Developed by Keya Dhanani.** Independent project; no affiliation with or endorsement by a financial institution.
+
+
+The static website documentation is generated from `docs/*.md` using `python scripts/build_guide.py` (Pandoc is required only to regenerate the public guide; the website itself has no build dependency).

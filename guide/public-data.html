@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Source lineage, suitability, mapping and responsible data use."><title>Public
+case data — provenance, suitability and controls | TaskFlow AI</title><link rel="stylesheet" href="../showcase.css?v=20261220-1"><link rel="stylesheet" href="guide.css?v=20261220-1"></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="nav-shell"><a class="brand" href="../" aria-label="TaskFlow AI home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>TaskFlow<span class="brand-ai"> AI</span></span></a><nav aria-label="Main navigation"><a href="../#platform">Platform</a><a href="./" aria-current="page">Documentation</a><a href="../#validation">Validation</a></nav><a class="button nav-cta" href="../workspace.html">Launch workspace <span aria-hidden="true">↗</span></a></div></header><main id="main" class="doc-shell"><aside class="doc-sidebar"><a class="doc-home" href="./">Documentation home</a><nav aria-label="Documentation chapters"><p>Start here</p><ul><li><a href="platform-guide.html">Platform overview</a></li><li><a href="demo-walkthrough.html">Guided walkthrough</a></li><li><a href="business-analysis.html">Business analysis</a></li></ul><p>Operational workflows</p><ul><li><a href="release-management.html">Release management</a></li><li><a href="client-onboarding.html">Client onboarding</a></li><li><a href="review-cycle.html">Semiannual reviews</a></li><li><a href="automation-impact.html">Automation &amp; impact</a></li><li><a href="stakeholder-reporting.html">Stakeholder reporting</a></li></ul><p>Data &amp; intelligence</p><ul><li><a href="data-hub.html">Universal Data Hub</a></li><li><a href="data-hub-sop.html">Standard operating procedure</a></li><li><a href="ai-evaluation.html">AI evaluation</a></li><li><a href="google-workspace.html">Google Workspace</a></li><li><a href="public-data.html" aria-current="page">Public data &amp; provenance</a></li></ul><p>Quality assurance</p><ul><li><a href="acceptance.html">Acceptance register</a></li></ul></nav></aside><article class="doc-article"><div class="crumb"><a href="./">Documentation</a> <span>/</span> Data &amp; intelligence</div><h1>Public
+case data — provenance, suitability and controls</h1><p class="doc-description">Source lineage, suitability, mapping and responsible data use.</p><div class="doc-content">
+<h2 id="source-and-suitability">Source and suitability</h2>
+<ul>
+<li>Publisher: U.S. Consumer Financial Protection Bureau (CFPB).</li>
+<li>Dataset: <a
+href="https://www.consumerfinance.gov/data-research/consumer-complaints/">Consumer
+Complaint Database</a>. The source expressly permits free use, analysis
+and building on published complaint data.</li>
+<li><a href="https://www.consumerfinance.gov/complaint/data-use/">Field
+definitions</a> and <a
+href="https://cfpb.github.io/api/ccdb/fields.html">API
+documentation</a>.</li>
+<li>Scope: checking or savings account complaints received October 1–7,
+2026; snapshot retrieved December 19, 2026. This is a complete bounded
+extract as returned by the API at retrieval, not a representative random
+sample.</li>
+<li>Rationale: Financial-services teams need to receive cases, classify
+the issue, route work, track response status and timeliness. The public
+data directly supports those concepts. Opening-account issues also
+illustrate onboarding friction, but the records are complaints, not an
+actual customer onboarding pipeline.</li>
+<li>Excluded: complaint narratives, ZIP codes, states, demographic tags,
+personal details, consent and any unrelated fields. Receiving company is
+a published organization attribute, not an internal team or performance
+ranking.</li>
+</ul>
+<h2 id="verified-extraction">Verified extraction</h2>
+<p>The extraction queried each date separately for the chosen product
+with a 1,000-record limit, checked the API total was exact and matched
+the returned count, checked no failed shards or timeout, validated
+product/date bounds and required unique complaint IDs. The original
+query links, per-day counts and retrieval metadata are bundled with the
+snapshot in <code>data/cfpb-checking-2026-10-01_to_07.js</code>. The
+data is losslessly packed by column for compact storage; no consumer
+narratives are embedded.</p>
+<div class="doc-table" tabindex="0" role="region" aria-label="Documentation table"><table>
+<thead>
+<tr class="header">
+<th>Date received</th>
+<th style="text-align: right;">Records</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2026-10-01</td>
+<td style="text-align: right;">338</td>
+</tr>
+<tr class="even">
+<td>2026-10-02</td>
+<td style="text-align: right;">307</td>
+</tr>
+<tr class="odd">
+<td>2026-10-03</td>
+<td style="text-align: right;">178</td>
+</tr>
+<tr class="even">
+<td>2026-10-04</td>
+<td style="text-align: right;">115</td>
+</tr>
+<tr class="odd">
+<td>2026-10-05</td>
+<td style="text-align: right;">260</td>
+</tr>
+<tr class="even">
+<td>2026-10-06</td>
+<td style="text-align: right;">348</td>
+</tr>
+<tr class="odd">
+<td>2026-10-07</td>
+<td style="text-align: right;">327</td>
+</tr>
+<tr class="even">
+<td>Total</td>
+<td style="text-align: right;">1,873</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="field-mapping">Field mapping</h2>
+<div class="doc-table" tabindex="0" role="region" aria-label="Documentation table"><table>
+<thead>
+<tr class="header">
+<th>Source field</th>
+<th>Usage</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>complaint_id</td>
+<td>Public reference ID and duplicate protection for copied
+exercises</td>
+<td>External record ID</td>
+</tr>
+<tr class="even">
+<td>date_received</td>
+<td>Received date, bounded period</td>
+<td>CFPB intake date, not TaskFlow creation date</td>
+</tr>
+<tr class="odd">
+<td>date_sent_to_company</td>
+<td>Forwarded date and intake-to-forwarding interval</td>
+<td>Not resolution or closure date</td>
+</tr>
+<tr class="even">
+<td>product/sub_product</td>
+<td>Financial product segments</td>
+<td>Publisher's reported categories</td>
+</tr>
+<tr class="odd">
+<td>issue/sub_issue</td>
+<td>Case type, search, distribution</td>
+<td>Reported complaint class</td>
+</tr>
+<tr class="even">
+<td>company</td>
+<td>Receiving organization</td>
+<td>Not a TaskFlow assignee</td>
+</tr>
+<tr class="odd">
+<td>company_response</td>
+<td>Historical response distribution</td>
+<td>Source response category, not TaskFlow stage</td>
+</tr>
+<tr class="even">
+<td>timely</td>
+<td>Reported response timeliness</td>
+<td>Source Yes/No, not a calculated SLA</td>
+</tr>
+<tr class="odd">
+<td>submitted_via</td>
+<td>Submission channel</td>
+<td>Source intake channel</td>
+</tr>
+</tbody>
+</table></div>
+<p>The source lacks internal work item owners, closure timestamps,
+approval history, evidence attachments, release plans and genuine
+onboarding milestones. Never fabricate these as public facts. Clicking
+<strong>Create sandbox investigation</strong> creates a new exercise
+dated today, with a synthetic five-calendar-day target and independent
+approval requirements. Its deterministic ID references the public record
+without changing it. All follow-up is hypothetical; no external messages
+are sent.</p>
+<h2 id="calculated-metrics">Calculated metrics</h2>
+<ul>
+<li>1,873 records; 1,861 reported timely; 12 reported not timely; 99.4%
+timely among records with a Yes/No value.</li>
+<li>1,128 classified as managing an account; 133 classified as opening
+an account.</li>
+<li>2.4 calendar days mean intake-to-forwarding interval, using valid
+nonnegative received/forwarded date pairs; not resolution time.</li>
+<li>1,485 closed with explanation; 259 closed with monetary relief; 107
+closed with non-monetary relief; 20 in progress; 2 untimely response.
+These are source categories, not proof of adjudicated complaints.</li>
+</ul>
+<p>Metrics recompute on the selected subset. The CFPB warns its database
+does not represent all consumer experiences. No company performance
+rankings are derived.</p>
+<h2 id="reproducibility-and-verification">Reproducibility and
+verification</h2>
+<p>The frozen source snapshot is versioned in Git for stable
+presentation and requires no API key or live API call in the browser. To
+regenerate the same date/product query later, run
+<code>python scripts/fetch_cfpb_snapshot.py</code> with network access.
+Historical records can be revised by the publisher; verify counts and
+review differences before publishing, and update snapshot-specific
+assertions if appropriate.</p>
+<p>44 Node tests pass, including eight new tests for dataset scope,
+uniqueness, privacy-field exclusion, metrics, filtering, safe export,
+separate exercise creation and duplicate protection. Browser
+verification remains separate from rule tests.</p>
+</div><nav class="doc-paging" aria-label="Previous and next chapters"><a href="google-workspace.html"><span>Previous</span>Google Workspace</a><a href="acceptance.html"><span>Next</span>Acceptance register</a></nav><a class="source-link" href="https://github.com/dhananikeya/TaskFlow-AI/blob/main/docs/public-data.md">View Markdown source ↗</a></article><aside class="doc-toc"><p>ON THIS PAGE</p><a href="#source-and-suitability">Source and suitability</a><a href="#verified-extraction">Verified extraction</a><a href="#field-mapping">Field mapping</a><a href="#calculated-metrics">Calculated metrics</a><a href="#reproducibility-and-verification">Reproducibility and
+verification</a></aside></main><footer><div class="shell footer-inner"><div><a class="brand" href="../">TaskFlow AI</a><p>Designed and developed by Keya Dhanani.</p></div><div class="footer-links"><a href="./">Documentation</a><a href="../workspace.html">Launch workspace</a><a href="https://github.com/dhananikeya/TaskFlow-AI">Source code ↗</a></div></div><div class="shell footer-note">Independent portfolio prototype. All internal workflows and records are simulated; see the acceptance register for verified scope and limitations.</div></footer></body></html>

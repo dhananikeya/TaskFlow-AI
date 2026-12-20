@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Architecture, functionality and implementation boundaries."><title>TaskFlow AI —
+Enterprise Operations Management | TaskFlow AI</title><link rel="stylesheet" href="../showcase.css?v=20261220-1"><link rel="stylesheet" href="guide.css?v=20261220-1"></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="nav-shell"><a class="brand" href="../" aria-label="TaskFlow AI home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>TaskFlow<span class="brand-ai"> AI</span></span></a><nav aria-label="Main navigation"><a href="../#platform">Platform</a><a href="./" aria-current="page">Documentation</a><a href="../#validation">Validation</a></nav><a class="button nav-cta" href="../workspace.html">Launch workspace <span aria-hidden="true">↗</span></a></div></header><main id="main" class="doc-shell"><aside class="doc-sidebar"><a class="doc-home" href="./">Documentation home</a><nav aria-label="Documentation chapters"><p>Start here</p><ul><li><a href="platform-guide.html" aria-current="page">Platform overview</a></li><li><a href="demo-walkthrough.html">Guided walkthrough</a></li><li><a href="business-analysis.html">Business analysis</a></li></ul><p>Operational workflows</p><ul><li><a href="release-management.html">Release management</a></li><li><a href="client-onboarding.html">Client onboarding</a></li><li><a href="review-cycle.html">Semiannual reviews</a></li><li><a href="automation-impact.html">Automation &amp; impact</a></li><li><a href="stakeholder-reporting.html">Stakeholder reporting</a></li></ul><p>Data &amp; intelligence</p><ul><li><a href="data-hub.html">Universal Data Hub</a></li><li><a href="data-hub-sop.html">Standard operating procedure</a></li><li><a href="ai-evaluation.html">AI evaluation</a></li><li><a href="google-workspace.html">Google Workspace</a></li><li><a href="public-data.html">Public data &amp; provenance</a></li></ul><p>Quality assurance</p><ul><li><a href="acceptance.html">Acceptance register</a></li></ul></nav></aside><article class="doc-article"><div class="crumb"><a href="./">Documentation</a> <span>/</span> Start here</div><h1>TaskFlow AI —
+Enterprise Operations Management</h1><p class="doc-description">Architecture, functionality and implementation boundaries.</p><div class="doc-content">
+<p>An independent business process automation project for teams that
+need a reliable daily view of work, blockers and commitments. Public
+reference data and simulated workspace records; independent project, not
+affiliated with any employer.</p>
+<h2 id="live-application">Live application</h2>
+<p><strong><a
+href="https://dhananikeya.github.io/TaskFlow-AI/workspace.html">Open
+TaskFlow AI — interactive website ↗</a></strong></p>
+<p>No sign-in, installation or API key is required for the local
+workflows. The application uses public reference data and explicitly
+fictional internal work records.</p>
+<div class="doc-table" tabindex="0" role="region" aria-label="Documentation table"><table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">1,873</th>
+<th style="text-align: right;">2</th>
+<th style="text-align: right;">5</th>
+<th style="text-align: right;">112</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">Public complaint records</td>
+<td style="text-align: right;">Business use cases</td>
+<td style="text-align: right;">Executable workflows</td>
+<td style="text-align: right;">Automated tests passed</td>
+</tr>
+</tbody>
+</table></div>
+<p><img src="../docs/assets/workflow-architecture.png"
+alt="TaskFlow AI workflow architecture: public reference data informs two simulated workstreams, executed through shared operational controls, reporting and impact measurement." /></p>
+<h2 id="product-overview">Product overview</h2>
+<p>TaskFlow AI is an independent enterprise operations prototype
+designed around two business problems: fragmented task and case
+management, and inconsistent client onboarding and relationship
+follow-up.</p>
+<div class="doc-table" tabindex="0" role="region" aria-label="Documentation table"><table>
+<thead>
+<tr class="header">
+<th>Module</th>
+<th>Capability</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="business-analysis.html">Centralized case management</a></td>
+<td>Intake, accountable routing, SLA, evidence, exceptions and
+independent review</td>
+</tr>
+<tr class="even">
+<td><a href="review-cycle.html">Semiannual review cycles</a></td>
+<td>Recurring work creation and review reminder drafts</td>
+</tr>
+<tr class="odd">
+<td><a href="release-management.html">Release management</a></td>
+<td>Live case dependencies, readiness evidence and approval gates</td>
+</tr>
+<tr class="even">
+<td><a href="client-onboarding.html">Client onboarding</a></td>
+<td>Checklist verification, controlled activation and weekly
+relationship follow-up</td>
+</tr>
+<tr class="odd">
+<td><a href="public-data.html">Public case intelligence</a></td>
+<td>Real CFPB reference sample, analytics, inspection and CSV
+export</td>
+</tr>
+<tr class="even">
+<td><a href="automation-impact.html">Automation and operational
+impact</a></td>
+<td>On-demand workflow execution, run history and estimated business
+impact</td>
+</tr>
+<tr class="odd">
+<td>AI-assisted extraction</td>
+<td>Structured Claude/Gemini prompts, evidence validation and human
+approval</td>
+</tr>
+<tr class="even">
+<td><a href="google-workspace.html">Google Workspace bridge</a></td>
+<td>Validated snapshot transfer, Apps Script import, summary, exception
+and import-log tabs</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Explore the application:</strong> Start from <a
+href="https://dhananikeya.github.io/TaskFlow-AI/workspace.html">the live
+website</a>, visit Public case data to inspect real reference cases, run
+the controlled workflows in Automation center, then review the execution
+history and Operational impact page. See the <a
+href="demo-walkthrough.html">guided workflow walkthrough</a> and <a
+href="business-analysis.html">requirements / acceptance criteria</a>.</p>
+<h2 id="real-world-reference-dataset">Real-world reference dataset</h2>
+<p><strong>Public case data</strong> provides a historical read-only
+sample of <strong>1,873 real consumer complaints</strong> on checking
+and savings accounts received October 1–7, 2026, from the <a
+href="https://www.consumerfinance.gov/data-research/consumer-complaints/">CFPB
+Consumer Complaint Database</a>. The Bureau makes the published data
+freely available for use. It is relevant to intake, issue
+classification, routing, documented responses and reported timeliness in
+financial-services operations.</p>
+<p>The snapshot retains only structured source fields; no narratives,
+ZIP, state or consumer demographics. Search and filter the register,
+inspect actual source records, view computed distributions and download
+filtered CSV. Create a <strong>sandbox investigation</strong> from a
+selected complaint to exercise the separate TaskFlow workflow. Simulated
+owner, deadline, evidence and review are not real company internal data
+or inferred outcomes. The reported forwarding time is not case
+resolution time. The sample is not representative of all customer
+experiences or company performance.</p>
+<p>See <a href="public-data.html">source provenance, field mapping and
+validation</a>.</p>
+<h2 id="business-problem">Business problem</h2>
+<p>Daily updates arrive as inconsistent, unstructured notes. Teams spend
+time reconciling action items, identifying missing owners and dates, and
+collecting status for stakeholders. TaskFlow AI separates AI-assisted
+extraction from human-controlled record changes, then runs deterministic
+operational checks.</p>
+<h2 id="enterprise-request-orchestration">Enterprise request
+orchestration</h2>
+<p>The default work queue demonstrates four synthetic internal banking
+operations workflows: access requests, reporting discrepancies, process
+changes, and control exceptions. Each request is routed by category to
+its accountable team, assigned an illustrative calendar-day SLA, and
+moved through controlled stages: intake, assignment, execution, review
+and closure. Exceptions enter a blocked state until a documented
+resolution is provided. A separate review step checks that the entered
+reviewer name differs from the owner and records the decision. This is a
+demonstration of workflow logic, not real identity verification or
+authorization.</p>
+<p>Requests and daily tasks are separate registers: case stages govern
+end-to-end requests, and the AI studio proposes daily task changes. The
+Control Center and report combine their exceptions. Role-based access,
+real event-triggered routing, server-side concurrency, and automated
+notifications remain production requirements.</p>
+<h2 id="demo">Demo</h2>
+<p>Open <code>workspace.html</code> in a modern browser, or serve the
+directory with <code>python -m http.server 8000</code> and visit
+<code>http://localhost:8000/workspace.html</code>. The root page is the
+public project homepage. No package installation or API key is required.
+Data stays in browser local storage. For GitHub Pages, publish the root
+of the repository.</p>
+<ol type="1">
+<li>Start with <strong>Guided demo</strong> for the scripted seven-step
+request simulation, then open <strong>Work queue</strong> and submit a
+synthetic request. Examine routing and SLA, assign an owner, start,
+optionally block/resume, submit evidence, then close with an independent
+reviewer name. Open <strong>Daily tasks</strong> to inspect the separate
+task register.</li>
+<li>In <strong>AI prompt studio</strong>, generate a prompt for Claude
+or Gemini from meeting notes.</li>
+<li>For a no-key demonstration, load the clearly labeled sample response
+and validate it. Select proposals to approve. For a real test, copy a
+generated prompt to your own AI account and paste the returned
+JSON.</li>
+<li>In <strong>Control center</strong>, examine missing owners, dates,
+overdue commitments and blockers.</li>
+<li>In <strong>AI evaluation</strong>, generate both prompts for
+identical notes; paste each provider's response and compare structured
+validation and field coverage.</li>
+<li>Review the <strong>Activity log</strong> before/after changes and
+copy the <strong>Daily report</strong>.</li>
+<li>Export request and task CSVs for Google Sheets. Optional bound Apps
+Script companion: see the instructions below.</li>
+</ol>
+<h2 id="operational-insights-and-stakeholder-discovery">Operational
+insights and stakeholder discovery</h2>
+<p>The request intake captures the requesting stakeholder, existing
+business problem, and desired outcome or acceptance criteria; it
+previews rule-based workstream routing, SLA date, and independent review
+requirements. The reporting view calculates stage distribution, open
+workload by workstream, overdue requests, due-soon commitments, on-time
+closure rate, and calendar-day cycle time directly from the local
+request register. When no dated closures exist, the closure metrics
+display an unavailable indicator rather than a fabricated score.</p>
+<p>The AI workspace includes three synthetic scenarios (daily
+operations, access request follow-up, and control exception review).
+Sample responses are explicitly labeled as fixtures; actual Claude or
+Gemini outputs can be pasted for validation.</p>
+<h2 id="semiannual-review-cycle-automation">Semiannual review cycle
+automation</h2>
+<p>Open <strong>Semiannual reviews</strong> in the navigation. Choose a
+year and H1/H2 to preview four synthetic workstream reviews. H1 opens
+June 1 with a June 30 deadline; H2 opens December 1 with a December 31
+deadline. These illustrative dates are configurable in the source and
+are not an employer policy.</p>
+<ul>
+<li><strong>Run cycle automation</strong> generates assigned cases with
+deterministic cycle IDs, a fixed deadline and source evidence
+requirements. Re-running preserves existing cases and creates only
+missing ones.</li>
+<li>Open each review case to execute the same controlled lifecycle as
+regular requests: work, blockers, resolution evidence, independent
+approval and closure.</li>
+<li><strong>Run reminder scan</strong> creates local draft reminders for
+open reviews due within seven calendar days or overdue. Drafts are
+deduplicated per case, type and calendar day. Overdue drafts route to
+the workstream; upcoming drafts route to the owner.</li>
+<li>Review metrics, control exceptions, request CSV and activity history
+reflect the generated work. Copy drafts for manual follow-up; nothing is
+delivered or scheduled in the background.</li>
+<li>A late cycle launch retains its original deadline and identifies
+overdue work rather than moving the goalpost.</li>
+</ul>
+<p>See <a href="review-cycle.html">review-cycle requirements and
+verification</a>.</p>
+<h2 id="release-plan-management">Release plan management</h2>
+<p>Open <strong>Release plans</strong> to create a planned operational
+change or load a fictional intake form improvement linked to the
+existing process change case. Each plan includes an accountable owner,
+planned date, scope, rollback strategy and one or more live request
+dependencies. Approvals require every dependency to be closed, all three
+evidence gates completed (business acceptance, technical validation,
+change readiness), decision notes and a reviewer name different from the
+owner.</p>
+<p>Material edits and reopening reset readiness gates; approved plans
+cannot be edited until reopened. Recording execution requires approval,
+continuing readiness, an execution note and reaching the planned date.
+No real deployments, change approvals or notifications are performed.
+Release risks and portfolio summary join the control center, stakeholder
+report and local activity history.</p>
+<p>See <a href="release-management.html">release requirements, control
+rules and UAT</a>.</p>
+<h2 id="client-onboarding-and-relationship-management">Client onboarding
+and relationship management</h2>
+<p>Open <strong>Client onboarding</strong> for a fictional client
+register informed by the public CFPB sample (133 opening-account
+complaints). The source complaints indicate onboarding friction worth
+exploring; they are not client profiles or actual onboarding
+histories.</p>
+<ul>
+<li>Create a fictional organization with an accountable relationship
+owner, service, outcome and target date. Follow the controlled
+lifecycle: Intake → Documentation → Verification → Approval → Approved →
+Activated, with documented holds and rework.</li>
+<li>Three illustrative checklist items track receipt, verification and
+evidence references. No real documents, identity numbers or account
+information should be entered.</li>
+<li>Independent reviewer names, evidence requirements and explicit
+activation are enforced by the rules. This is a simulated checklist, not
+an authenticated KYC, compliance or account-opening decision.</li>
+<li>Record relationship contact notes to schedule the next seven-day
+follow-up. Run weekly reminders manually; local drafts flag missing
+items, holds, overdue targets and due contacts, deduplicating by
+client/week/reason.</li>
+<li>Create a linked escalation in the existing work queue for held or
+overdue clients. Closing the escalation does not silently activate a
+client. The control center, stakeholder report and activity history
+include onboarding events.</li>
+</ul>
+<p>See <a href="client-onboarding.html">onboarding requirements and
+UAT</a>.</p>
+<h2 id="workflow-automation-and-operational-impact">Workflow automation
+and operational impact</h2>
+<p>The <strong>Automation center</strong> centralizes five operator-run
+workflows: semiannual generation, review reminders, weekly client
+reminders, cross-workstream exception scanning, and release readiness
+scanning. Runs preserve status, scope, counts, outputs, findings, error
+details and local elapsed time. Existing review and onboarding run
+buttons use the same engine. Idempotency protects generated review cases
+and draft reminders; no-op and failed runs are recorded.</p>
+<p>The <strong>Operational impact</strong> view calculates actual
+generated-output counts from the new execution log, applies editable
+illustrative manual/assisted minutes per output and hourly labor rate,
+and estimates labor value, net benefit and ROI for the corresponding
+attributable period cost. Read-only scans, failed runs, pre-console
+activity and no-ops are excluded from modeled savings. Estimates are not
+measured business outcomes. ROI is unavailable when period cost is
+zero.</p>
+<p>See <a href="automation-impact.html">automation and impact
+methodology</a>.</p>
+<h2 id="visual-workflow">Visual workflow</h2>
+<pre class="mermaid"><code>flowchart TD
+    A[Submit business request] --&gt; B[Apply category routing and SLA rules]
+    B --&gt; C[Assign accountable owner]
+    C --&gt; D[Execute work]
+    D --&gt; E{Blocked?}
+    E --&gt;|Yes| F[Record blocker and resolution]
+    F --&gt; D
+    E --&gt;|No| G[Submit resolution evidence]
+    G --&gt; H{Independent reviewer approves?}
+    H --&gt;|Return for rework| D
+    H --&gt;|Approve| I[Close request]
+    I --&gt; J[Audit history and operational report]</code></pre>
+<h2 id="ai-assisted-task-processing">AI-assisted task processing</h2>
+<pre><code>Meeting notes -&gt; prompt builder -&gt; external Claude / Gemini
+             -&gt; strict JSON + evidence validation -&gt; human approval
+             -&gt; task register -&gt; exception rules -&gt; stakeholder report
+                              -&gt; local audit history -&gt; CSV / Sheets</code></pre>
+<h2 id="stakeholder-reporting">Stakeholder reporting</h2>
+<p>The report brings together the current operational registers, exposes
+cross-workstream findings and prioritizes actions. It provides an
+executive brief, record-level follow-up register, request performance
+metrics and the existing detailed summaries. Filter findings by
+workstream and priority, download the scoped CSV, or copy/download the
+complete brief. See <a href="stakeholder-reporting.html">reporting
+requirements and definitions</a>.</p>
+<h2 id="controls">Controls</h2>
+<ul>
+<li>AI output is a proposal, never an automatic write.</li>
+<li>Existing IDs must exist and may not appear twice in one
+proposal.</li>
+<li>Quotes must match the original notes exactly; date and enum values
+are checked.</li>
+<li>Exact quotes establish traceability, not semantic correctness. The
+reviewer must verify each proposed field.</li>
+<li>Changes store before/after snapshots in local audit history.</li>
+<li>CSV export mitigates spreadsheet formula injection by prefixing
+risky values.</li>
+<li>No credentials, proprietary information or consumer-identifying
+details are included. The public reference dataset is separate from
+synthetic operational records.</li>
+</ul>
+<h2 id="google-workspace-bridge">Google Workspace bridge</h2>
+<p>Use <strong>Google Workspace</strong> in the live application to
+generate a versioned operational snapshot covering seven structured
+registers. Install <a href="https://github.com/dhananikeya/TaskFlow-AI/blob/main/google-sheets/Code.gs">Code.gs</a> and <a
+href="https://github.com/dhananikeya/TaskFlow-AI/blob/main/google-sheets/WorkspaceCore.gs">WorkspaceCore.gs</a> in the
+Apps Script project attached to a dedicated blank Google Sheet,
+initialize its bridge, then copy the transfer into <strong>TF
+Import!A2</strong> and run the import menu. The script validates the
+snapshot, enforces a document lock, checks existing headers, prevents a
+completed snapshot from being reimported, writes the managed tabs, and
+produces an as-of summary, exception report and import log. It does not
+send data to Google automatically.</p>
+<p>See the <a href="google-workspace.html">complete installation and test
+guide</a>. Previous single-register CSV controls remain available in the
+script menu for backwards compatibility. The bridge has passed local
+Apps Script-compatible mock-runtime tests and two live sandbox imports
+in Google Sheets (25 seeded records, then 10 records transferred from
+the deployed website). Both runs logged Complete. The live summary
+reconciled to the new data, a repeated import did not duplicate the log,
+and an invalid chunk index was rejected. Remaining checks are tracked in
+the test guide.</p>
+<h2 id="reproducible-tests">Reproducible tests</h2>
+<p>Run <code>node --test tests/*.test.js</code> with a modern Node.js
+version. 123 tests passed in the December 20, 2026 regression (including
+11 Data Hub tests), covering validation, evidence, CSV safety, exception
+management, routing, SLA, controlled stage transitions, semiannual
+cycles, public data integrity, release readiness, client onboarding,
+relationship management, weekly reminders, workflow execution, impact
+modeling and workspace snapshot import. Browser interactions should be
+checked against the UAT checklist in
+<code>business-analysis.md</code>.</p>
+<h2 id="limitations-and-next-steps">Limitations and next steps</h2>
+<p>Models are accessed through their own UI. No API, automated model
+invocation, authentication, RBAC or server-side persistence is
+implemented. Local audit history is editable by the browser user and is
+not a tamper-proof enterprise audit log. Model comparison reports
+validation/coverage, not verified accuracy; actual provider outputs must
+be collected and reviewed. Multi-user concurrency, protected data
+handling, access controls, and a real deployment require further
+work.</p>
+<h2 id="technical-components">Technical components</h2>
+<p>HTML/CSS/JavaScript; dependency-free business rules and Node test
+suite; Google Apps Script; structured prompt design; CSV data
+transfer.</p>
+</div><nav class="doc-paging" aria-label="Previous and next chapters"><a href="demo-walkthrough.html"><span>Next</span>Guided walkthrough</a></nav><a class="source-link" href="https://github.com/dhananikeya/TaskFlow-AI/blob/main/docs/platform-guide.md">View Markdown source ↗</a></article><aside class="doc-toc"><p>ON THIS PAGE</p><a href="#live-application">Live application</a><a href="#product-overview">Product overview</a><a href="#real-world-reference-dataset">Real-world reference dataset</a><a href="#business-problem">Business problem</a><a href="#enterprise-request-orchestration">Enterprise request
+orchestration</a><a href="#demo">Demo</a><a href="#operational-insights-and-stakeholder-discovery">Operational
+insights and stakeholder discovery</a><a href="#semiannual-review-cycle-automation">Semiannual review cycle
+automation</a><a href="#release-plan-management">Release plan management</a><a href="#client-onboarding-and-relationship-management">Client onboarding
+and relationship management</a><a href="#workflow-automation-and-operational-impact">Workflow automation
+and operational impact</a><a href="#visual-workflow">Visual workflow</a><a href="#ai-assisted-task-processing">AI-assisted task processing</a><a href="#stakeholder-reporting">Stakeholder reporting</a><a href="#controls">Controls</a><a href="#google-workspace-bridge">Google Workspace bridge</a><a href="#reproducible-tests">Reproducible tests</a><a href="#limitations-and-next-steps">Limitations and next steps</a><a href="#technical-components">Technical components</a></aside></main><footer><div class="shell footer-inner"><div><a class="brand" href="../">TaskFlow AI</a><p>Designed and developed by Keya Dhanani.</p></div><div class="footer-links"><a href="./">Documentation</a><a href="../workspace.html">Launch workspace</a><a href="https://github.com/dhananikeya/TaskFlow-AI">Source code ↗</a></div></div><div class="shell footer-note">Independent portfolio prototype. All internal workflows and records are simulated; see the acceptance register for verified scope and limitations.</div></footer></body></html>

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Operational indicators, reconciliations and export controls."><title>Stakeholder
+reporting — requirements and acceptance criteria | TaskFlow AI</title><link rel="stylesheet" href="../showcase.css?v=20261220-1"><link rel="stylesheet" href="guide.css?v=20261220-1"></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="nav-shell"><a class="brand" href="../" aria-label="TaskFlow AI home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>TaskFlow<span class="brand-ai"> AI</span></span></a><nav aria-label="Main navigation"><a href="../#platform">Platform</a><a href="./" aria-current="page">Documentation</a><a href="../#validation">Validation</a></nav><a class="button nav-cta" href="../workspace.html">Launch workspace <span aria-hidden="true">↗</span></a></div></header><main id="main" class="doc-shell"><aside class="doc-sidebar"><a class="doc-home" href="./">Documentation home</a><nav aria-label="Documentation chapters"><p>Start here</p><ul><li><a href="platform-guide.html">Platform overview</a></li><li><a href="demo-walkthrough.html">Guided walkthrough</a></li><li><a href="business-analysis.html">Business analysis</a></li></ul><p>Operational workflows</p><ul><li><a href="release-management.html">Release management</a></li><li><a href="client-onboarding.html">Client onboarding</a></li><li><a href="review-cycle.html">Semiannual reviews</a></li><li><a href="automation-impact.html">Automation &amp; impact</a></li><li><a href="stakeholder-reporting.html" aria-current="page">Stakeholder reporting</a></li></ul><p>Data &amp; intelligence</p><ul><li><a href="data-hub.html">Universal Data Hub</a></li><li><a href="data-hub-sop.html">Standard operating procedure</a></li><li><a href="ai-evaluation.html">AI evaluation</a></li><li><a href="google-workspace.html">Google Workspace</a></li><li><a href="public-data.html">Public data &amp; provenance</a></li></ul><p>Quality assurance</p><ul><li><a href="acceptance.html">Acceptance register</a></li></ul></nav></aside><article class="doc-article"><div class="crumb"><a href="./">Documentation</a> <span>/</span> Operational workflows</div><h1>Stakeholder
+reporting — requirements and acceptance criteria</h1><p class="doc-description">Operational indicators, reconciliations and export controls.</p><div class="doc-content">
+<h2 id="business-objective">Business objective</h2>
+<p>Enable an operations lead to review accountable work and exceptions
+in one place, identify decisions and follow-ups, and distribute a
+reproducible point-in-time briefing without manually reconciling
+separate trackers.</p>
+<h2 id="delivered-requirements">Delivered requirements</h2>
+<div class="doc-table" tabindex="0" role="region" aria-label="Documentation table"><table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Requirement</th>
+<th>Acceptance criterion</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>SR-01</td>
+<td>Current executive snapshot</td>
+<td>A dated view combines current request, task, release and onboarding
+registers.</td>
+</tr>
+<tr class="even">
+<td>SR-02</td>
+<td>Distinguish record and finding counts</td>
+<td>One record with multiple exceptions increments findings individually
+but counts once as an affected record.</td>
+</tr>
+<tr class="odd">
+<td>SR-03</td>
+<td>Prioritized action register</td>
+<td>Existing overdue, blocked, hold and missing dependency conditions
+are flagged for escalation; remaining findings for follow-up. This is
+illustrative triage, not an authenticated approval or enterprise SLA
+severity policy.</td>
+</tr>
+<tr class="even">
+<td>SR-04</td>
+<td>Workstream filtering</td>
+<td>Area and priority filters intersect; the export reflects only
+visible findings.</td>
+</tr>
+<tr class="odd">
+<td>SR-05</td>
+<td>Reproducible stakeholder brief</td>
+<td>Complete text includes as-of date, counts, actionable findings and
+all-time automation history.</td>
+</tr>
+<tr class="even">
+<td>SR-06</td>
+<td>Safe export</td>
+<td>CSV quotes content and prefixes formula-like values; no external
+data transmission.</td>
+</tr>
+<tr class="odd">
+<td>SR-07</td>
+<td>No artificial outcomes</td>
+<td>Empty registers show zero; closure performance remains unavailable
+when no dated closures exist.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="metric-definitions-and-scope">Metric definitions and scope</h2>
+<ul>
+<li>Active work is the sum of open requests, unfinished daily tasks,
+unreleased release plans and clients not activated. Linked records can
+represent overlapping business activities.</li>
+<li>Findings are the individual outputs of existing operational
+controls; affected records are distinct register/ID pairs. Escalation
+records are distinct register/ID pairs with at least one escalation
+condition.</li>
+<li>Client relationship follow-up can occur after activation; an
+activated client with a follow-up finding is not counted as active
+onboarding.</li>
+<li>Request lifecycle and performance use the existing dated closure
+metrics. Automation counts reflect deduplicated recorded runs, not a
+selected date range.</li>
+<li>The public complaint dataset remains separate; no consumer data is
+incorporated into the internal executive brief.</li>
+<li>Outputs represent current browser-local synthetic data, not
+historical trends or realized business value. No notifications or
+reports are automatically sent.</li>
+</ul>
+<h2 id="acceptance-walkthrough">Acceptance walkthrough</h2>
+<ol type="1">
+<li>Open <strong>Stakeholder report</strong> in a fresh browser
+workspace. The default seeded records contain 4 open requests and 5 open
+tasks; the briefing displays 9 active register records, 5 current
+findings spanning 3 affected records, and 2 escalation records.</li>
+<li>Set workstream to Daily tasks. Two findings relate to the blocked
+overdue task. Selecting Follow up should show no findings for the
+baseline dataset; export is disabled.</li>
+<li>Restore all filters and download CSV. Verify the 5 finding rows plus
+header, with record IDs, accountable owner, date, condition and
+recommended action.</li>
+<li>Copy/download the full executive brief. It remains unfiltered and
+explicitly labels synthetic scope and all-time automation activity.</li>
+<li>Change a task status or run a workflow, then revisit the report.
+Current register totals and recorded automation counts should reflect
+the updated state.</li>
+</ol>
+<h2 id="verification">Verification</h2>
+<p>The automated suite includes eight reporting tests covering empty
+data, distinct affected counts, non-mutating snapshots, completed
+records, filter intersection, CSV safety, activated-client follow-ups,
+release dependency risks, and deduplicated automation history. The full
+suite passed 123 tests on December 20, 2026, including the eight
+reporting tests. Browser acceptance checks are separate from automated
+rule verification.</p>
+<p>Live browser verification (December 19, 2026): baseline counts
+matched; Daily tasks filter showed 2 of 5; adding Follow up showed 0 of
+5 and disabled the export; restoring filters showed 5 of 5. CSV download
+contained the expected header and five findings. The direct clipboard
+transfer was not independently verified.</p>
+</div><nav class="doc-paging" aria-label="Previous and next chapters"><a href="automation-impact.html"><span>Previous</span>Automation &amp; impact</a><a href="data-hub.html"><span>Next</span>Universal Data Hub</a></nav><a class="source-link" href="https://github.com/dhananikeya/TaskFlow-AI/blob/main/docs/stakeholder-reporting.md">View Markdown source ↗</a></article><aside class="doc-toc"><p>ON THIS PAGE</p><a href="#business-objective">Business objective</a><a href="#delivered-requirements">Delivered requirements</a><a href="#metric-definitions-and-scope">Metric definitions and scope</a><a href="#acceptance-walkthrough">Acceptance walkthrough</a><a href="#verification">Verification</a></aside></main><footer><div class="shell footer-inner"><div><a class="brand" href="../">TaskFlow AI</a><p>Designed and developed by Keya Dhanani.</p></div><div class="footer-links"><a href="./">Documentation</a><a href="../workspace.html">Launch workspace</a><a href="https://github.com/dhananikeya/TaskFlow-AI">Source code ↗</a></div></div><div class="shell footer-note">Independent portfolio prototype. All internal workflows and records are simulated; see the acceptance register for verified scope and limitations.</div></footer></body></html>

@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Operating procedures, responsibilities, exceptions and acceptance evidence."><title>TaskFlow AI —
+Standard Operating Procedure | TaskFlow AI</title><link rel="stylesheet" href="../showcase.css?v=20261220-1"><link rel="stylesheet" href="guide.css?v=20261220-1"></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="nav-shell"><a class="brand" href="../" aria-label="TaskFlow AI home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>TaskFlow<span class="brand-ai"> AI</span></span></a><nav aria-label="Main navigation"><a href="../#platform">Platform</a><a href="./" aria-current="page">Documentation</a><a href="../#validation">Validation</a></nav><a class="button nav-cta" href="../workspace.html">Launch workspace <span aria-hidden="true">↗</span></a></div></header><main id="main" class="doc-shell"><aside class="doc-sidebar"><a class="doc-home" href="./">Documentation home</a><nav aria-label="Documentation chapters"><p>Start here</p><ul><li><a href="platform-guide.html">Platform overview</a></li><li><a href="demo-walkthrough.html">Guided walkthrough</a></li><li><a href="business-analysis.html">Business analysis</a></li></ul><p>Operational workflows</p><ul><li><a href="release-management.html">Release management</a></li><li><a href="client-onboarding.html">Client onboarding</a></li><li><a href="review-cycle.html">Semiannual reviews</a></li><li><a href="automation-impact.html">Automation &amp; impact</a></li><li><a href="stakeholder-reporting.html">Stakeholder reporting</a></li></ul><p>Data &amp; intelligence</p><ul><li><a href="data-hub.html">Universal Data Hub</a></li><li><a href="data-hub-sop.html" aria-current="page">Standard operating procedure</a></li><li><a href="ai-evaluation.html">AI evaluation</a></li><li><a href="google-workspace.html">Google Workspace</a></li><li><a href="public-data.html">Public data &amp; provenance</a></li></ul><p>Quality assurance</p><ul><li><a href="acceptance.html">Acceptance register</a></li></ul></nav></aside><article class="doc-article"><div class="crumb"><a href="./">Documentation</a> <span>/</span> Data &amp; intelligence</div><h1>TaskFlow AI —
+Standard Operating Procedure</h1><p class="doc-description">Operating procedures, responsibilities, exceptions and acceptance evidence.</p><div class="doc-content">
+<p><strong>Document ID:</strong> TF-SOP-002<br />
+<strong>Version:</strong> 1.0 (prototype)<br />
+<strong>Effective date:</strong> December 19, 2026<br />
+<strong>Scope:</strong> Configurable Universal Data Hub and
+browser-local operations workspace<br />
+<strong>Document owner:</strong> Keya Dhanani (independent
+development)<br />
+<strong>Review status:</strong> Core desktop workflow verified;
+production approval not applicable.</p>
+<h2 id="1-purpose-and-scope">1. Purpose and scope</h2>
+<p>Establish a repeatable operating procedure for importing arbitrary
+supported tabular business datasets, profiling quality, generating
+evidence-grounded AI recommendations, configuring rules, approving draft
+actions, and transferring approved follow-ups into Daily Tasks. The
+application is an independent portfolio prototype. It must not be used
+as an enterprise system of record or for confidential, regulated or
+personal data.</p>
+<h2 id="2-roles-and-responsibilities">2. Roles and responsibilities</h2>
+<div class="doc-table" tabindex="0" role="region" aria-label="Documentation table"><table>
+<thead>
+<tr class="header">
+<th>Role</th>
+<th>Responsibility</th>
+<th>Control</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Business stakeholder</td>
+<td>Define the objective, source meaning and acceptance criteria</td>
+<td>Confirm field interpretation and expected outcome</td>
+</tr>
+<tr class="even">
+<td>Data analyst</td>
+<td>Import, profile, classify, review and clean source data</td>
+<td>Keep original records intact; review quality findings</td>
+</tr>
+<tr class="odd">
+<td>Workflow operator</td>
+<td>Configure and manually execute rules</td>
+<td>Review matching records and scope before approval</td>
+</tr>
+<tr class="even">
+<td>Reviewer</td>
+<td>Evaluate evidence, rationale and proposed action</td>
+<td>Approve only supported recommendations or drafts</td>
+</tr>
+<tr class="odd">
+<td>Task owner</td>
+<td>Accept assigned work and maintain status and due date</td>
+<td>Unknown owner/date remain blank until confirmed</td>
+</tr>
+<tr class="even">
+<td>System administrator (future production role)</td>
+<td>Manage access, retention, schedules and recovery</td>
+<td>Not implemented in this browser-local prototype</td>
+</tr>
+</tbody>
+</table></div>
+<p>Roles are procedural distinctions only; the prototype does not
+authenticate identities or enforce separation of duties.</p>
+<h2 id="3-prerequisites">3. Prerequisites</h2>
+<ul>
+<li>Modern browser, access to the deployed site or locally served
+repository.</li>
+<li>Synthetic or authorized public dataset in CSV, TSV, JSON array, XLSX
+worksheet, or pasted tabular cells.</li>
+<li>Unique nonempty headers; confirm meanings, formats, identifiers and
+expected row counts before import.</li>
+<li>Optional external Claude or Gemini account for manual analysis. Do
+not include confidential data in prompts.</li>
+<li>Browser storage availability; export source and action/governance
+evidence before clearing browser data. No cloud synchronization is
+implemented.</li>
+</ul>
+<h2 id="4-procedure">4. Procedure</h2>
+<div class="doc-table" tabindex="0" role="region" aria-label="Documentation table"><table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Responsible role</th>
+<th>Procedure</th>
+<th>Evidence / exit criterion</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>4.1 Intake</td>
+<td>Stakeholder / analyst</td>
+<td>Identify objective, data source, relevant fields, constraints and
+expected result.</td>
+<td>Objective and authorized source established.</td>
+</tr>
+<tr class="even">
+<td>4.2 Import</td>
+<td>Analyst</td>
+<td>Open Universal Data Hub, select file or paste data, choose worksheet
+if applicable, click Import.</td>
+<td>Compare displayed record/field counts with source. Reject malformed
+or unsupported inputs.</td>
+</tr>
+<tr class="odd">
+<td>4.3 Profile</td>
+<td>Analyst</td>
+<td>Inspect missing cells, repeated records, inferred types, sums and
+distributions. Set field roles when needed.</td>
+<td>Confirm measures are not identifiers; note anomalies.</td>
+</tr>
+<tr class="even">
+<td>4.4 Clean</td>
+<td>Analyst</td>
+<td>Choose duplicate removal or required-field exclusion, preview
+counts, create cleaned copy if warranted.</td>
+<td>Original remains unchanged; source lineage and retained/excluded
+counts visible.</td>
+</tr>
+<tr class="odd">
+<td>4.5 Govern</td>
+<td>Reviewer</td>
+<td>Review a quality finding, enter reviewer and rationale, record Open,
+Remediation planned or Accepted.</td>
+<td>Disposition persisted. Acceptance does not repair or remove source
+records.</td>
+</tr>
+<tr class="even">
+<td>4.6 AI analysis</td>
+<td>Analyst</td>
+<td>Enter business objective, select model and maximum prompt records,
+generate and inspect prompt scope, run externally, paste returned
+JSON.</td>
+<td>Exact source references and values must validate; review limitations
+of sampled data.</td>
+</tr>
+<tr class="odd">
+<td>4.7 AI approval</td>
+<td>Reviewer</td>
+<td>Inspect each observation, recommendation, supporting value and open
+question; select only supported proposals.</td>
+<td>Approved recommendations recorded, original rows unchanged.</td>
+</tr>
+<tr class="even">
+<td>4.8 Rule setup</td>
+<td>Operator</td>
+<td>Choose field and condition, comparison, action type and instruction;
+save reusable workflow.</td>
+<td>Rule description matches stakeholder objective.</td>
+</tr>
+<tr class="odd">
+<td>4.9 Rule run</td>
+<td>Operator</td>
+<td>Run &amp; preview; review total records, matches and prior approved
+count.</td>
+<td>Matches reconciled against known data; no unapproved task
+creation.</td>
+</tr>
+<tr class="even">
+<td>4.10 Draft approval</td>
+<td>Reviewer</td>
+<td>Select eligible matching rows and approve draft actions.</td>
+<td>Draft action register records approval and source evidence.</td>
+</tr>
+<tr class="odd">
+<td>4.11 Task transfer</td>
+<td>Operator</td>
+<td>Open Daily Tasks, import approved Data Hub drafts, select eligible
+follow-ups and create tasks.</td>
+<td>Newly created local tasks, source row references and corresponding
+activity events; no duplicate imports for retained task IDs.</td>
+</tr>
+<tr class="even">
+<td>4.12 Task assignment</td>
+<td>Task owner / analyst</td>
+<td>Confirm owner, due date, priority and status. Update the task via
+the existing editor.</td>
+<td>No fabricated dates or owners; traceable activity entry.</td>
+</tr>
+<tr class="odd">
+<td>4.13 Reporting</td>
+<td>Analyst</td>
+<td>Review governance and operational reports; export governance JSON,
+executive brief or task register as appropriate.</td>
+<td>Counts and limitations accurately stated; no claims of measured
+financial savings.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="5-exception-and-escalation-handling">5. Exception and escalation
+handling</h2>
+<div class="doc-table" tabindex="0" role="region" aria-label="Documentation table"><table>
+<thead>
+<tr class="header">
+<th>Condition</th>
+<th>Required response</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Import fails</td>
+<td>Verify format, size, headers and worksheet; correct a separate copy
+and retry. Keep original.</td>
+</tr>
+<tr class="even">
+<td>Numeric summary appears meaningless</td>
+<td>Configure field role as identifier/category/text, and verify the
+intended business measure.</td>
+</tr>
+<tr class="odd">
+<td>Mixed types or missing values</td>
+<td>Review exception and document rationale. Do not silently alter or
+assume data values.</td>
+</tr>
+<tr class="even">
+<td>AI evidence mismatch or invalid JSON</td>
+<td>Reject output; revise prompt or request corrected JSON. Do not
+approve unsupported recommendations.</td>
+</tr>
+<tr class="odd">
+<td>AI source scope incomplete</td>
+<td>Restrict conclusions to included records; run separate analyses as
+needed.</td>
+</tr>
+<tr class="even">
+<td>Rule returns unexpected matches</td>
+<td>Review field/operator/value, then define a corrected rule. Do not
+approve until reconciled.</td>
+</tr>
+<tr class="odd">
+<td>Task transfer fails or a draft is no longer eligible</td>
+<td>Reopen import preview. Do not force an import or overwrite existing
+tasks.</td>
+</tr>
+<tr class="even">
+<td>Browser storage full/unavailable</td>
+<td>Export available evidence; reduce dataset size or remove a backed-up
+dataset with explicit confirmation.</td>
+</tr>
+<tr class="odd">
+<td>Sensitive data encountered</td>
+<td>Stop, remove the data from the prototype if authorized, and follow
+organizational data governance channels.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="6-key-controls-and-records">6. Key controls and records</h2>
+<ul>
+<li>Source-preserving cleaning and stable dataset/action
+identifiers.</li>
+<li>Deterministic rules applied to the selected dataset, with manual
+execution and explicit approval.</li>
+<li>Exact evidence-value validation for model output; interpretation
+remains a human judgment.</li>
+<li>Approved draft and task creation records with source references and
+timestamps.</li>
+<li>Local persistence and exportable governance reports. These are not
+independently authenticated or tamper-resistant audit records.</li>
+<li>No automatic email, external task writes, model API calls, scheduled
+automation, or OAuth spreadsheet sync.</li>
+</ul>
+<h2 id="7-acceptance-evidence-and-open-items">7. Acceptance evidence and
+open items</h2>
+<p>Live desktop QA on December 19, 2026: three synthetic records, five
+fields, two missing cells, one duplicate and numeric total 40. Two
+pending rows produced two approved workflow drafts and two local tasks;
+rerun and import duplicate guards worked, and activity records
+referenced source rows. Additional live governance QA recorded an
+accepted duplicate finding while retaining all three source rows; open
+findings dropped from two to one. An authored synthetic AI response with
+a fabricated evidence value was rejected, a corrected response passed
+validation, and one approved recommendation survived refresh. These AI
+fixtures test application controls; they are not responses actually
+sourced from Claude or Gemini.</p>
+<p>A lineage-preservation patch was committed so manual and AI task
+edits retain existing source metadata, and task labels identify the Data
+Hub row. Syntax verification passed; live deployment and behavioral
+re-test of that patch remain pending.</p>
+<p>Broader mobile, live XLSX import, provider comparison and production
+controls remain outside verified acceptance coverage. See <a
+href="data-hub.html">Data Hub guide</a> and <a
+href="../">README</a> for detailed evidence and limits.</p>
+<h2 id="8-change-management">8. Change management</h2>
+<p>Record the business requirement, update code and relevant
+documentation, run the regression suite
+(<code>node --test tests/data-hub.test.js</code>), and perform targeted
+browser UAT before treating an enhancement as validated. Distinguish
+committed functionality, automated tests, observed deployment results
+and future roadmap items. Do not record simulated outputs as actual
+organizational performance.</p>
+</div><nav class="doc-paging" aria-label="Previous and next chapters"><a href="data-hub.html"><span>Previous</span>Universal Data Hub</a><a href="ai-evaluation.html"><span>Next</span>AI evaluation</a></nav><a class="source-link" href="https://github.com/dhananikeya/TaskFlow-AI/blob/main/docs/data-hub-sop.md">View Markdown source ↗</a></article><aside class="doc-toc"><p>ON THIS PAGE</p><a href="#1-purpose-and-scope">1. Purpose and scope</a><a href="#2-roles-and-responsibilities">2. Roles and responsibilities</a><a href="#3-prerequisites">3. Prerequisites</a><a href="#4-procedure">4. Procedure</a><a href="#5-exception-and-escalation-handling">5. Exception and escalation
+handling</a><a href="#6-key-controls-and-records">6. Key controls and records</a><a href="#7-acceptance-evidence-and-open-items">7. Acceptance evidence and
+open items</a><a href="#8-change-management">8. Change management</a></aside></main><footer><div class="shell footer-inner"><div><a class="brand" href="../">TaskFlow AI</a><p>Designed and developed by Keya Dhanani.</p></div><div class="footer-links"><a href="./">Documentation</a><a href="../workspace.html">Launch workspace</a><a href="https://github.com/dhananikeya/TaskFlow-AI">Source code ↗</a></div></div><div class="shell footer-note">Independent portfolio prototype. All internal workflows and records are simulated; see the acceptance register for verified scope and limitations.</div></footer></body></html>

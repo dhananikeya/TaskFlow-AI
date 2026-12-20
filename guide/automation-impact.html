@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Executable workflows and transparent modeled impact."><title>Workflow automation
+and operational impact | TaskFlow AI</title><link rel="stylesheet" href="../showcase.css?v=20261220-1"><link rel="stylesheet" href="guide.css?v=20261220-1"></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="nav-shell"><a class="brand" href="../" aria-label="TaskFlow AI home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>TaskFlow<span class="brand-ai"> AI</span></span></a><nav aria-label="Main navigation"><a href="../#platform">Platform</a><a href="./" aria-current="page">Documentation</a><a href="../#validation">Validation</a></nav><a class="button nav-cta" href="../workspace.html">Launch workspace <span aria-hidden="true">↗</span></a></div></header><main id="main" class="doc-shell"><aside class="doc-sidebar"><a class="doc-home" href="./">Documentation home</a><nav aria-label="Documentation chapters"><p>Start here</p><ul><li><a href="platform-guide.html">Platform overview</a></li><li><a href="demo-walkthrough.html">Guided walkthrough</a></li><li><a href="business-analysis.html">Business analysis</a></li></ul><p>Operational workflows</p><ul><li><a href="release-management.html">Release management</a></li><li><a href="client-onboarding.html">Client onboarding</a></li><li><a href="review-cycle.html">Semiannual reviews</a></li><li><a href="automation-impact.html" aria-current="page">Automation &amp; impact</a></li><li><a href="stakeholder-reporting.html">Stakeholder reporting</a></li></ul><p>Data &amp; intelligence</p><ul><li><a href="data-hub.html">Universal Data Hub</a></li><li><a href="data-hub-sop.html">Standard operating procedure</a></li><li><a href="ai-evaluation.html">AI evaluation</a></li><li><a href="google-workspace.html">Google Workspace</a></li><li><a href="public-data.html">Public data &amp; provenance</a></li></ul><p>Quality assurance</p><ul><li><a href="acceptance.html">Acceptance register</a></li></ul></nav></aside><article class="doc-article"><div class="crumb"><a href="./">Documentation</a> <span>/</span> Operational workflows</div><h1>Workflow automation
+and operational impact</h1><p class="doc-description">Executable workflows and transparent modeled impact.</p><div class="doc-content">
+<h2 id="objective">Objective</h2>
+<p>Consolidate manual and recurring operational checks in one
+operator-facing console without changing the underlying controlled
+business processes. Record what actually ran and generated outputs, and
+model potential effort savings with transparent and editable
+assumptions.</p>
+<h2 id="workflow-catalog">Workflow catalog</h2>
+<div class="doc-table" tabindex="0" role="region" aria-label="Documentation table"><table>
+<thead>
+<tr class="header">
+<th>Workflow</th>
+<th>Scope and output</th>
+<th>Repeat safety</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Semiannual review generation</td>
+<td>Creates assigned review cases for the chosen H1/H2 cycle</td>
+<td>Stable cycle/workstream keys preserve existing cases</td>
+</tr>
+<tr class="even">
+<td>Review reminder scan</td>
+<td>Creates local review reminder drafts</td>
+<td>Same case/date/reason suppressed</td>
+</tr>
+<tr class="odd">
+<td>Client follow-up scan</td>
+<td>Creates local relationship and onboarding exception drafts</td>
+<td>Same client/week/reason suppressed</td>
+</tr>
+<tr class="even">
+<td>Operational exception scan</td>
+<td>Records current case, task, release and onboarding findings</td>
+<td>Read-only source registers, new execution snapshot</td>
+</tr>
+<tr class="odd">
+<td>Release readiness scan</td>
+<td>Evaluates active release dependencies and evidence gates</td>
+<td>Read-only source registers, no approval or deployment</td>
+</tr>
+</tbody>
+</table></div>
+<p>The operator runs every workflow manually. No real timer, automatic
+background job, email, production deployment or AI-provider execution
+occurs.</p>
+<h2 id="run-controls-and-requirements">Run controls and
+requirements</h2>
+<ul>
+<li>Each run records unique run ID, workflow, applicable cycle
+parameters, local timestamp, result, checked count, generated count,
+findings, preserved-case count, local elapsed time and output
+details.</li>
+<li>Completed runs record outputs when eligible. Repeated generation and
+reminder scans produce a No changes outcome when no new outputs qualify.
+Read-only scans complete even if no findings.</li>
+<li>Invalid/unopened cycles and other rule violations record Failed with
+a message and no partial source-register writes.</li>
+<li>Direct review and onboarding run buttons delegate to the same shared
+execution engine and history.</li>
+<li>Run history and results are exportable as CSV. Run snapshots are
+included in the local activity log; no claims of tamper-proof
+storage.</li>
+</ul>
+<h2 id="impact-methodology">Impact methodology</h2>
+<p>The output volume is recorded, not estimated, and includes only
+completed generation and reminder runs captured after introduction of
+the shared console. The same run ID is counted once. Read-only
+diagnostic findings, failed/no-op runs and untracked historical outputs
+do not contribute modeled savings.</p>
+<p>For workflow (i):</p>
+<ul>
+<li>Estimated manual minutes = recorded outputs × manual minutes per
+output.</li>
+<li>Estimated assisted minutes = recorded outputs × assisted minutes per
+output (including human review).</li>
+<li>Estimated net hours = (sum manual minutes − sum assisted minutes) /
+60.</li>
+<li>Modeled labor value = net hours × assumed loaded hourly labor
+rate.</li>
+<li>Estimated net benefit = modeled labor value − incremental cost
+attributed to this activity period.</li>
+<li>Estimated ROI = net benefit / incremental cost × 100, unavailable
+when cost is zero.</li>
+</ul>
+<p>Default example assumptions: 8 manual / 2 assisted minutes per review
+case; 4 manual / 1 assisted minutes per reminder draft; $40/hour
+illustrative loaded rate; $0 cost until entered. These are <strong>not
+measured baselines</strong>, employer policy, or monetary savings.
+Adjust them to reflect measured pilot effort and actual attributed cost.
+Negative modeled savings remain negative rather than being truncated to
+zero. Actual execution duration describes the local rule execution, not
+total human processing time.</p>
+<h2 id="acceptance-and-verification">Acceptance and verification</h2>
+<p>84 Node tests passed, including 12 automation/impact tests verifying
+actual engine delegation, idempotency, read-only scans, no partial
+mutation on failed launch, duplicate-run handling, zero or negative
+modeled outcomes, and ROI validation. Static HTML bindings were checked.
+Browser UAT remains a separate verification step. The design assets are
+an explanatory architecture graphic, not a screenshot.</p>
+<p>To validate manually: run an open review cycle twice; verify the
+second run does not generate duplicates. Run the exception scan and
+confirm no operational records are changed. Load fictional onboarding
+records and scan twice in one week. Inspect the execution log and impact
+model; change the baseline and period cost, confirm estimates recompute
+and export the model. Reload to check local persistence.</p>
+<p>Production requirements include authenticated operators, server-side
+scheduling, transactional idempotency, immutable audit, approved
+notification providers, secrets management and a representative pilot
+measuring human effort and costs.</p>
+</div><nav class="doc-paging" aria-label="Previous and next chapters"><a href="review-cycle.html"><span>Previous</span>Semiannual reviews</a><a href="stakeholder-reporting.html"><span>Next</span>Stakeholder reporting</a></nav><a class="source-link" href="https://github.com/dhananikeya/TaskFlow-AI/blob/main/docs/automation-impact.md">View Markdown source ↗</a></article><aside class="doc-toc"><p>ON THIS PAGE</p><a href="#objective">Objective</a><a href="#workflow-catalog">Workflow catalog</a><a href="#run-controls-and-requirements">Run controls and
+requirements</a><a href="#impact-methodology">Impact methodology</a><a href="#acceptance-and-verification">Acceptance and verification</a></aside></main><footer><div class="shell footer-inner"><div><a class="brand" href="../">TaskFlow AI</a><p>Designed and developed by Keya Dhanani.</p></div><div class="footer-links"><a href="./">Documentation</a><a href="../workspace.html">Launch workspace</a><a href="https://github.com/dhananikeya/TaskFlow-AI">Source code ↗</a></div></div><div class="shell footer-note">Independent portfolio prototype. All internal workflows and records are simulated; see the acceptance register for verified scope and limitations.</div></footer></body></html>

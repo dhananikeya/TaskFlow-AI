@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Verification, activation, follow-up and escalation."><title>Client onboarding
+and relationship management | TaskFlow AI</title><link rel="stylesheet" href="../showcase.css?v=20261220-1"><link rel="stylesheet" href="guide.css?v=20261220-1"></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="nav-shell"><a class="brand" href="../" aria-label="TaskFlow AI home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>TaskFlow<span class="brand-ai"> AI</span></span></a><nav aria-label="Main navigation"><a href="../#platform">Platform</a><a href="./" aria-current="page">Documentation</a><a href="../#validation">Validation</a></nav><a class="button nav-cta" href="../workspace.html">Launch workspace <span aria-hidden="true">↗</span></a></div></header><main id="main" class="doc-shell"><aside class="doc-sidebar"><a class="doc-home" href="./">Documentation home</a><nav aria-label="Documentation chapters"><p>Start here</p><ul><li><a href="platform-guide.html">Platform overview</a></li><li><a href="demo-walkthrough.html">Guided walkthrough</a></li><li><a href="business-analysis.html">Business analysis</a></li></ul><p>Operational workflows</p><ul><li><a href="release-management.html">Release management</a></li><li><a href="client-onboarding.html" aria-current="page">Client onboarding</a></li><li><a href="review-cycle.html">Semiannual reviews</a></li><li><a href="automation-impact.html">Automation &amp; impact</a></li><li><a href="stakeholder-reporting.html">Stakeholder reporting</a></li></ul><p>Data &amp; intelligence</p><ul><li><a href="data-hub.html">Universal Data Hub</a></li><li><a href="data-hub-sop.html">Standard operating procedure</a></li><li><a href="ai-evaluation.html">AI evaluation</a></li><li><a href="google-workspace.html">Google Workspace</a></li><li><a href="public-data.html">Public data &amp; provenance</a></li></ul><p>Quality assurance</p><ul><li><a href="acceptance.html">Acceptance register</a></li></ul></nav></aside><article class="doc-article"><div class="crumb"><a href="./">Documentation</a> <span>/</span> Operational workflows</div><h1>Client onboarding
+and relationship management</h1><p class="doc-description">Verification, activation, follow-up and escalation.</p><div class="doc-content">
+<h2 id="business-purpose-and-source-fit">Business purpose and source
+fit</h2>
+<p>Provide a centralized view of fictional client onboarding milestones
+and relationship commitments. The frozen public CFPB sample includes 133
+complaints classified as opening an account; those real complaint
+records provide context for investigating friction. They do not provide
+actual client identities, verification results, activation dates or
+relationship information. The client register uses fictional
+organizations and metadata-only checklists; no real customer records,
+account details, identity documents or regulated decisions are
+stored.</p>
+<h2 id="proposed-process">Proposed process</h2>
+<div class="doc-table" tabindex="0" role="region" aria-label="Documentation table"><table>
+<thead>
+<tr class="header">
+<th>Illustrative current problem</th>
+<th>Prototype solution</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>New requests arrive without an accountable owner</td>
+<td>Required client intake, owner, service, outcome and activation
+target</td>
+</tr>
+<tr class="even">
+<td>Checklist collection and verification are conflated</td>
+<td>Separate document receipt/verification and recorded
+evidence/reference</td>
+</tr>
+<tr class="odd">
+<td>Missing documents, holds and corrections are difficult to trace</td>
+<td>Required rework/hold/resume notes and local lifecycle history</td>
+</tr>
+<tr class="even">
+<td>Early activation bypasses review</td>
+<td>All checklists verified, independent reviewer name and separate
+activation</td>
+</tr>
+<tr class="odd">
+<td>Relationship follow-up is managed manually</td>
+<td>Logging contact schedules next follow-up in 7 calendar days</td>
+</tr>
+<tr class="even">
+<td>Missed targets and contacts require repetitive reminders</td>
+<td>Manual weekly reminder scan with client/week/reason
+deduplication</td>
+</tr>
+<tr class="odd">
+<td>Critical exceptions remain disconnected</td>
+<td>Linked escalation case in the existing request work queue</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="business-rules-and-acceptance">Business rules and
+acceptance</h2>
+<div class="doc-table" tabindex="0" role="region" aria-label="Documentation table"><table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Rule</th>
+<th>Acceptance</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ONB-01</td>
+<td>New fictional client requires owner, service, scope and valid target
+date</td>
+<td>New record begins Intake; three checklists not received; first
+contact due in seven calendar days</td>
+</tr>
+<tr class="even">
+<td>ONB-02</td>
+<td>Document collection is separate from verification</td>
+<td>Receipt only in Documentation; all required items received before
+Verification</td>
+</tr>
+<tr class="odd">
+<td>ONB-03</td>
+<td>Verification requires evidence and actor</td>
+<td>Only received items can be verified; documented rework returns to
+Documentation</td>
+</tr>
+<tr class="even">
+<td>ONB-04</td>
+<td>Approval and activation are distinct</td>
+<td>All items verified; independent entered name differs from the
+relationship owner; explicit activation decision</td>
+</tr>
+<tr class="odd">
+<td>ONB-05</td>
+<td>Return for rework invalidates approval</td>
+<td>All checklist items require rework and re-verification before
+re-approval</td>
+</tr>
+<tr class="even">
+<td>ONB-06</td>
+<td>Holds and resumption are controlled</td>
+<td>Hold reason and resolution notes required; resume restores prior
+stage</td>
+</tr>
+<tr class="odd">
+<td>ONB-07</td>
+<td>Weekly relationship management continues after activation</td>
+<td>Record contact with actor and notes; next due seven days from
+contact</td>
+</tr>
+<tr class="even">
+<td>ONB-08</td>
+<td>Weekly scan is deterministic</td>
+<td>Drafts generated for missing checklists in relevant stages, hold,
+overdue targets, and due contacts; Monday-based week; same
+client/week/reason suppressed</td>
+</tr>
+<tr class="odd">
+<td>ONB-09</td>
+<td>Escalation integrates the existing work queue</td>
+<td>Only open held or overdue clients eligible; stable escalation ID
+prevents duplicates; original client status stays independent</td>
+</tr>
+<tr class="even">
+<td>ONB-10</td>
+<td>Source integrity and privacy</td>
+<td>CFPB sample remains unchanged; fictional checklist metadata only, no
+regulated identity checks or real customer communications</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="manual-uat">Manual UAT</h2>
+<ol type="1">
+<li>Open Client onboarding and select <strong>Load sample
+clients</strong>. Confirm only three fictional examples are loaded and a
+repeated attempt does not duplicate them.</li>
+<li>Inspect the held client, resume with a note, receive missing
+checklist items and verify them. Attempt to submit for approval
+prematurely; the rule must reject it.</li>
+<li>Try owner self-approval; it must fail. Record independent review and
+activate. Confirm the original public CFPB data is unchanged.</li>
+<li>Open the held/overdue example and create an escalation. Confirm the
+linked request appears in the work queue and repeats open the existing
+escalation.</li>
+<li>Run the weekly reminder scan twice; no duplicate client/week/reason
+drafts appear. Record a contact for an activated client and verify the
+next contact due seven days later.</li>
+<li>Inspect control center and copy the stakeholder report; confirm
+onboarding summary and active risks are present. Reload to check local
+persistence.</li>
+</ol>
+<h2 id="verification-and-limitations">Verification and limitations</h2>
+<p>At the onboarding iteration, 72 automated Node tests passed; the
+December 20, 2026 full suite passed 123 tests, including 15 onboarding
+tests for validation, stages, receipt/verification/rework, independent
+approval, holds, activation, relationship scheduling, weekly reminders
+and linked escalations. Static UI binding checks passed. End-to-end
+browser UAT remains separate.</p>
+<p>The workflow runs on demand in local browser storage. The checklist
+items are illustrative, not KYC or compliance requirements. Reviewer
+names are not authenticated identities. No real documents, consumer PII,
+account credentials, actual activation, email delivery or external
+notifications are involved. Production would require approved
+eligibility and document policies, encrypted data handling,
+authenticated role separation, secure document and consent management,
+authorized communications, immutable audit history, escalation SLAs and
+a secure transactional backend.</p>
+</div><nav class="doc-paging" aria-label="Previous and next chapters"><a href="release-management.html"><span>Previous</span>Release management</a><a href="review-cycle.html"><span>Next</span>Semiannual reviews</a></nav><a class="source-link" href="https://github.com/dhananikeya/TaskFlow-AI/blob/main/docs/client-onboarding.md">View Markdown source ↗</a></article><aside class="doc-toc"><p>ON THIS PAGE</p><a href="#business-purpose-and-source-fit">Business purpose and source
+fit</a><a href="#proposed-process">Proposed process</a><a href="#business-rules-and-acceptance">Business rules and
+acceptance</a><a href="#manual-uat">Manual UAT</a><a href="#verification-and-limitations">Verification and limitations</a></aside></main><footer><div class="shell footer-inner"><div><a class="brand" href="../">TaskFlow AI</a><p>Designed and developed by Keya Dhanani.</p></div><div class="footer-links"><a href="./">Documentation</a><a href="../workspace.html">Launch workspace</a><a href="https://github.com/dhananikeya/TaskFlow-AI">Source code ↗</a></div></div><div class="shell footer-note">Independent portfolio prototype. All internal workflows and records are simulated; see the acceptance register for verified scope and limitations.</div></footer></body></html>
