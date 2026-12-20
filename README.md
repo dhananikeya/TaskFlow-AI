@@ -1,154 +1,117 @@
-# TaskFlow AI — Enterprise Operations Management
+# TaskFlow AI
 
-An independent business process automation project for teams that need a reliable daily view of work, blockers and commitments. Public reference data and simulated workspace records; independent project, not affiliated with any employer.
+**Business process automation · Operational intelligence · Controlled workflow management**
 
-## Live application
+TaskFlow AI is an independent operations platform prototype developed by Keya Dhanani to centralize work, surface exceptions, and automate repeatable business processes. It combines business analysis, deterministic workflow rules, AI-assisted task extraction, and a Google Workspace reporting integration.
 
-**[Open TaskFlow AI — interactive website ↗](https://dhananikeya.github.io/TaskFlow-AI/)**
+**[Launch the live application →](https://dhananikeya.github.io/TaskFlow-AI/)** · [Explore the workflow](docs/demo-walkthrough.md) · [Business requirements](docs/business-analysis.md)
 
-No sign-in, installation or API key is required for the local workflows. The application uses public reference data and explicitly fictional internal work records.
+No login, installation, or API key is required to explore the browser sandbox.
 
-| 1,873 | 2 | 5 | 94 |
+| Public reference records | Business use cases | Executable workflows | Automated tests |
 | ---: | ---: | ---: | ---: |
-| Public complaint records | Business use cases | Executable workflows | Automated tests passed |
+| 1,873 | 2 | 5 | 94 passing |
 
-![TaskFlow AI workflow architecture: public reference data informs two simulated workstreams, executed through shared operational controls, reporting and impact measurement.](docs/assets/workflow-architecture.png)
+![Live operations overview showing request metrics, workstream workload, operational exceptions and case queue.](docs/assets/operations-overview.jpg)
 
-## Product overview
+*Live application, December 19, 2026. The internal work register contains simulated records.*
 
-TaskFlow AI is an independent enterprise operations prototype designed around two business problems: fragmented task and case management, and inconsistent client onboarding and relationship follow-up.
+## Business problem and solution
 
-| Module | Capability |
-|---|---|
-| [Centralized case management](docs/business-analysis.md) | Intake, accountable routing, SLA, evidence, exceptions and independent review |
-| [Semiannual review cycles](docs/review-cycle.md) | Recurring work creation and review reminder drafts |
-| [Release management](docs/release-management.md) | Live case dependencies, readiness evidence and approval gates |
-| [Client onboarding](docs/client-onboarding.md) | Checklist verification, controlled activation and weekly relationship follow-up |
-| [Public case intelligence](docs/public-data.md) | Real CFPB reference sample, analytics, inspection and CSV export |
-| [Automation and operational impact](docs/automation-impact.md) | On-demand workflow execution, run history and estimated business impact |
-| AI-assisted extraction | Structured Claude/Gemini prompts, evidence validation and human approval |
-| [Google Workspace bridge](docs/google-workspace.md) | Validated snapshot transfer, Apps Script import, summary, exception and import-log tabs |
+Operational teams often coordinate requests, deadlines, recurring reviews, release approvals, and customer follow-ups across disconnected trackers and meeting notes. Fragmentation makes it difficult to identify overdue work, enforce ownership, and produce reliable stakeholder updates.
 
-**Explore the application:** Start from [the live website](https://dhananikeya.github.io/TaskFlow-AI/), visit Public case data to inspect real reference cases, run the controlled workflows in Automation center, then review the execution history and Operational impact page. See the [guided workflow walkthrough](docs/demo-walkthrough.md) and [requirements / acceptance criteria](docs/business-analysis.md).
+TaskFlow AI brings these activities into a shared workflow model with explicit decision points, status reporting, controlled transitions, and repeatable exception checks.
 
-## Real-world reference dataset
+| Business use case | Delivered capability | Intended business value |
+| --- | --- | --- |
+| **Centralized task and case management** | Intake, category-based routing, SLA targets, accountable owners, semiannual review generation, release dependencies and readiness gates | Clear ownership, consistent follow-up, visible blockers and evidence-backed handoffs |
+| **Client onboarding and relationship management** | Controlled onboarding stages, checklist verification, documented holds, independent review, client contact tracking and weekly follow-up drafts | Earlier visibility of missing requirements, consistent relationship cadence and escalation |
 
-**Public case data** provides a historical read-only sample of **1,873 real consumer complaints** on checking and savings accounts received October 1–7, 2026, from the [CFPB Consumer Complaint Database](https://www.consumerfinance.gov/data-research/consumer-complaints/). The Bureau makes the published data freely available for use. It is relevant to intake, issue classification, routing, documented responses and reported timeliness in financial-services operations.
+## Solution architecture
 
-The snapshot retains only structured source fields; no narratives, ZIP, state or consumer demographics. Search and filter the register, inspect actual source records, view computed distributions and download filtered CSV. Create a **sandbox investigation** from a selected complaint to exercise the separate TaskFlow workflow. Simulated owner, deadline, evidence and review are not real company internal data or inferred outcomes. The reported forwarding time is not case resolution time. The sample is not representative of all customer experiences or company performance.
+![Architecture diagram showing public reference data, simulated workstreams, workflow automation, shared controls and operational reporting.](docs/assets/workflow-architecture.png)
 
-See [source provenance, field mapping and validation](docs/public-data.md).
+The application uses a dependency-free HTML/CSS/JavaScript interface and business-rule modules. Browser-local registers support the operational sandbox. A versioned snapshot transfers selected records into a dedicated Google Sheet through bound Apps Script validation and reporting. The transfer is manually initiated; it is not a continuously synchronized backend.
 
-## Business problem
-Daily updates arrive as inconsistent, unstructured notes. Teams spend time reconciling action items, identifying missing owners and dates, and collecting status for stakeholders. TaskFlow AI separates AI-assisted extraction from human-controlled record changes, then runs deterministic operational checks.
+AI-assisted extraction uses generated prompts for Claude or Gemini, structured JSON validation, exact evidence-quote checks and selective human approval. The application does not invoke either model through an API.
 
-## Enterprise request orchestration
-The default work queue demonstrates four synthetic internal banking operations workflows: access requests, reporting discrepancies, process changes, and control exceptions. Each request is routed by category to its accountable team, assigned an illustrative calendar-day SLA, and moved through controlled stages: intake, assignment, execution, review and closure. Exceptions enter a blocked state until a documented resolution is provided. A separate review step checks that the entered reviewer name differs from the owner and records the decision. This is a demonstration of workflow logic, not real identity verification or authorization.
+## Workflow automation
 
-Requests and daily tasks are separate registers: case stages govern end-to-end requests, and the AI studio proposes daily task changes. The Control Center and report combine their exceptions. Role-based access, real event-triggered routing, server-side concurrency, and automated notifications remain production requirements.
+| Executable workflow | Output / control |
+| --- | --- |
+| Semiannual review generation | Creates missing assigned review cases for H1/H2; preserves existing cases |
+| Review reminder scan | Drafts eligible upcoming or overdue review reminders |
+| Weekly client follow-up scan | Drafts due-contact and onboarding exception reminders |
+| Operational exception scan | Records findings across active work registers without changing source records |
+| Release readiness scan | Checks dependencies and recorded evidence gates without approving a release |
 
-## Demo
-Open `index.html` in a modern browser, or serve the directory with `python -m http.server 8000` and visit `http://localhost:8000`. No package installation or API key is required. Data stays in browser local storage. For GitHub Pages, publish the root of the repository.
+All triggers are operator-initiated. Reminder outputs are drafts, not sent messages. The execution history records run identity, outcome, scope, counts, findings and local duration.
 
-1. Start with **Guided demo** for the scripted seven-step request simulation, then open **Work queue** and submit a synthetic request. Examine routing and SLA, assign an owner, start, optionally block/resume, submit evidence, then close with an independent reviewer name. Open **Daily tasks** to inspect the separate task register.
-2. In **AI prompt studio**, generate a prompt for Claude or Gemini from meeting notes.
-3. For a no-key demonstration, load the clearly labeled sample response and validate it. Select proposals to approve. For a real test, copy a generated prompt to your own AI account and paste the returned JSON.
-4. In **Control center**, examine missing owners, dates, overdue commitments and blockers.
-5. In **AI evaluation**, generate both prompts for identical notes; paste each provider's response and compare structured validation and field coverage.
-6. Review the **Activity log** before/after changes and copy the **Daily report**.
-7. Export request and task CSVs for Google Sheets. Optional bound Apps Script companion: see the instructions below.
+![Actual completed operational exception scan in the deployed browser app showing ten checked records and five findings.](docs/assets/automation-run.jpg)
 
-## Operational insights and stakeholder discovery
+*Verified live run, December 19, 2026: 10 records checked, 5 findings recorded. Findings include overlapping conditions on the same record; they are not 5 distinct affected records.*
 
-The request intake captures the requesting stakeholder, existing business problem, and desired outcome or acceptance criteria; it previews rule-based workstream routing, SLA date, and independent review requirements. The reporting view calculates stage distribution, open workload by workstream, overdue requests, due-soon commitments, on-time closure rate, and calendar-day cycle time directly from the local request register. When no dated closures exist, the closure metrics display an unavailable indicator rather than a fabricated score.
+## Public data and responsible design
 
-The AI workspace includes three synthetic scenarios (daily operations, access request follow-up, and control exception review). Sample responses are explicitly labeled as fixtures; actual Claude or Gemini outputs can be pasted for validation.
+The [CFPB Consumer Complaint Database](https://www.consumerfinance.gov/data-research/consumer-complaints/) provides the real-world reference sample: **1,873 checking and savings account complaints received October 1–7, 2026**. The data is relevant to financial-services intake, issue classification, escalation, documented responses and reported timeliness.
 
-## Semiannual review cycle automation
+The public register supports filtering, source-record inspection, analytics, and CSV export. Users may create a separate simulated investigation from a selected public complaint. Internal owners, tasks, SLA targets, clients, review decisions and release evidence are fictional; they are not records of any employer. Narratives, ZIP codes, state and consumer demographics are excluded from the bundled sample. Reported forwarding time is not resolution time.
 
-Open **Semiannual reviews** in the navigation. Choose a year and H1/H2 to preview four synthetic workstream reviews. H1 opens June 1 with a June 30 deadline; H2 opens December 1 with a December 31 deadline. These illustrative dates are configurable in the source and are not an employer policy.
+[Dataset provenance, mappings and limitations](docs/public-data.md)
 
-- **Run cycle automation** generates assigned cases with deterministic cycle IDs, a fixed deadline and source evidence requirements. Re-running preserves existing cases and creates only missing ones.
-- Open each review case to execute the same controlled lifecycle as regular requests: work, blockers, resolution evidence, independent approval and closure.
-- **Run reminder scan** creates local draft reminders for open reviews due within seven calendar days or overdue. Drafts are deduplicated per case, type and calendar day. Overdue drafts route to the workstream; upcoming drafts route to the owner.
-- Review metrics, control exceptions, request CSV and activity history reflect the generated work. Copy drafts for manual follow-up; nothing is delivered or scheduled in the background.
-- A late cycle launch retains its original deadline and identifies overdue work rather than moving the goalpost.
+## Verification and operational impact
 
-See [review-cycle requirements and verification](docs/review-cycle.md).
+| Verification | Result |
+| --- | --- |
+| Automated Node.js tests | **94/94 passed** — rule validation, controls, data integrity, workflows and Apps Script mock integration |
+| Deployed browser exception scan | **Completed** — 10 checked, 5 findings |
+| Google Sheets sandbox initialization and web transfer | **Complete** — 25 seeded records; subsequent 10-record website snapshot |
+| Sheets summary reconciliation | **Matched** — 5 open tasks, 4 open requests, 5 exception findings |
+| Duplicate snapshot / invalid chunk rejection | **Observed** — duplicate avoided; malformed index rejected |
+| Live post-rejection preservation check | **Pending** — covered by automated mock tests; live follow-up verification remains open |
 
-## Release plan management
+The Operational impact module combines actual local generated-output counts with editable assumptions for manual versus assisted time and labor cost. It estimates potential labor value and ROI, rather than claiming measured organizational savings. Read-only scans do not count as saved labor in this model.
 
-Open **Release plans** to create a planned operational change or load a fictional intake form improvement linked to the existing process change case. Each plan includes an accountable owner, planned date, scope, rollback strategy and one or more live request dependencies. Approvals require every dependency to be closed, all three evidence gates completed (business acceptance, technical validation, change readiness), decision notes and a reviewer name different from the owner.
+[Impact methodology](docs/automation-impact.md) · [Workspace integration and testing](docs/google-workspace.md)
 
-Material edits and reopening reset readiness gates; approved plans cannot be edited until reopened. Recording execution requires approval, continuing readiness, an execution note and reaching the planned date. No real deployments, change approvals or notifications are performed. Release risks and portfolio summary join the control center, stakeholder report and local activity history.
+## Explore the application
 
-See [release requirements, control rules and UAT](docs/release-management.md).
+1. Open the [live application](https://dhananikeya.github.io/TaskFlow-AI/) and inspect the work queue or select **Guided demo**.
+2. Explore **Public case data** and create a synthetic investigation.
+3. Select **Automation center** and run an operational exception scan; inspect the resulting findings and history.
+4. Generate a review cycle or exercise the client onboarding workflow; inspect the related controls and report.
+5. Use **AI prompt studio** to validate a sample proposal, or test with your own Claude/Gemini response.
+6. Use **Google Workspace** to copy a snapshot for manual import into an authorized test spreadsheet.
 
-## Client onboarding and relationship management
+## Documentation
 
-Open **Client onboarding** for a fictional client register informed by the public CFPB sample (133 opening-account complaints). The source complaints indicate onboarding friction worth exploring; they are not client profiles or actual onboarding histories.
+| Artifact | Contents |
+| --- | --- |
+| [Business analysis](docs/business-analysis.md) | Requirements, workflow controls, acceptance criteria and UAT |
+| [Platform guide](docs/platform-guide.md) | Detailed features, business logic, AI workflow and implementation boundaries |
+| [Guided walkthrough](docs/demo-walkthrough.md) | Step-by-step application walkthrough |
+| [Review cycle](docs/review-cycle.md) · [Release management](docs/release-management.md) · [Client onboarding](docs/client-onboarding.md) | Domain requirements and verification |
+| [Public data](docs/public-data.md) · [Automation and impact](docs/automation-impact.md) | Source lineage, rules and calculation methodology |
+| [Google Workspace](docs/google-workspace.md) | Apps Script installation, snapshot format, controls and integration tests |
 
-- Create a fictional organization with an accountable relationship owner, service, outcome and target date. Follow the controlled lifecycle: Intake → Documentation → Verification → Approval → Approved → Activated, with documented holds and rework.
-- Three illustrative checklist items track receipt, verification and evidence references. No real documents, identity numbers or account information should be entered.
-- Independent reviewer names, evidence requirements and explicit activation are enforced by the rules. This is a simulated checklist, not an authenticated KYC, compliance or account-opening decision.
-- Record relationship contact notes to schedule the next seven-day follow-up. Run weekly reminders manually; local drafts flag missing items, holds, overdue targets and due contacts, deduplicating by client/week/reason.
-- Create a linked escalation in the existing work queue for held or overdue clients. Closing the escalation does not silently activate a client. The control center, stakeholder report and activity history include onboarding events.
+## Run locally
 
-See [onboarding requirements and UAT](docs/client-onboarding.md).
+Clone the repository, open its root directory, and serve it locally:
 
-## Workflow automation and operational impact
-
-The **Automation center** centralizes five operator-run workflows: semiannual generation, review reminders, weekly client reminders, cross-workstream exception scanning, and release readiness scanning. Runs preserve status, scope, counts, outputs, findings, error details and local elapsed time. Existing review and onboarding run buttons use the same engine. Idempotency protects generated review cases and draft reminders; no-op and failed runs are recorded.
-
-The **Operational impact** view calculates actual generated-output counts from the new execution log, applies editable illustrative manual/assisted minutes per output and hourly labor rate, and estimates labor value, net benefit and ROI for the corresponding attributable period cost. Read-only scans, failed runs, pre-console activity and no-ops are excluded from modeled savings. Estimates are not measured business outcomes. ROI is unavailable when period cost is zero.
-
-See [automation and impact methodology](docs/automation-impact.md).
-
-## Visual workflow
-
-```mermaid
-flowchart TD
-    A[Submit business request] --> B[Apply category routing and SLA rules]
-    B --> C[Assign accountable owner]
-    C --> D[Execute work]
-    D --> E{Blocked?}
-    E -->|Yes| F[Record blocker and resolution]
-    F --> D
-    E -->|No| G[Submit resolution evidence]
-    G --> H{Independent reviewer approves?}
-    H -->|Return for rework| D
-    H -->|Approve| I[Close request]
-    I --> J[Audit history and operational report]
+```sh
+python -m http.server 8000
 ```
 
-## AI-assisted task processing
-```
-Meeting notes -> prompt builder -> external Claude / Gemini
-             -> strict JSON + evidence validation -> human approval
-             -> task register -> exception rules -> stakeholder report
-                              -> local audit history -> CSV / Sheets
+Visit `http://localhost:8000`. To reproduce the automated tests with modern Node.js:
+
+```sh
+node --test tests/*.test.js
 ```
 
-## Controls
-- AI output is a proposal, never an automatic write.
-- Existing IDs must exist and may not appear twice in one proposal.
-- Quotes must match the original notes exactly; date and enum values are checked.
-- Exact quotes establish traceability, not semantic correctness. The reviewer must verify each proposed field.
-- Changes store before/after snapshots in local audit history.
-- CSV export mitigates spreadsheet formula injection by prefixing risky values.
-- No credentials, proprietary information or consumer-identifying details are included. The public reference dataset is separate from synthetic operational records.
+Optional Google Sheets integration: follow the [Apps Script setup](docs/google-workspace.md) using a dedicated sandbox. Keep the private spreadsheet and account credentials out of the public repository.
 
-## Google Workspace bridge
+## Development scope
 
-Use **Google Workspace** in the live application to generate a versioned operational snapshot covering seven structured registers. Install [Code.gs](google-sheets/Code.gs) and [WorkspaceCore.gs](google-sheets/WorkspaceCore.gs) in the Apps Script project attached to a dedicated blank Google Sheet, initialize its bridge, then copy the transfer into **TF Import!A2** and run the import menu. The script validates the snapshot, enforces a document lock, checks existing headers, prevents a completed snapshot from being reimported, writes the managed tabs, and produces an as-of summary, exception report and import log. It does not send data to Google automatically.
+TaskFlow AI is a working independent prototype, not a bank production system. Roadmap items include authenticated multi-user access, server-side data persistence, concurrency control, tamper-resistant auditing, scheduled execution, permission-aware notifications and verified model evaluation. All current internal scenarios are synthetic and all approvals are workflow simulations.
 
-See the [complete installation and test guide](docs/google-workspace.md). Previous single-register CSV controls remain available in the script menu for backwards compatibility. The bridge has passed local Apps Script-compatible mock-runtime tests and two live sandbox imports in Google Sheets (25 seeded records, then 10 records transferred from the deployed website). Both runs logged Complete. The live summary reconciled to the new data, a repeated import did not duplicate the log, and an invalid chunk index was rejected. Remaining checks are tracked in the test guide.
-
-## Reproducible tests
-Run `node --test tests/*.test.js` with a modern Node.js version. 94 tests currently pass, covering validation, evidence, CSV safety, exception management, routing, SLA, controlled stage transitions, semiannual cycles, public data integrity, release readiness, client onboarding, relationship management, weekly reminders, workflow execution, impact modeling and workspace snapshot import. Browser interactions should be checked against the UAT checklist in `docs/business-analysis.md`.
-
-## Limitations and next steps
-Models are accessed through their own UI. No API, automated model invocation, authentication, RBAC or server-side persistence is implemented. Local audit history is editable by the browser user and is not a tamper-proof enterprise audit log. Model comparison reports validation/coverage, not verified accuracy; actual provider outputs must be collected and reviewed. Multi-user concurrency, protected data handling, access controls, and a real deployment require further work.
-
-## Technical components
-HTML/CSS/JavaScript; dependency-free business rules and Node test suite; Google Apps Script; structured prompt design; CSV data transfer.
+**Developed by Keya Dhanani.** Independent project; no affiliation with or endorsement by a financial institution.
