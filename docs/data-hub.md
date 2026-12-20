@@ -52,7 +52,28 @@ A,10,Pending,,2026-12-01
 B,20,Done,Sam,2026-12-22
 ```
 
-Expected: three rows, five fields, two missing cells, one repeated record, sum of Amount = 40. Cleaned copy with duplicate removal retains two records. A Pending status rule produces two matches on the original; explicitly approve two follow-up drafts, then create two tasks. Reopening the import dialog should show no eligible drafts for those two action IDs while the task records remain. Confirm the source rows are unchanged and activity-log entries exist. The financial and employee samples were user-tested in earlier Data Hub versions; full current browser UAT and mobile inspection remain pending.
+Expected: three rows, five fields, two missing cells, one repeated record, sum of Amount = 40. Cleaned copy with duplicate removal retains two records. A Pending status rule produces two matches on the original; explicitly approve two follow-up drafts, then create two tasks. Reopening the import dialog should show no eligible drafts for those two action IDs while the task records remain. Confirm the source rows are unchanged and activity-log entries exist. The financial and employee samples were user-tested in earlier Data Hub versions. A live desktop browser import-to-task journey was verified on December 19, 2026 (Eastern time); see results below. Broader browser UAT and mobile inspection remain pending.
+
+## Live acceptance evidence — December 19, 2026
+
+The deployed GitHub Pages application was exercised in a separate browser test session using the synthetic CSV above, named **QA synthetic transactions**. No external notifications or provider calls occurred.
+
+| Acceptance check | Observed result |
+| --- | --- |
+| Deployed navigation and Data Hub | All seven section links and panels visible |
+| Import and schema detection | 3 records, 5 fields |
+| Data quality | 2 missing cells, 1 repeated record, 2 open quality findings |
+| Numeric summary | Amount count 3, sum 40, minimum 10, maximum 20 |
+| Persistence | Renamed dataset and source records survived a page refresh |
+| Workflow | Pending status condition matched 2 rows |
+| Approval | 2 draft actions approved; source unchanged |
+| Workflow repeat guard | Rerun reported 2 previously approved, 0 pending |
+| Task bridge | 2 approved follow-up drafts eligible; explicit selection created 2 tasks |
+| Task repeat guard | Immediately after import, 0 eligible drafts; create control disabled |
+| Task register | Total tasks increased 6 to 8; both new records To do, Medium, unassigned with no due date |
+| Operational activity log | Two creation events referenced the dataset name and source rows 1 and 2 |
+
+This is one successful desktop journey, not blanket production acceptance. Current mobile layout, full AI provider comparison, live Excel import, cleaning and governance disposition controls still need broader browser testing. Local simulated tests cover several of those behaviors.
 
 ## Operational boundaries
 
@@ -65,4 +86,4 @@ Expected: three rows, five fields, two missing cells, one repeated record, sum o
 
 ## Next improvements
 
-Live end-to-end and mobile UAT, authenticated multi-user storage, concurrency safeguards, permission-aware integrations, scheduled execution, and independently verified acceptance evidence.
+Broader desktop and mobile UAT, authenticated multi-user storage, concurrency safeguards, permission-aware integrations, scheduled execution, and independently verified acceptance evidence.
