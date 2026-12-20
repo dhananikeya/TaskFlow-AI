@@ -42,6 +42,6 @@ Provide a centralized view of fictional client onboarding milestones and relatio
 
 ## Verification and limitations
 
-72 automated Node tests pass, including 15 new onboarding tests for validation, stages, receipt/verification/rework, independent approval, holds, activation, relationship scheduling, weekly reminders and linked escalations. Static UI binding checks passed. End-to-end browser UAT remains separate.
+At the onboarding iteration, 72 automated Node tests passed; the December 20, 2026 full suite passed 123 tests, including 15 onboarding tests for validation, stages, receipt/verification/rework, independent approval, holds, activation, relationship scheduling, weekly reminders and linked escalations. Static UI binding checks passed. End-to-end browser UAT remains separate.
 
 The workflow runs on demand in local browser storage. The checklist items are illustrative, not KYC or compliance requirements. Reviewer names are not authenticated identities. No real documents, consumer PII, account credentials, actual activation, email delivery or external notifications are involved. Production would require approved eligibility and document policies, encrypted data handling, authenticated role separation, secure document and consent management, authorized communications, immutable audit history, escalation SLAs and a secure transactional backend.

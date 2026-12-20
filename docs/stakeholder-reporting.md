@@ -35,6 +35,6 @@ Enable an operations lead to review accountable work and exceptions in one place
 
 ## Verification
 
-The automated suite includes eight reporting tests covering empty data, distinct affected counts, non-mutating snapshots, completed records, filter intersection, CSV safety, activated-client follow-ups, release dependency risks, and deduplicated automation history. The full suite contains 102 tests. Browser acceptance checks are separate from automated rule verification.
+The automated suite includes eight reporting tests covering empty data, distinct affected counts, non-mutating snapshots, completed records, filter intersection, CSV safety, activated-client follow-ups, release dependency risks, and deduplicated automation history. The full suite passed 123 tests on December 20, 2026, including the eight reporting tests. Browser acceptance checks are separate from automated rule verification.
 
 Live browser verification (December 19, 2026): baseline counts matched; Daily tasks filter showed 2 of 5; adding Follow up showed 0 of 5 and disabled the export; restoring filters showed 5 of 5. CSV download contained the expected header and five findings. The direct clipboard transfer was not independently verified.

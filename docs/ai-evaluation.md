@@ -58,4 +58,4 @@ The deployed evaluation workspace was tested with manually authored synthetic fi
 
 ![Deployed evaluation test with explicitly labeled authored QA fixtures, not actual model responses](assets/evaluation-qa.jpg)
 
-The observed extra-candidate result motivated a separate scenario reference outcome, implemented and covered by the automated suite (112 tests). Actual provider runs remain pending; no model ranking is claimed.
+The observed extra-candidate result motivated a separate scenario reference outcome, implemented and covered by the automated suite (123 tests in the December 20, 2026 regression). Actual provider runs remain pending; no model ranking is claimed.

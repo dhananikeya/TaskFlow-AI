@@ -27,7 +27,7 @@ Seven structured tabs: TF Tasks, TF Requests, TF Releases, TF Clients, TF Review
 
 ## Verification
 
-94 automated Node tests pass, including 10 workspace tests: byte-identical portable script, seven-register extraction, omission of narrative fields, UTF-8 transfer round-trip, invalid schema/duplicate IDs/order/date rejection, formula injection mitigation, derived metrics, and Apps Script-compatible mock tests for guarded initialization, import, duplicate suppression, replacement and unrelated-tab preservation.
+The December 20, 2026 full regression passed 123 automated Node tests, including 10 workspace tests: byte-identical portable script, seven-register extraction, omission of narrative fields, UTF-8 transfer round-trip, invalid schema/duplicate IDs/order/date rejection, formula injection mitigation, derived metrics, and Apps Script-compatible mock tests for guarded initialization, import, duplicate suppression, replacement and unrelated-tab preservation.
 
 ### Live sandbox acceptance testing — December 19, 2026 (ET)
 

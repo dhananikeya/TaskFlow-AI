@@ -1,6 +1,6 @@
 # Prototype validation and release readiness
 
-**Scope:** TaskFlow AI independent operations sandbox, reviewed December 19, 2026 (Eastern). Public CFPB reference records are distinct from simulated internal operations. This is a portfolio prototype, not an enterprise production authorization.
+**Scope:** TaskFlow AI independent operations sandbox, updated December 20, 2026 (Eastern). Public CFPB reference records are distinct from simulated internal operations. This is a portfolio prototype, not an enterprise production authorization.
 
 ## Acceptance register
 
@@ -15,11 +15,12 @@
 | Stakeholder reporting | Baseline active/finding counts, unique affected records, priority filters, scoped CSV | Live: 9 active register records, 5 findings, 3 affected records, 2 escalation records; filter and CSV verified |
 | Google Workspace | Valid import, reconciled summary, duplicate protection, invalid chunk rejection | Live: 25 seeded and 10 website snapshot records; summary matched; duplicate and invalid chunk rejection observed; live post-error preservation pending |
 | AI evaluation | Fixed source, structural validation, scenario reference checks, exported evidence | Live QA fixtures: 3/3 actions, 18/18 fields; fabricated quote rejected; extra action detected; JSON export verified. Separate reference outcome added and unit-tested. Actual provider runs pending |
+| Universal Data Hub | Configurable ingestion, evidence validation, approval-gated workflows and task transfer | 11 automated groups passed; deployed synthetic import-to-task and governance/AI fixture checks documented in [Data Hub guide](data-hub.md); broader browser UAT remains open |
 | Accessibility / responsive layout | Keyboard navigation, accessible form labels, mobile overflow and screen-reader review | Partial visual and accessibility-tree inspection; formal accessibility conformance and mobile UAT pending |
 
 ## Test evidence
 
-Run `node --test tests/*.test.js` from the repository root. The full suite passed **112/112 tests** on December 19, 2026. Automated checks cover domain logic and mock integration; they do not replace all live browser and user acceptance testing.
+Run `node --test tests/*.test.js` from the repository root. The full suite was independently rerun against main commit `8c4e4bcc8f891488e9b3a3870768f5a4974c6a3c` on December 20, 2026 (ET) with Node.js 24.24.0: **123 passed, 0 failed, 0 skipped**. This total includes the 11 Data Hub tests and 10 Workspace tests (not additional tests). The Workspace mock confirms that invalid imports do not replace values, but this does not resolve the pending live post-error check. Automated checks cover domain logic and mock integration; they do not replace all live browser and user acceptance testing.
 
 ## Open acceptance items
 

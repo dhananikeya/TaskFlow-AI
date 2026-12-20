@@ -51,7 +51,7 @@ Use at least five synthetic scenarios: explicit action, missing date, contradict
 | Unsupported model claims | Coverage checks plus reviewer verification | Human-labeled evaluation dataset and monitoring |
 
 ## Verification status
-The dependency-free Node suite passed 22/22 tests (including request routing, SLA and state transitions). Browser end-to-end checks were attempted but could not start because the Chromium executable was unavailable in the build environment. Spreadsheet integration and live Claude/Gemini output evaluation remain to be performed during UAT.
+The initial iteration passed 22/22 dependency-free Node tests (including request routing, SLA and state transitions). The current full regression passed 123/123 tests on December 20, 2026. Subsequent browser and Google Workspace acceptance evidence is recorded in the [acceptance register](acceptance.md); remaining live lifecycle, post-rejection preservation, and actual Claude/Gemini evaluation checks are tracked there.
 
 
 ## Enterprise workflow scope — iteration 2

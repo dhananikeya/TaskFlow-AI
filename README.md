@@ -8,9 +8,9 @@ TaskFlow AI is an independent operations platform prototype developed by Keya Dh
 
 No login, installation, or API key is required to explore the browser sandbox.
 
-| Public reference records | Example operational use cases | Built-in operational workflows | Prior regression baseline |
+| Public reference records | Example operational use cases | Built-in operational workflows | Verified automated tests |
 | ---: | ---: | ---: | ---: |
-| 1,873 | 2 | 5 | 112 previously reported passing |
+| 1,873 | 2 | 5 | 123/123 passing |
 
 ![Live operations overview showing request metrics, workstream workload, operational exceptions and case queue.](docs/assets/operations-overview.jpg)
 
@@ -91,8 +91,8 @@ The public register supports filtering, source-record inspection, analytics, and
 
 | Verification | Result |
 | --- | --- |
-| Prior automated Node.js regression baseline | **123/123 passed in finalization regression** — rule validation, controls, data integrity, workflows, stakeholder reporting, AI evaluation and Apps Script mock integration |
-| Data Hub regression suite | **11/11 grouped tests passed** — simulated DOM/storage and actual task bridge |
+| Full automated Node.js regression suite | **123/123 passed, December 20, 2026 (ET), Node 24.24.0** — rule validation, controls, data integrity, workflows, stakeholder reporting, AI evaluation and Apps Script mock integration |
+| Data Hub regression suite | **11/11 grouped tests passed (included in the 123 total)** — simulated DOM/storage and actual task bridge |
 | Deployed Data Hub import-to-task UAT | **Passed, December 19, 2026 (ET)** — 3 records, 5 fields, 2 pending matches, 2 approved drafts, 2 new local tasks, repeat guard and audit entries verified; broader browser and mobile UAT pending |
 | Deployed governance and AI controls | **Passed with authored QA fixtures** — reviewer disposition and approved recommendation persisted; fabricated evidence rejected; no actual provider call |
 | Deployed browser exception scan | **Completed** — 10 checked, 5 findings |
