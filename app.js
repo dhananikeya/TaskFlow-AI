@@ -19,6 +19,7 @@ if(typeof window.renderReleases==='function')window.renderReleases();
 if(typeof window.renderOnboarding==='function')window.renderOnboarding();
 if(typeof window.renderAutomations==='function')window.renderAutomations();
 if(typeof window.renderWorkspace==='function')window.renderWorkspace();
+if(typeof window.renderStakeholder==='function')window.renderStakeholder();
 }
 function edit(t){editing=t?.id||null;$('editorTitle').textContent=t?'Edit task':'New task';const form=$('taskForm');form.reset();if(t)for(const k of ['title','owner','due','priority','status','blocker'])form.elements[k].value=t[k];$('editor').showModal();}
 $('add').onclick=()=>edit();$('cancel').onclick=()=>$('editor').close();$('taskForm').onsubmit=e=>{e.preventDefault();const task=Object.fromEntries(new FormData(e.target));task.title=task.title.trim();if(!task.title)return;task.id=editing||'TF-'+crypto.randomUUID().slice(0,8);const before=state.tasks.find(t=>t.id===editing)||null;if(editing)state.tasks=state.tasks.map(t=>t.id===editing?task:t);else state.tasks.push(task);$('editor').close();record((editing?'Updated ':'Created ')+task.id+' · '+task.title,before,task);};

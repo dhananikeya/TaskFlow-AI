@@ -10,7 +10,7 @@ No login, installation, or API key is required to explore the browser sandbox.
 
 | Public reference records | Business use cases | Executable workflows | Automated tests |
 | ---: | ---: | ---: | ---: |
-| 1,873 | 2 | 5 | 94 passing |
+| 1,873 | 2 | 5 | 102 passing |
 
 ![Live operations overview showing request metrics, workstream workload, operational exceptions and case queue.](docs/assets/operations-overview.jpg)
 
@@ -51,6 +51,12 @@ All triggers are operator-initiated. Reminder outputs are drafts, not sent messa
 
 *Verified live run, December 19, 2026: 10 records checked, 5 findings recorded. Findings include overlapping conditions on the same record; they are not 5 distinct affected records.*
 
+## Stakeholder reporting
+
+The Stakeholder report combines request management, daily tasks, release readiness and client operations into a dated executive brief. It distinguishes total control findings from affected records, identifies records requiring escalation, shows workstream-level active/completed totals, and supports filtered CSV export and a downloadable text brief. These are current sandbox counts, not historical trends or actual financial results.
+
+[Reporting requirements, definitions and acceptance checks](docs/stakeholder-reporting.md)
+
 ## Public data and responsible design
 
 The [CFPB Consumer Complaint Database](https://www.consumerfinance.gov/data-research/consumer-complaints/) provides the real-world reference sample: **1,873 checking and savings account complaints received October 1–7, 2026**. The data is relevant to financial-services intake, issue classification, escalation, documented responses and reported timeliness.
@@ -63,7 +69,7 @@ The public register supports filtering, source-record inspection, analytics, and
 
 | Verification | Result |
 | --- | --- |
-| Automated Node.js tests | **94/94 passed** — rule validation, controls, data integrity, workflows and Apps Script mock integration |
+| Automated Node.js tests | **102/102 passed** — rule validation, controls, data integrity, workflows, stakeholder reporting and Apps Script mock integration |
 | Deployed browser exception scan | **Completed** — 10 checked, 5 findings |
 | Google Sheets sandbox initialization and web transfer | **Complete** — 25 seeded records; subsequent 10-record website snapshot |
 | Sheets summary reconciliation | **Matched** — 5 open tasks, 4 open requests, 5 exception findings |
@@ -79,7 +85,7 @@ The Operational impact module combines actual local generated-output counts with
 1. Open the [live application](https://dhananikeya.github.io/TaskFlow-AI/) and inspect the work queue or select **Guided demo**.
 2. Explore **Public case data** and create a synthetic investigation.
 3. Select **Automation center** and run an operational exception scan; inspect the resulting findings and history.
-4. Generate a review cycle or exercise the client onboarding workflow; inspect the related controls and report.
+4. Generate a review cycle or exercise the client onboarding workflow; inspect the related controls and **Stakeholder report**. Export the brief or filter findings by workstream and priority.
 5. Use **AI prompt studio** to validate a sample proposal, or test with your own Claude/Gemini response.
 6. Use **Google Workspace** to copy a snapshot for manual import into an authorized test spreadsheet.
 

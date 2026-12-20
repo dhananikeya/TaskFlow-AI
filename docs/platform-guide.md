@@ -8,7 +8,7 @@ An independent business process automation project for teams that need a reliabl
 
 No sign-in, installation or API key is required for the local workflows. The application uses public reference data and explicitly fictional internal work records.
 
-| 1,873 | 2 | 5 | 94 |
+| 1,873 | 2 | 5 | 102 |
 | ---: | ---: | ---: | ---: |
 | Public complaint records | Business use cases | Executable workflows | Automated tests passed |
 
@@ -129,6 +129,10 @@ Meeting notes -> prompt builder -> external Claude / Gemini
                               -> local audit history -> CSV / Sheets
 ```
 
+## Stakeholder reporting
+
+The report brings together the current operational registers, exposes cross-workstream findings and prioritizes actions. It provides an executive brief, record-level follow-up register, request performance metrics and the existing detailed summaries. Filter findings by workstream and priority, download the scoped CSV, or copy/download the complete brief. See [reporting requirements and definitions](stakeholder-reporting.md).
+
 ## Controls
 - AI output is a proposal, never an automatic write.
 - Existing IDs must exist and may not appear twice in one proposal.
@@ -145,7 +149,7 @@ Use **Google Workspace** in the live application to generate a versioned operati
 See the [complete installation and test guide](google-workspace.md). Previous single-register CSV controls remain available in the script menu for backwards compatibility. The bridge has passed local Apps Script-compatible mock-runtime tests and two live sandbox imports in Google Sheets (25 seeded records, then 10 records transferred from the deployed website). Both runs logged Complete. The live summary reconciled to the new data, a repeated import did not duplicate the log, and an invalid chunk index was rejected. Remaining checks are tracked in the test guide.
 
 ## Reproducible tests
-Run `node --test tests/*.test.js` with a modern Node.js version. 94 tests currently pass, covering validation, evidence, CSV safety, exception management, routing, SLA, controlled stage transitions, semiannual cycles, public data integrity, release readiness, client onboarding, relationship management, weekly reminders, workflow execution, impact modeling and workspace snapshot import. Browser interactions should be checked against the UAT checklist in `business-analysis.md`.
+Run `node --test tests/*.test.js` with a modern Node.js version. 102 tests currently pass, covering validation, evidence, CSV safety, exception management, routing, SLA, controlled stage transitions, semiannual cycles, public data integrity, release readiness, client onboarding, relationship management, weekly reminders, workflow execution, impact modeling and workspace snapshot import. Browser interactions should be checked against the UAT checklist in `business-analysis.md`.
 
 ## Limitations and next steps
 Models are accessed through their own UI. No API, automated model invocation, authentication, RBAC or server-side persistence is implemented. Local audit history is editable by the browser user and is not a tamper-proof enterprise audit log. Model comparison reports validation/coverage, not verified accuracy; actual provider outputs must be collected and reviewed. Multi-user concurrency, protected data handling, access controls, and a real deployment require further work.
