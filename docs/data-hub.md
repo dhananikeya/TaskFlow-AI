@@ -73,7 +73,15 @@ The deployed GitHub Pages application was exercised in a separate browser test s
 | Task register | Total tasks increased 6 to 8; both new records To do, Medium, unassigned with no due date |
 | Operational activity log | Two creation events referenced the dataset name and source rows 1 and 2 |
 
-This is one successful desktop journey, not blanket production acceptance. Current mobile layout, full AI provider comparison, live Excel import, cleaning and governance disposition controls still need broader browser testing. Local simulated tests cover several of those behaviors.
+This is one successful desktop journey, not blanket production acceptance. Current mobile layout, full AI provider comparison, live Excel import and cleaning still need broader browser testing. Governance disposition and AI response control checks were subsequently verified below. Local simulated tests cover several of those behaviors.
+
+## Additional live control validation — December 19, 2026
+
+Using the same synthetic dataset, a reviewer named QA Analyst recorded an Accepted disposition with rationale for the repeated-record finding. Open findings decreased from 2 to 1; all 3 original records remained. A generated AI prompt included 3 of 3 rows. An authored QA fixture with fabricated Status evidence was rejected; a corrected fixture with row 1, Status = Pending passed exact-value validation. Selecting approval created one recommendation, and both the disposition and recommendation persisted after reload. No external model was called; this is application-control evidence, not a Claude/Gemini evaluation.
+
+The task editor was also updated to retain existing Data Hub source metadata during manual edits and AI-approved updates, and display the source row. Syntax verification passed; the live browser still showed the prior deployment when checked, so deployment and behavioral validation of that patch remain pending.
+
+[Formal operating procedure](data-hub-sop.md)
 
 ## Operational boundaries
 
