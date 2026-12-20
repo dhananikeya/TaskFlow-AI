@@ -55,6 +55,10 @@ All triggers are operator-initiated. Reminder outputs are drafts, not sent messa
 
 The Stakeholder report combines request management, daily tasks, release readiness and client operations into a dated executive brief. It distinguishes total control findings from affected records, identifies records requiring escalation, shows workstream-level active/completed totals, and supports filtered CSV export and a downloadable text brief. These are current sandbox counts, not historical trends or actual financial results.
 
+![Live executive operations brief showing nine active register records, five findings and two escalation records.](docs/assets/stakeholder-report.jpg)
+
+*Verified browser view, December 19, 2026: 9 active work records, 5 findings across 3 affected records, and 2 escalation records.*
+
 [Reporting requirements, definitions and acceptance checks](docs/stakeholder-reporting.md)
 
 ## Public data and responsible design
@@ -74,6 +78,7 @@ The public register supports filtering, source-record inspection, analytics, and
 | Google Sheets sandbox initialization and web transfer | **Complete** — 25 seeded records; subsequent 10-record website snapshot |
 | Sheets summary reconciliation | **Matched** — 5 open tasks, 4 open requests, 5 exception findings |
 | Duplicate snapshot / invalid chunk rejection | **Observed** — duplicate avoided; malformed index rejected |
+| Deployed stakeholder report | **Verified** — baseline counts, workstream/priority filtering, empty-result control and CSV download |
 | Live post-rejection preservation check | **Pending** — covered by automated mock tests; live follow-up verification remains open |
 
 The Operational impact module combines actual local generated-output counts with editable assumptions for manual versus assisted time and labor cost. It estimates potential labor value and ROI, rather than claiming measured organizational savings. Read-only scans do not count as saved labor in this model.
