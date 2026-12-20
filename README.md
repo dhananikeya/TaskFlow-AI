@@ -2,13 +2,25 @@
 
 **Configurable data intelligence · Business process automation · Controlled workflow management**
 
-**Project owner: Keya Dhanani. © 2026 Keya Dhanani. All rights reserved in original protectable material owned by Keya Dhanani.** No open-source license is granted. See the [copyright and permitted-use notice](LICENSE) and [website ownership page](https://dhananikeya.github.io/TaskFlow-AI/ownership.html).
+**Project owner: Keya Dhanani. © 2026 Keya Dhanani. All rights reserved in original protectable material owned by Keya Dhanani.** No open-source license is granted. See the [copyright and permitted-use notice](LICENSE) and [project ownership notice](ownership.html).
 
-TaskFlow AI is an independent operations platform prototype developed by Keya Dhanani to centralize work, surface exceptions, and automate repeatable business processes. It combines schema-independent tabular data ingestion, business analysis, deterministic workflow rules, source-grounded AI-assisted recommendations, explicit human review, and a Google Workspace reporting bridge. The existing operations workflows are retained alongside the configurable Data Hub.
+TaskFlow AI is an independent operations platform prototype directed by Keya Dhanani with AI-assisted implementation to centralize work, surface exceptions, and automate repeatable business processes. It combines schema-independent tabular data ingestion, business analysis, deterministic workflow rules, source-grounded AI-assisted recommendations, explicit human review, and a Google Workspace reporting bridge. The existing operations workflows are retained alongside the configurable Data Hub.
 
-**[Visit the TaskFlow AI project website →](https://dhananikeya.github.io/TaskFlow-AI/)** · [Launch the live workspace](https://dhananikeya.github.io/TaskFlow-AI/workspace.html) · **[Universal Data Hub](https://dhananikeya.github.io/TaskFlow-AI/data-hub.html)** · **[Project documentation](https://dhananikeya.github.io/TaskFlow-AI/guide/)** · [Explore the workflow](docs/demo-walkthrough.md) · [Business requirements](docs/business-analysis.md)
+**[Visit the public TaskFlow AI portfolio →](https://taskflow-ai-portfolio.vercel.app/)** · [Business requirements](docs/business-analysis.md) · [Guided walkthrough](docs/demo-walkthrough.md) · [Data Hub guide](docs/data-hub.md)
 
-No login, installation, or API key is required to explore the browser sandbox.
+The public portfolio is a read-only showcase. This repository is private; authorized collaborators can run the interactive application locally using the instructions below.
+
+[![TaskFlow AI public portfolio homepage, captured December 20, 2026](docs/assets/portfolio-home.jpg)](https://taskflow-ai-portfolio.vercel.app/)
+
+### Public portfolio gallery
+
+| Business solution | Application walkthrough |
+| --- | --- |
+| [![Business solution section](docs/assets/portfolio-solution.jpg)](https://taskflow-ai-portfolio.vercel.app/#solution) | [![Application walkthrough section](docs/assets/portfolio-walkthrough.jpg)](https://taskflow-ai-portfolio.vercel.app/#walkthrough) |
+
+[![Solution architecture section](docs/assets/portfolio-architecture.jpg)](https://taskflow-ai-portfolio.vercel.app/#validation)
+
+*Actual public website screenshots captured December 20, 2026. The application screenshots below remain as evidence of the private working prototype.*
 
 | Public reference records | Example operational use cases | Built-in operational workflows | Verified automated tests |
 | ---: | ---: | ---: | ---: |
@@ -112,8 +124,8 @@ The Operational impact module combines actual local generated-output counts with
 
 ## Explore the application
 
-0. Open the [Universal Data Hub](https://dhananikeya.github.io/TaskFlow-AI/data-hub.html) and follow the [data-to-task operating guide](docs/data-hub.md) using a synthetic dataset.
-1. Open the [live application](https://dhananikeya.github.io/TaskFlow-AI/workspace.html) and inspect the work queue or select **Guided demo**.
+0. Start the local demo as described under **Run locally**. Open the Universal Data Hub at `http://localhost:8000/data-hub.html` and follow the [data-to-task operating guide](docs/data-hub.md) using a synthetic dataset.
+1. Open the local application at `http://localhost:8000/workspace.html` and inspect the work queue or select **Guided demo**.
 2. Explore **Public case data** and create a synthetic investigation.
 3. Select **Automation center** and run an operational exception scan; inspect the resulting findings and history.
 4. Generate a review cycle or exercise the client onboarding workflow; inspect the related controls and **Stakeholder report**. Export the brief or filter findings by workstream and priority.
@@ -157,7 +169,7 @@ Optional Google Sheets integration: follow the [Apps Script setup](docs/google-w
 
 TaskFlow AI is a working independent prototype, not a bank production system. Roadmap items include authenticated multi-user access, server-side data persistence, concurrency control, tamper-resistant auditing, scheduled execution, permission-aware notifications and verified model evaluation. All current internal scenarios are synthetic and all approvals are workflow simulations.
 
-**Developed by Keya Dhanani.** Independent project; no affiliation with or endorsement by a financial institution.
+**Project directed by Keya Dhanani, with AI-assisted implementation.** Independent project; no affiliation with or endorsement by a financial institution.
 
 
 The static website documentation is generated from `docs/*.md` using `python scripts/build_guide.py` (Pandoc is required only to regenerate the public guide; the website itself has no build dependency).
