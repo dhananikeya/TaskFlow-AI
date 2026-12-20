@@ -24,9 +24,9 @@ The Data Hub supports different user-supplied tabular schemas without hardcoded 
 | --- | --- |
 | Data ingestion | CSV, TSV, JSON arrays, XLSX worksheet selection, spreadsheet clipboard paste |
 | Data intelligence | Inferred field types, numeric summaries, selectable distributions, search and sorting |
-| Data quality | Missing cells, repeated records, field roles, non-destructive cleaning and lineage |
+| Data quality | Missing cells, repeated records, automatic field-role suggestions, manual overrides, non-destructive cleaning and lineage |
 | AI workspace | Dataset-specific prompts for Claude or Gemini, exact evidence-value validation, selective recommendation approval |
-| Workflow studio | Field-based conditions, reusable saved rules, manual execution, approval-gated follow-up drafts |
+| Workflow studio | Field-based conditions including presence, comparisons and dates, reusable saved rules, manual execution, approval-gated follow-up drafts |
 | Operational integration | Explicit transfer of approved follow-up drafts into Daily Tasks with a stable source-action ID |
 | Governance | Dataset portfolio, review dispositions and rationale, local history, executive brief and JSON export |
 
@@ -91,8 +91,8 @@ The public register supports filtering, source-record inspection, analytics, and
 
 | Verification | Result |
 | --- | --- |
-| Prior automated Node.js regression baseline | **112/112 previously reported passed; not rerun in this update** — rule validation, controls, data integrity, workflows, stakeholder reporting, AI evaluation and Apps Script mock integration |
-| Data Hub regression suite | **5/5 grouped tests passed** — simulated DOM/storage and actual task bridge |
+| Prior automated Node.js regression baseline | **123/123 passed in finalization regression** — rule validation, controls, data integrity, workflows, stakeholder reporting, AI evaluation and Apps Script mock integration |
+| Data Hub regression suite | **11/11 grouped tests passed** — simulated DOM/storage and actual task bridge |
 | Deployed Data Hub import-to-task UAT | **Passed, December 19, 2026 (ET)** — 3 records, 5 fields, 2 pending matches, 2 approved drafts, 2 new local tasks, repeat guard and audit entries verified; broader browser and mobile UAT pending |
 | Deployed governance and AI controls | **Passed with authored QA fixtures** — reviewer disposition and approved recommendation persisted; fabricated evidence rejected; no actual provider call |
 | Deployed browser exception scan | **Completed** — 10 checked, 5 findings |
