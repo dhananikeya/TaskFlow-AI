@@ -1,3 +1,4 @@
+# TaskFlow AI | Copyright (c) 2026 Keya Dhanani. All rights reserved in original protectable material owned by Keya Dhanani. See LICENSE for permitted-use boundaries.
 """Regenerate the static on-site documentation from docs/*.md (requires pandoc)."""
 from pathlib import Path
 import html, re, subprocess
@@ -49,8 +50,8 @@ def header():
     return '''<a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="nav-shell"><a class="brand" href="../" aria-label="TaskFlow AI home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>TaskFlow<span class="brand-ai"> AI</span></span></a><nav aria-label="Main navigation"><a href="../#platform">Platform</a><a href="./" aria-current="page">Documentation</a><a href="../#validation">Validation</a></nav><a class="button nav-cta" href="../workspace.html">Launch workspace <span aria-hidden="true">↗</span></a></div></header>'''
 def page(title,body,description):
     return f'''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{ESC(description,quote=True)}"><title>{ESC(title)} | TaskFlow AI</title><link rel="stylesheet" href="../showcase.css?v=20261220-1"><link rel="stylesheet" href="guide.css?v=20261220-1"></head>
-<body>{header()}{body}<footer><div class="shell footer-inner"><div><a class="brand" href="../">TaskFlow AI</a><p>Designed and developed by Keya Dhanani.</p></div><div class="footer-links"><a href="./">Documentation</a><a href="../workspace.html">Launch workspace</a><a href="https://github.com/dhananikeya/TaskFlow-AI">Source code ↗</a></div></div><div class="shell footer-note">Independent portfolio prototype. All internal workflows and records are simulated; see the acceptance register for verified scope and limitations.</div></footer></body></html>'''
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="author" content="Keya Dhanani"><meta name="description" content="{ESC(description,quote=True)}"><title>{ESC(title)} | TaskFlow AI</title><link rel="stylesheet" href="../showcase.css?v=20261220-1"><link rel="stylesheet" href="guide.css?v=20261220-1"></head>
+<body>{header()}{body}<footer><div class="shell footer-inner"><div><a class="brand" href="../">TaskFlow AI</a><p>Designed and developed by Keya Dhanani.</p><p>© 2026 Keya Dhanani. All rights reserved. <a href="../ownership.html">Ownership and permitted use</a></p></div><div class="footer-links"><a href="./">Documentation</a><a href="../workspace.html">Launch workspace</a><a href="https://github.com/dhananikeya/TaskFlow-AI">Source code ↗</a></div></div><div class="shell footer-note">Independent portfolio prototype. All internal workflows and records are simulated; see the acceptance register for verified scope and limitations.</div></footer></body></html>'''
 def side(active):
     pieces=['<aside class="doc-sidebar"><a class="doc-home" href="./">Documentation home</a><nav aria-label="Documentation chapters">']
     for group,items in GROUPS:

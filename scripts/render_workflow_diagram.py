@@ -1,3 +1,4 @@
+# TaskFlow AI | Copyright (c) 2026 Keya Dhanani. All rights reserved in original protectable material owned by Keya Dhanani. See LICENSE for permitted-use boundaries.
 """Generate the original, explanatory workflow architecture image for the README."""
 from PIL import Image, ImageDraw, ImageFont
 from pathlib import Path

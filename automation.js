@@ -1,3 +1,4 @@
+/* TaskFlow AI | Copyright (c) 2026 Keya Dhanani. All rights reserved in original protectable material owned by Keya Dhanani. See LICENSE for permitted-use boundaries. */
 (function(root,factory){
  const load=name=>typeof module==='object'&&module.exports?require('./'+name):root[({reviews:'Reviews',onboarding:'Onboarding',workflow:'Workflow',core:'TaskFlow',releases:'Releases'})[name]];
  const api=factory(load('reviews'),load('onboarding'),load('workflow'),load('core'),load('releases'));

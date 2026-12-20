@@ -1,3 +1,4 @@
+/* TaskFlow AI | Copyright (c) 2026 Keya Dhanani. All rights reserved in original protectable material owned by Keya Dhanani. See LICENSE for permitted-use boundaries. */
 // Container-bound script. Install only in a dedicated synthetic-data spreadsheet.
 const TF_HEADERS = ['id','title','owner','due','status','priority','blocker'];
 function onOpen() {

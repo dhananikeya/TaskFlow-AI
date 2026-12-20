@@ -2,6 +2,8 @@
 
 **Configurable data intelligence · Business process automation · Controlled workflow management**
 
+**Project owner: Keya Dhanani. © 2026 Keya Dhanani. All rights reserved in original protectable material owned by Keya Dhanani.** No open-source license is granted. See the [copyright and permitted-use notice](LICENSE) and [website ownership page](https://dhananikeya.github.io/TaskFlow-AI/ownership.html).
+
 TaskFlow AI is an independent operations platform prototype developed by Keya Dhanani to centralize work, surface exceptions, and automate repeatable business processes. It combines schema-independent tabular data ingestion, business analysis, deterministic workflow rules, source-grounded AI-assisted recommendations, explicit human review, and a Google Workspace reporting bridge. The existing operations workflows are retained alongside the configurable Data Hub.
 
 **[Visit the TaskFlow AI project website →](https://dhananikeya.github.io/TaskFlow-AI/)** · [Launch the live workspace](https://dhananikeya.github.io/TaskFlow-AI/workspace.html) · **[Universal Data Hub](https://dhananikeya.github.io/TaskFlow-AI/data-hub.html)** · **[Project documentation](https://dhananikeya.github.io/TaskFlow-AI/guide/)** · [Explore the workflow](docs/demo-walkthrough.md) · [Business requirements](docs/business-analysis.md)

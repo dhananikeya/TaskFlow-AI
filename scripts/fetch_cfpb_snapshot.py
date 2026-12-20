@@ -1,3 +1,4 @@
+# TaskFlow AI | Copyright (c) 2026 Keya Dhanani. All rights reserved in original protectable material owned by Keya Dhanani. See LICENSE for permitted-use boundaries.
 """Reproduce the bounded historical source extraction (API can be revised over time)."""
 import concurrent.futures
 import datetime

@@ -1,3 +1,4 @@
+/* TaskFlow AI | Copyright (c) 2026 Keya Dhanani. All rights reserved in original protectable material owned by Keya Dhanani. See LICENSE for permitted-use boundaries. */
 /* Shared portable snapshot contract. Identical source in google-sheets/WorkspaceCore.gs. */
 var TFWorkspace=(function(){
 'use strict';
