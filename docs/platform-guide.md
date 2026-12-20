@@ -4,7 +4,7 @@ An independent business process automation project for teams that need a reliabl
 
 ## Live application
 
-**[Open TaskFlow AI — interactive website ↗](https://dhananikeya.github.io/TaskFlow-AI/)**
+**[Open TaskFlow AI — interactive website ↗](https://dhananikeya.github.io/TaskFlow-AI/workspace.html)**
 
 No sign-in, installation or API key is required for the local workflows. The application uses public reference data and explicitly fictional internal work records.
 
@@ -29,7 +29,7 @@ TaskFlow AI is an independent enterprise operations prototype designed around tw
 | AI-assisted extraction | Structured Claude/Gemini prompts, evidence validation and human approval |
 | [Google Workspace bridge](google-workspace.md) | Validated snapshot transfer, Apps Script import, summary, exception and import-log tabs |
 
-**Explore the application:** Start from [the live website](https://dhananikeya.github.io/TaskFlow-AI/), visit Public case data to inspect real reference cases, run the controlled workflows in Automation center, then review the execution history and Operational impact page. See the [guided workflow walkthrough](demo-walkthrough.md) and [requirements / acceptance criteria](business-analysis.md).
+**Explore the application:** Start from [the live website](https://dhananikeya.github.io/TaskFlow-AI/workspace.html), visit Public case data to inspect real reference cases, run the controlled workflows in Automation center, then review the execution history and Operational impact page. See the [guided workflow walkthrough](demo-walkthrough.md) and [requirements / acceptance criteria](business-analysis.md).
 
 ## Real-world reference dataset
 
@@ -48,7 +48,7 @@ The default work queue demonstrates four synthetic internal banking operations w
 Requests and daily tasks are separate registers: case stages govern end-to-end requests, and the AI studio proposes daily task changes. The Control Center and report combine their exceptions. Role-based access, real event-triggered routing, server-side concurrency, and automated notifications remain production requirements.
 
 ## Demo
-Open `index.html` in a modern browser, or serve the directory with `python -m http.server 8000` and visit `http://localhost:8000`. No package installation or API key is required. Data stays in browser local storage. For GitHub Pages, publish the root of the repository.
+Open `workspace.html` in a modern browser, or serve the directory with `python -m http.server 8000` and visit `http://localhost:8000/workspace.html`. The root page is the public project homepage. No package installation or API key is required. Data stays in browser local storage. For GitHub Pages, publish the root of the repository.
 
 1. Start with **Guided demo** for the scripted seven-step request simulation, then open **Work queue** and submit a synthetic request. Examine routing and SLA, assign an owner, start, optionally block/resume, submit evidence, then close with an independent reviewer name. Open **Daily tasks** to inspect the separate task register.
 2. In **AI prompt studio**, generate a prompt for Claude or Gemini from meeting notes.

@@ -4,7 +4,7 @@
 
 TaskFlow AI is an independent operations platform prototype developed by Keya Dhanani to centralize work, surface exceptions, and automate repeatable business processes. It combines schema-independent tabular data ingestion, business analysis, deterministic workflow rules, source-grounded AI-assisted recommendations, explicit human review, and a Google Workspace reporting bridge. The existing operations workflows are retained alongside the configurable Data Hub.
 
-**[Launch the live application →](https://dhananikeya.github.io/TaskFlow-AI/)** · **[Universal Data Hub](https://dhananikeya.github.io/TaskFlow-AI/data-hub.html)** · [Explore the workflow](docs/demo-walkthrough.md) · [Business requirements](docs/business-analysis.md)
+**[Visit the TaskFlow AI project website →](https://dhananikeya.github.io/TaskFlow-AI/)** · [Launch the live workspace](https://dhananikeya.github.io/TaskFlow-AI/workspace.html) · **[Universal Data Hub](https://dhananikeya.github.io/TaskFlow-AI/data-hub.html)** · [Explore the workflow](docs/demo-walkthrough.md) · [Business requirements](docs/business-analysis.md)
 
 No login, installation, or API key is required to explore the browser sandbox.
 
@@ -111,7 +111,7 @@ The Operational impact module combines actual local generated-output counts with
 ## Explore the application
 
 0. Open the [Universal Data Hub](https://dhananikeya.github.io/TaskFlow-AI/data-hub.html) and follow the [data-to-task operating guide](docs/data-hub.md) using a synthetic dataset.
-1. Open the [live application](https://dhananikeya.github.io/TaskFlow-AI/) and inspect the work queue or select **Guided demo**.
+1. Open the [live application](https://dhananikeya.github.io/TaskFlow-AI/workspace.html) and inspect the work queue or select **Guided demo**.
 2. Explore **Public case data** and create a synthetic investigation.
 3. Select **Automation center** and run an operational exception scan; inspect the resulting findings and history.
 4. Generate a review cycle or exercise the client onboarding workflow; inspect the related controls and **Stakeholder report**. Export the brief or filter findings by workstream and priority.
@@ -141,7 +141,7 @@ Clone the repository, open its root directory, and serve it locally:
 python -m http.server 8000
 ```
 
-Visit `http://localhost:8000`. To reproduce the automated tests with modern Node.js:
+Visit `http://localhost:8000` for the project website or `http://localhost:8000/workspace.html` for the operations workspace. To reproduce the automated tests with modern Node.js:
 
 ```sh
 node --test tests/*.test.js

@@ -6,7 +6,7 @@ The browser prototype manages operational workflows. The Google Workspace bridge
 
 ## Installation
 
-1. Open the [live TaskFlow application](https://dhananikeya.github.io/TaskFlow-AI/). Generate fictional workflow records and execute at least one automation.
+1. Open the [live TaskFlow application](https://dhananikeya.github.io/TaskFlow-AI/workspace.html). Generate fictional workflow records and execute at least one automation.
 2. Create a dedicated blank Google Sheet in your own account. Do not use a production workbook or real client data.
 3. In the Sheet, open **Extensions → Apps Script**. Paste [Code.gs](../google-sheets/Code.gs) into the original script editor file. Create another script file named `WorkspaceCore` and paste [WorkspaceCore.gs](../google-sheets/WorkspaceCore.gs). Save both.
 4. Reload the spreadsheet. Choose **TaskFlow AI → Initialize workspace bridge**. If Google prompts for authorization, inspect the requested access and authorize only if comfortable. The script uses the active spreadsheet and a document lock; no external-service keys are required.
