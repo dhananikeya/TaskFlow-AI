@@ -6,7 +6,16 @@
 
 TaskFlow AI is an independent operations platform prototype directed by Keya Dhanani with AI-assisted implementation to centralize work, surface exceptions, and automate repeatable business processes. It combines schema-independent tabular data ingestion, business analysis, deterministic workflow rules, source-grounded AI-assisted recommendations, explicit human review, and a Google Workspace reporting bridge. The existing operations workflows are retained alongside the configurable Data Hub.
 
-**[Visit the public TaskFlow AI portfolio →](https://taskflow-ai-portfolio.vercel.app/)** · [Business requirements](docs/business-analysis.md) · [Guided walkthrough](docs/demo-walkthrough.md) · [Data Hub guide](docs/data-hub.md)
+**[Visit the TaskFlow AI website →](https://taskflow-ai-portfolio.vercel.app/)**
+
+### Walkthrough & demo
+
+| Resource | Access |
+| --- | --- |
+| **[Public application walkthrough and visual demo ↗](https://taskflow-ai-portfolio.vercel.app/#walkthrough)** | No login required; screenshots and recorded sandbox results |
+| **[Guided demo script ↗](docs/demo-walkthrough.md)** | Private repository; step-by-step demonstration instructions |
+| **[Run the interactive demo ↗](#run-locally)** | Authorized repository access and local setup required |
+| [Business requirements](docs/business-analysis.md) · [Data Hub guide](docs/data-hub.md) | Private supporting documentation |
 
 The public portfolio is a read-only showcase. This repository is private; authorized collaborators can run the interactive application locally using the instructions below.
 
