@@ -1,4 +1,4 @@
-# TaskFlow AI — source reconciliation and gap assessment
+# Synqra — source reconciliation and gap assessment
 Owner: Keya Dhanani | Candidate v4 | December 18, 2026
 
 ## Source evidence

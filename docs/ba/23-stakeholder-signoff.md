@@ -1,10 +1,10 @@
 # Stakeholder sign-off template
 
-**TaskFlow AI | Keya Dhanani | Candidate v7 | 18 December 2026**
+**Synqra | Keya Dhanani | Candidate v7 | 18 December 2026**
 
 Status: portfolio working draft; fictional stakeholders and data. Real business approval is not claimed.
 
-Project: TaskFlow AI | Candidate/commit: ____ | Environment: ____ | Date: ____.
+Project: Synqra | Candidate/commit: ____ | Environment: ____ | Date: ____.
 
 - Scope accepted (BR-01–10 plus exceptions): ____
 - BRD/FRD and control design confirmed: ____

@@ -1,4 +1,4 @@
-# TaskFlow AI — Business Process Automation SOP
+# Synqra — Business Process Automation SOP
 Version 1.0 | Portfolio prototype | Prepared by Keya Dhanani | December 18, 2026
 **Status:** Proposed operating procedure for a fictional pilot. Approval required before use with real business data.
 
@@ -139,4 +139,4 @@ No measured savings or production adoption results exist. Use the pilot to colle
 6:00–7:30: Explain Google Apps Script implementation: server functions, Sheets tabs, validation, lock/revision, weekly installable trigger. Demonstrate only after successful private deployment; otherwise show the code and UAT plan.
 7:30–9:00: Present risks, test results, rollout and KPI plan. Invite interviewer to choose a failure scenario to explore.
 
-**Source basis:** User-provided Role Overview – Business Process Automation / Solutions Development; existing TaskFlow AI source; newly authored synthetic demo. All field rules, names and cadence details beyond the role brief are illustrative design decisions.
+**Source basis:** User-provided Role Overview – Business Process Automation / Solutions Development; existing Synqra source; newly authored synthetic demo. All field rules, names and cadence details beyond the role brief are illustrative design decisions.

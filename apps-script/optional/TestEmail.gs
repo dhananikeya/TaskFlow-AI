@@ -13,7 +13,7 @@ function sendApprovedTestEmail() {
     // Claim the daily attempt before calling mail. An uncertain result must be investigated, never auto-retried.
     if(p.getProperty(key))throw Error('A test attempt was already claimed today. Review the log before a later attempt.');
     p.setProperty(key,'claimed');let status='Submitted to MailApp (not delivery confirmation)',error='';
-    try{MailApp.sendEmail(recipient,'TaskFlow AI — explicitly authorized synthetic test','This is a test from a fictional portfolio workflow. No client information is included.');p.setProperty(key,'submitted');}
+    try{MailApp.sendEmail(recipient,'Synqra — explicitly authorized synthetic test','This is a test from a fictional portfolio workflow. No client information is included.');p.setProperty(key,'submitted');}
     catch(e){status='Failed or uncertain';error=String(e.message||e);p.setProperty(key,'uncertain');}
     s.audit.unshift({at:new Date().toISOString(),event:'Authorized test mail attempt',id:key,detail:status+(error?' | '+error:'')});
     writeState_(s);

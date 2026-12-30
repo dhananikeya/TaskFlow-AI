@@ -1,10 +1,10 @@
-# TaskFlow AI — Enterprise Operations Management
+# Synqra — Enterprise Operations Management
 
 A business-analysis portfolio prototype for teams that need a reliable daily view of work, blockers and commitments. Synthetic data only; independent project, not affiliated with any employer.
 
 ## Quick showcase
 
-[**Launch the live TaskFlow AI application**](https://dhananikeya.github.io/TaskFlow-AI/) · [**View the guided walkthrough**](docs/demo-walkthrough.md)
+[**Launch the live Synqra application**](https://dhananikeya.github.io/TaskFlow-AI/) · [**View the guided walkthrough**](docs/demo-walkthrough.md)
 
 **Portfolio focus:** Business process analysis, rules-based automation, internal request tracking, and responsible AI-assisted task extraction. The guided demo illustrates a complete request lifecycle with an auditable sequence of stage transitions.
 
@@ -15,7 +15,7 @@ A business-analysis portfolio prototype for teams that need a reliable daily vie
 The public GitHub Pages application is live. Start with the **Guided demo** to follow a synthetic reporting discrepancy through intake, routing, assignment, exception handling, and independent review. The app also runs locally as described below.
 
 ## Business problem
-Daily updates arrive as inconsistent, unstructured notes. Teams spend time reconciling action items, identifying missing owners and dates, and collecting status for stakeholders. TaskFlow AI separates AI-assisted extraction from human-controlled record changes, then runs deterministic operational checks.
+Daily updates arrive as inconsistent, unstructured notes. Teams spend time reconciling action items, identifying missing owners and dates, and collecting status for stakeholders. Synqra separates AI-assisted extraction from human-controlled record changes, then runs deterministic operational checks.
 
 ## Enterprise request orchestration
 The default work queue demonstrates four synthetic internal banking operations workflows: access requests, reporting discrepancies, process changes, and control exceptions. Each request is routed by category to its accountable team, assigned an illustrative calendar-day SLA, and moved through controlled stages: intake, assignment, execution, review and closure. Exceptions enter a blocked state until a documented resolution is provided. A separate review step checks that the entered reviewer name differs from the owner and records the decision. This is a demonstration of workflow logic, not real identity verification or authorization.
@@ -76,9 +76,9 @@ Meeting notes -> prompt builder -> external Claude / Gemini
 ## Google Workspace bridge
 1. Create a dedicated Google Sheet. Use a new blank file containing only synthetic data.
 2. Choose Extensions → Apps Script and paste `google-sheets/Code.gs`.
-3. Save, reload the sheet, and choose TaskFlow AI → Initialize tracker. Authorize the required spreadsheet access if prompted.
+3. Save, reload the sheet, and choose Synqra → Initialize tracker. Authorize the required spreadsheet access if prompted.
 4. Import the demo CSV into the Tasks tab (exact header order; replace current sheet). Alternatively paste its rows below the existing header.
-5. Choose TaskFlow AI → Refresh controls. To report on requests, import the separate request CSV into a tab named Requests, then choose TaskFlow AI → Refresh request queue controls.
+5. Choose Synqra → Refresh controls. To report on requests, import the separate request CSV into a tab named Requests, then choose Synqra → Refresh request queue controls.
 
 The Apps Script provides a sheet-native controlled task register and exception report. This is a manual CSV bridge, not a live synchronization service; script requires user setup and has not been executed in a real spreadsheet environment.
 

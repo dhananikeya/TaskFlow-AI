@@ -1,4 +1,4 @@
-# TaskFlow AI — Enterprise Business Process Automation SOP
+# Synqra — Enterprise Business Process Automation SOP
 
 **Document control:** TF-SOP-001 | Version 2.0, candidate v7 | Effective date: pending approval | Project owner: Keya Dhanani | 18 December 2026
 
@@ -6,7 +6,7 @@
 
 ## 1. Executive summary, purpose and scope
 
-TaskFlow AI centralizes semiannual responsibility review and client onboarding/relationship activities. It demonstrates the business analysis and solutions development lifecycle: discovery, controlled development, testing and service management.
+Synqra centralizes semiannual responsibility review and client onboarding/relationship activities. It demonstrates the business analysis and solutions development lifecycle: discovery, controlled development, testing and service management.
 
 | Problem | Business objective | Validation evidence |
 |---|---|---|
@@ -146,7 +146,7 @@ Case requests in the preserved studio follow Intake → Assigned → In progress
 
 ## 8. Release readiness and approval procedure
 
-**Owner:** Release owner and independent approver. Inputs: scope, target, rollback plan, activity list, evidence and dependencies. Outputs: readiness exceptions, go/no-go decision and recorded release. Recording release is evidence tracking only; TaskFlow AI does not deploy software.
+**Owner:** Release owner and independent approver. Inputs: scope, target, rollback plan, activity list, evidence and dependencies. Outputs: readiness exceptions, go/no-go decision and recorded release. Recording release is evidence tracking only; Synqra does not deploy software.
 
 1. Create release plan with scope, area, accountable owner, target and rollback approach; approver must differ from release owner and all activity owners.
 2. Add activities and dates within release window, choose checkpoint category and predecessor dependencies. Link a verified responsibility where relevant. Duplicate, unknown, self or circular dependency IDs are refused.

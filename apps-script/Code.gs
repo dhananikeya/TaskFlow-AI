@@ -15,8 +15,8 @@ function actor_(){
  if(!owner||!actor||actor.toLowerCase()!==owner.toLowerCase())throw Error('Private pilot access denied. Active account must match initialized owner.');
  return actor;
 }
-function doGet(){actor_();return HtmlService.createHtmlOutputFromFile('Portal').setTitle('TaskFlow AI | Synthetic demo');}
-function onOpen(){SpreadsheetApp.getUi().createMenu('TaskFlow Business').addItem('Initialize demo','initializeBusinessDemo').addItem('Preview weekly reminders','weeklyReminderJob').addItem('Install weekly trigger','installWeeklyReminderTrigger').addItem('Remove weekly trigger','removeWeeklyReminderTrigger').addToUi();}
+function doGet(){actor_();return HtmlService.createHtmlOutputFromFile('Portal').setTitle('Synqra | Synthetic demo');}
+function onOpen(){SpreadsheetApp.getUi().createMenu('Synqra Business').addItem('Initialize demo','initializeBusinessDemo').addItem('Preview weekly reminders','weeklyReminderJob').addItem('Install weekly trigger','installWeeklyReminderTrigger').addItem('Remove weekly trigger','removeWeeklyReminderTrigger').addToUi();}
 function initializeBusinessDemo(){
  const ss=SpreadsheetApp.getActiveSpreadsheet(),owner=Session.getActiveUser().getEmail();if(!owner)throw Error('Owner identity unavailable.');
  withLock_(()=>{if(PropertiesService.getScriptProperties().getProperty('DEMO_INITIALIZED'))throw Error('Already initialized; use a new dedicated project.');

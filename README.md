@@ -1,8 +1,8 @@
-# TaskFlow AI — Enterprise Business Process Automation
+# Synqra — Enterprise Business Process Automation
 
 **Project owner:** Keya Dhanani · Independent software development project · Synthetic data only
 
-TaskFlow AI demonstrates how an internal solutions team can analyze operational inefficiencies, translate requirements into business rules, build workflows, and validate a working solution. The project is under active development using synthetic data; it is not production software or affiliated with an employer.
+Synqra demonstrates how an internal solutions team can analyze operational inefficiencies, translate requirements into business rules, build workflows, and validate a working solution. The project is under active development using synthetic data; it is not production software or affiliated with an employer.
 
 ## Start the demonstration
 

@@ -1,6 +1,6 @@
 # Functional requirements document
 
-**TaskFlow AI | Keya Dhanani | Candidate v7 | 18 December 2026**
+**Synqra | Keya Dhanani | Candidate v7 | 18 December 2026**
 
 Status: portfolio working draft; fictional stakeholders and data. Real business approval is not claimed.
 

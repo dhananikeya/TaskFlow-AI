@@ -1,4 +1,4 @@
-# TaskFlow AI — business analysis package
+# Synqra — business analysis package
 
 25 separate editable Markdown working documents tied to the candidate v7 browser features, source brief and observed automated verification. All stakeholders, approvals and production outcomes remain hypothetical unless independently evidenced. These are intended for review, not signed enterprise artifacts.
 
