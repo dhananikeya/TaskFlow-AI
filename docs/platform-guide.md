@@ -1,10 +1,10 @@
-# TaskFlow AI — Enterprise Operations Management
+# Synqra — Enterprise Operations Management
 
 An independent business process automation project for teams that need a reliable daily view of work, blockers and commitments. Public reference data and simulated workspace records; independent project, not affiliated with any employer.
 
 ## Live application
 
-**[Open TaskFlow AI — interactive website ↗](https://dhananikeya.github.io/TaskFlow-AI/workspace.html)**
+**[Open Synqra — interactive website ↗](https://dhananikeya.github.io/TaskFlow-AI/workspace.html)**
 
 No sign-in, installation or API key is required for the local workflows. The application uses public reference data and explicitly fictional internal work records.
 
@@ -12,11 +12,11 @@ No sign-in, installation or API key is required for the local workflows. The app
 | ---: | ---: | ---: | ---: |
 | Public complaint records | Business use cases | Executable workflows | Automated tests passed |
 
-![TaskFlow AI workflow architecture: public reference data informs two simulated workstreams, executed through shared operational controls, reporting and impact measurement.](assets/workflow-architecture.png)
+![Synqra workflow architecture: public reference data informs two simulated workstreams, executed through shared operational controls, reporting and impact measurement.](assets/workflow-architecture.png)
 
 ## Product overview
 
-TaskFlow AI is an independent enterprise operations prototype designed around two business problems: fragmented task and case management, and inconsistent client onboarding and relationship follow-up.
+Synqra is an independent enterprise operations prototype designed around two business problems: fragmented task and case management, and inconsistent client onboarding and relationship follow-up.
 
 | Module | Capability |
 |---|---|
@@ -40,7 +40,7 @@ The snapshot retains only structured source fields; no narratives, ZIP, state or
 See [source provenance, field mapping and validation](public-data.md).
 
 ## Business problem
-Daily updates arrive as inconsistent, unstructured notes. Teams spend time reconciling action items, identifying missing owners and dates, and collecting status for stakeholders. TaskFlow AI separates AI-assisted extraction from human-controlled record changes, then runs deterministic operational checks.
+Daily updates arrive as inconsistent, unstructured notes. Teams spend time reconciling action items, identifying missing owners and dates, and collecting status for stakeholders. Synqra separates AI-assisted extraction from human-controlled record changes, then runs deterministic operational checks.
 
 ## Enterprise request orchestration
 The default work queue demonstrates four synthetic internal banking operations workflows: access requests, reporting discrepancies, process changes, and control exceptions. Each request is routed by category to its accountable team, assigned an illustrative calendar-day SLA, and moved through controlled stages: intake, assignment, execution, review and closure. Exceptions enter a blocked state until a documented resolution is provided. A separate review step checks that the entered reviewer name differs from the owner and records the decision. This is a demonstration of workflow logic, not real identity verification or authorization.

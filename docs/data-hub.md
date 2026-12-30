@@ -2,7 +2,7 @@
 
 ## Purpose
 
-The Universal Data Hub extends TaskFlow AI beyond fixed operational schemas. An analyst can import supported tabular data, profile it, review findings, define business rules, evaluate AI recommendations and transfer approved follow-up drafts into the local operational task register. Use synthetic or authorized public data only.
+The Universal Data Hub extends Synqra beyond fixed operational schemas. An analyst can import supported tabular data, profile it, review findings, define business rules, evaluate AI recommendations and transfer approved follow-up drafts into the local operational task register. Use synthetic or authorized public data only.
 
 ## Process and architecture
 

@@ -1,8 +1,8 @@
-/* TaskFlow AI | Copyright (c) 2026 Keya Dhanani. All rights reserved in original protectable material owned by Keya Dhanani. See LICENSE for permitted-use boundaries. */
+/* Synqra | Copyright (c) 2026 Keya Dhanani. All rights reserved in original protectable material owned by Keya Dhanani. See LICENSE for permitted-use boundaries. */
 // Container-bound script. Install only in a dedicated synthetic-data spreadsheet.
 const TF_HEADERS = ['id','title','owner','due','status','priority','blocker'];
 function onOpen() {
-  SpreadsheetApp.getUi().createMenu('TaskFlow AI')
+  SpreadsheetApp.getUi().createMenu('Synqra')
     .addItem('Initialize workspace bridge','initializeWorkspaceBridge')
     .addItem('Import workspace snapshot','importWorkspaceSnapshot')
     .addSeparator()
@@ -16,7 +16,7 @@ function initializeTracker() {
   let sh=ss.getSheetByName('Tasks');
   if (!sh) sh=ss.insertSheet('Tasks');
   if (sh.getLastRow()===0) sh.getRange(1,1,1,7).setValues([TF_HEADERS]);
-  if (sh.getRange(1,1,1,7).getDisplayValues()[0].join('|')!==TF_HEADERS.join('|')) throw new Error('Tasks header mismatch. Use a dedicated TaskFlow sheet.');
+  if (sh.getRange(1,1,1,7).getDisplayValues()[0].join('|')!==TF_HEADERS.join('|')) throw new Error('Tasks header mismatch. Use a dedicated Synqra sheet.');
   sh.setFrozenRows(1);
   sh.getRange('A1:G1').setBackground('#102943').setFontColor('#ffffff').setFontWeight('bold');
   sh.getRange('D2:D').setNumberFormat('yyyy-mm-dd');

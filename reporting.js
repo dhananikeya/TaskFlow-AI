@@ -1,4 +1,4 @@
-/* TaskFlow AI | Copyright (c) 2026 Keya Dhanani. All rights reserved in original protectable material owned by Keya Dhanani. See LICENSE for permitted-use boundaries. */
+/* Synqra | Copyright (c) 2026 Keya Dhanani. All rights reserved in original protectable material owned by Keya Dhanani. See LICENSE for permitted-use boundaries. */
 (function(root,factory){
  const load=(name,key)=>typeof module==='object'&&module.exports?require('./'+name):root[key];
  const api=factory(load('workflow','Workflow'),load('core','TaskFlow'),load('releases','Releases'),load('onboarding','Onboarding'),load('automation','Automation'));
@@ -36,7 +36,7 @@ function csv(findings){
  return [['Priority','Workstream','Record ID','Record','Owner','Commitment date','Finding','Recommended action'],...findings.map(x=>[x.priority,x.area,x.id,x.title,x.owner,x.due,x.reason,x.action])].map(r=>r.map(quote).join(',')).join('\r\n');
 }
 function brief(r){
- return ['TASKFLOW AI | STAKEHOLDER BRIEF','As of '+r.date+' · Synthetic workspace snapshot','',
+ return ['SYNQRA | STAKEHOLDER BRIEF','As of '+r.date+' · Synthetic workspace snapshot','',
  'EXECUTIVE SUMMARY',
  r.openWork+' active register records (linked records may overlap). '+r.findings.length+' current findings across '+r.affected+' affected records; '+r.escalations+' records flagged for escalation.',
  r.awaitingReview+' requests awaiting independent review; '+r.followups+' client follow-ups due.',

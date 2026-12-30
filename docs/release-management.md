@@ -10,7 +10,7 @@ A change portfolio should connect planned releases to the individual business re
 |---|---|
 | Teams track release dates across disconnected notes | Centralized plans, owner, target date and scope |
 | Readiness is reported manually without supporting evidence | Three readiness gates with actor, date and outcome |
-| Dependencies are stale copies | Live lookup of linked TaskFlow request state |
+| Dependencies are stale copies | Live lookup of linked Synqra request state |
 | Decisions occur before prerequisite work completes | Enforced dependency and evidence checks before approval |
 | Scope changes invalidate earlier review | Draft-only edit; all evidence reset after material edits or reopening |
 | Go-live risk is difficult to monitor | Release risks in control center and stakeholder reporting |

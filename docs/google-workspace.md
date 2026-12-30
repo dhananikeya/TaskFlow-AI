@@ -6,12 +6,12 @@ The browser prototype manages operational workflows. The Google Workspace bridge
 
 ## Installation
 
-1. Open the [live TaskFlow application](https://dhananikeya.github.io/TaskFlow-AI/workspace.html). Generate fictional workflow records and execute at least one automation.
+1. Open the [live Synqra application](https://dhananikeya.github.io/TaskFlow-AI/workspace.html). Generate fictional workflow records and execute at least one automation.
 2. Create a dedicated blank Google Sheet in your own account. Do not use a production workbook or real client data.
 3. In the Sheet, open **Extensions → Apps Script**. Paste [Code.gs](../google-sheets/Code.gs) into the original script editor file. Create another script file named `WorkspaceCore` and paste [WorkspaceCore.gs](../google-sheets/WorkspaceCore.gs). Save both.
-4. Reload the spreadsheet. Choose **TaskFlow AI → Initialize workspace bridge**. If Google prompts for authorization, inspect the requested access and authorize only if comfortable. The script uses the active spreadsheet and a document lock; no external-service keys are required.
-5. In TaskFlow's Google Workspace page, click **Copy Sheets transfer**. On the Sheet tab named `TF Import`, remove prior staging data below the header, then paste at A2. The transfer is two columns: chunk index and prefixed JSON fragment. Do not edit or reorder the fragments.
-6. Choose **TaskFlow AI → Import workspace snapshot**. Inspect **TF Summary**, **TF Exceptions**, **TF Import Log** and the managed registers. Import replaces only managed TF snapshot data below its headers; it does not write back to the browser.
+4. Reload the spreadsheet. Choose **Synqra → Initialize workspace bridge**. If Google prompts for authorization, inspect the requested access and authorize only if comfortable. The script uses the active spreadsheet and a document lock; no external-service keys are required.
+5. In Synqra's Google Workspace page, click **Copy Sheets transfer**. On the Sheet tab named `TF Import`, remove prior staging data below the header, then paste at A2. The transfer is two columns: chunk index and prefixed JSON fragment. Do not edit or reorder the fragments.
+6. Choose **Synqra → Import workspace snapshot**. Inspect **TF Summary**, **TF Exceptions**, **TF Import Log** and the managed registers. Import replaces only managed TF snapshot data below its headers; it does not write back to the browser.
 7. For the next update, create a fresh snapshot by changing the underlying browser data, clear prior staging rows, paste again and run import. Re-running the same completed snapshot ID is a no-op. New data remains separate in the browser.
 
 ## Contract
@@ -31,7 +31,7 @@ The December 20, 2026 full regression passed 123 automated Node tests, including
 
 ### Live sandbox acceptance testing — December 19, 2026 (ET)
 
-The repository owner installed both script files in a dedicated personal Google Sheet, initialized the bridge, and ran the import menu. Import log screenshots confirmed two completed imports; the second transfer came from the deployed TaskFlow AI application. No real client information or external production systems were used.
+The repository owner installed both script files in a dedicated personal Google Sheet, initialized the bridge, and ran the import menu. Import log screenshots confirmed two completed imports; the second transfer came from the deployed Synqra application. No real client information or external production systems were used.
 
 | Check | Expected | Observed | Result |
 |---|---|---|---|

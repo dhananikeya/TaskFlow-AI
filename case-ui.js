@@ -1,4 +1,4 @@
-/* TaskFlow AI | Copyright (c) 2026 Keya Dhanani. All rights reserved in original protectable material owned by Keya Dhanani. See LICENSE for permitted-use boundaries. */
+/* Synqra | Copyright (c) 2026 Keya Dhanani. All rights reserved in original protectable material owned by Keya Dhanani. See LICENSE for permitted-use boundaries. */
 'use strict';
 const W=Workflow;
 const dateNow=()=>C.today();
@@ -49,5 +49,5 @@ function openCase(id){const c=state.cases.find(x=>x.id===id);if(!c)return;active
 $('closeCase').onclick=()=>$('caseDetail').close();
 $('transitionForm').onsubmit=e=>{e.preventDefault();const before=state.cases.find(c=>c.id===activeCase),data=Object.fromEntries(new FormData(e.target));try{const after=W.transition(before,data.action,data);state.cases=state.cases.map(c=>c.id===after.id?after:c);record('Request '+data.action+' · '+after.id,before,after);openCase(after.id);}catch(error){$('caseError').textContent=error.message;}};
 $('caseSearch').oninput=render;$('caseFilter').onchange=render;
-$('exportCases').onclick=()=>{const fields=['id','title','category','team','owner','stage','created','due','reviewer','closed','blocker'];const quote=v=>'"'+String(v??'').replace(/^[\s]*[=+@-]/,"'$&").replace(/"/g,'""')+'"';const a=el('a');a.href=URL.createObjectURL(new Blob([[fields.join(','),...state.cases.map(c=>fields.map(k=>quote(c[k])).join(','))].join('\r\n')],{type:'text/csv'}));a.download='taskflow-requests.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};
+$('exportCases').onclick=()=>{const fields=['id','title','category','team','owner','stage','created','due','reviewer','closed','blocker'];const quote=v=>'"'+String(v??'').replace(/^[\s]*[=+@-]/,"'$&").replace(/"/g,'""')+'"';const a=el('a');a.href=URL.createObjectURL(new Blob([[fields.join(','),...state.cases.map(c=>fields.map(k=>quote(c[k])).join(','))].join('\r\n')],{type:'text/csv'}));a.download='synqra-requests.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};
 render();

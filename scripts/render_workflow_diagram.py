@@ -1,4 +1,4 @@
-# TaskFlow AI | Copyright (c) 2026 Keya Dhanani. All rights reserved in original protectable material owned by Keya Dhanani. See LICENSE for permitted-use boundaries.
+# Synqra | Copyright (c) 2026 Keya Dhanani. All rights reserved in original protectable material owned by Keya Dhanani. See LICENSE for permitted-use boundaries.
 """Generate the original, explanatory workflow architecture image for the README."""
 from PIL import Image, ImageDraw, ImageFont
 from pathlib import Path
@@ -26,7 +26,7 @@ def stages(y,labels):
 d.rectangle((0,0,W,156),fill=navy)
 box(73,40,58,58,"#dce9ff","#dce9ff",12)
 for k,length in enumerate([32,24,15]): d.rounded_rectangle((85,54+k*11,85+length,59+k*11),radius=1,fill=blue)
-tx(147,36,"TaskFlow AI",45,white,True);tx(149,95,"ENTERPRISE OPERATIONS  /  WORKFLOW ARCHITECTURE",20,"#b8c9e0",True)
+tx(147,36,"Synqra",45,white,True);tx(149,95,"ENTERPRISE OPERATIONS  /  WORKFLOW ARCHITECTURE",20,"#b8c9e0",True)
 pill(1420,51,305,"INDEPENDENT SANDBOX","#2d466c","#f4f8ff")
 # Source
 box(74,181,1652,118,white,line)

@@ -1,4 +1,4 @@
-# TaskFlow AI | Copyright (c) 2026 Keya Dhanani. All rights reserved in original protectable material owned by Keya Dhanani. See LICENSE for permitted-use boundaries.
+# Synqra | Copyright (c) 2026 Keya Dhanani. All rights reserved in original protectable material owned by Keya Dhanani. See LICENSE for permitted-use boundaries.
 """Regenerate the static on-site documentation from docs/*.md (requires pandoc)."""
 from pathlib import Path
 import html, re, subprocess
@@ -47,11 +47,11 @@ def rewrite_attr(m):
     result=path+("?" + u.query if u.query else "")+("#"+u.fragment if u.fragment else "")
     return f'{kind}="{ESC(result,quote=True)}"'
 def header():
-    return '''<a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="nav-shell"><a class="brand" href="../" aria-label="TaskFlow AI home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>TaskFlow<span class="brand-ai"> AI</span></span></a><nav aria-label="Main navigation"><a href="../#platform">Platform</a><a href="./" aria-current="page">Documentation</a><a href="../#validation">Validation</a></nav><a class="button nav-cta" href="../workspace.html">Launch workspace <span aria-hidden="true">↗</span></a></div></header>'''
+    return '''<a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="nav-shell"><a class="brand" href="../" aria-label="Synqra home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Synqra</span></a><nav aria-label="Main navigation"><a href="../#platform">Platform</a><a href="./" aria-current="page">Documentation</a><a href="../#validation">Validation</a></nav><a class="button nav-cta" href="../workspace.html">Launch workspace <span aria-hidden="true">↗</span></a></div></header>'''
 def page(title,body,description):
     return f'''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="author" content="Keya Dhanani"><meta name="description" content="{ESC(description,quote=True)}"><title>{ESC(title)} | TaskFlow AI</title><link rel="stylesheet" href="../showcase.css?v=20261220-1"><link rel="stylesheet" href="guide.css?v=20261220-1"></head>
-<body>{header()}{body}<footer><div class="shell footer-inner"><div><a class="brand" href="../">TaskFlow AI</a><p>Designed and developed by Keya Dhanani.</p><p>© 2026 Keya Dhanani. All rights reserved. <a href="../ownership.html">Ownership and permitted use</a></p></div><div class="footer-links"><a href="./">Documentation</a><a href="../workspace.html">Launch workspace</a><a href="https://github.com/dhananikeya/TaskFlow-AI">Source code ↗</a></div></div><div class="shell footer-note">Independent portfolio prototype. All internal workflows and records are simulated; see the acceptance register for verified scope and limitations.</div></footer></body></html>'''
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="author" content="Keya Dhanani"><meta name="description" content="{ESC(description,quote=True)}"><title>{ESC(title)} | Synqra</title><link rel="stylesheet" href="../showcase.css?v=20261220-1"><link rel="stylesheet" href="guide.css?v=20261220-1"></head>
+<body>{header()}{body}<footer><div class="shell footer-inner"><div><a class="brand" href="../">Synqra</a><p>Designed and developed by Keya Dhanani.</p><p>© 2026 Keya Dhanani. All rights reserved. <a href="../ownership.html">Ownership and permitted use</a></p></div><div class="footer-links"><a href="./">Documentation</a><a href="../workspace.html">Launch workspace</a><a href="https://github.com/dhananikeya/TaskFlow-AI">Source code ↗</a></div></div><div class="shell footer-note">Independent portfolio prototype. All internal workflows and records are simulated; see the acceptance register for verified scope and limitations.</div></footer></body></html>'''
 def side(active):
     pieces=['<aside class="doc-sidebar"><a class="doc-home" href="./">Documentation home</a><nav aria-label="Documentation chapters">']
     for group,items in GROUPS:
@@ -85,8 +85,8 @@ def index():
     for group,items in GROUPS:
         card=''.join(f'<a class="guide-card" href="{slug}.html"><h3>{ESC(label)} <span aria-hidden="true">↗</span></h3><p>{ESC(desc)}</p></a>' for slug,label,desc in items)
         cards.append(f'<section class="guide-category"><h2>{ESC(group)}</h2><div class="guide-cards">{card}</div></section>')
-    body=f'''<main id="main"><section class="guide-hero"><div class="shell"><a href="../" class="guide-back">← Back to project</a><h1>Project documentation</h1><p>Explore the requirements, workflows, implementation decisions, operating procedures and verification behind TaskFlow AI.</p><div class="guide-hero-actions"><a class="button primary" href="demo-walkthrough.html">Start the guided walkthrough →</a><a class="button outline" href="acceptance.html">Review validation evidence</a></div></div></section><div class="shell guide-index">{''.join(cards)}</div></main>'''
-    (OUT/"index.html").write_text(page("Project documentation",body,"TaskFlow AI requirements, workflow guides and verification documentation."),encoding="utf-8")
+    body=f'''<main id="main"><section class="guide-hero"><div class="shell"><a href="../" class="guide-back">← Back to project</a><h1>Project documentation</h1><p>Explore the requirements, workflows, implementation decisions, operating procedures and verification behind Synqra.</p><div class="guide-hero-actions"><a class="button primary" href="demo-walkthrough.html">Start the guided walkthrough →</a><a class="button outline" href="acceptance.html">Review validation evidence</a></div></div></section><div class="shell guide-index">{''.join(cards)}</div></main>'''
+    (OUT/"index.html").write_text(page("Project documentation",body,"Synqra requirements, workflow guides and verification documentation."),encoding="utf-8")
 if __name__=="__main__":
     for slug in DOCS: doc(slug)
     index()

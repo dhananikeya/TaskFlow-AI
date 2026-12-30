@@ -29,11 +29,11 @@ The extraction queried each date separately for the chosen product with a 1,000-
 | Source field | Usage | Interpretation |
 |---|---|---|
 | complaint_id | Public reference ID and duplicate protection for copied exercises | External record ID |
-| date_received | Received date, bounded period | CFPB intake date, not TaskFlow creation date |
+| date_received | Received date, bounded period | CFPB intake date, not Synqra creation date |
 | date_sent_to_company | Forwarded date and intake-to-forwarding interval | Not resolution or closure date |
 | product/sub_product | Financial product segments | Publisher's reported categories |
 | issue/sub_issue | Case type, search, distribution | Reported complaint class |
-| company | Receiving organization | Not a TaskFlow assignee |
+| company | Receiving organization | Not a Synqra assignee |
 | company_response | Historical response distribution | Source response category, not TaskFlow stage |
 | timely | Reported response timeliness | Source Yes/No, not a calculated SLA |
 | submitted_via | Submission channel | Source intake channel |

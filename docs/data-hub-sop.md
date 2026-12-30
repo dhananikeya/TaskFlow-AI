@@ -1,4 +1,4 @@
-# TaskFlow AI — Standard Operating Procedure
+# Synqra — Standard Operating Procedure
 
 **Document ID:** TF-SOP-002  
 **Version:** 1.0 (prototype)  

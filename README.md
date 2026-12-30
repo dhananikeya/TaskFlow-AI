@@ -1,12 +1,12 @@
-# TaskFlow AI
+# Synqra
 
 **Configurable data intelligence · Business process automation · Controlled workflow management**
 
 **Project owner: Keya Dhanani. © 2026 Keya Dhanani. All rights reserved in original protectable material owned by Keya Dhanani.** No open-source license is granted. See the [copyright and permitted-use notice](LICENSE) and [project ownership notice](ownership.html).
 
-TaskFlow AI is an independent operations platform prototype directed by Keya Dhanani with AI-assisted implementation to centralize work, surface exceptions, and automate repeatable business processes. It combines schema-independent tabular data ingestion, business analysis, deterministic workflow rules, source-grounded AI-assisted recommendations, explicit human review, and a Google Workspace reporting bridge. The existing operations workflows are retained alongside the configurable Data Hub.
+Synqra is an independent operations platform prototype directed by Keya Dhanani with AI-assisted implementation to centralize work, surface exceptions, and automate repeatable business processes. It combines schema-independent tabular data ingestion, business analysis, deterministic workflow rules, source-grounded AI-assisted recommendations, explicit human review, and a Google Workspace reporting bridge. The existing operations workflows are retained alongside the configurable Data Hub.
 
-**[Visit the TaskFlow AI website →](https://taskflow-ai-portfolio.vercel.app/)**
+**[Visit the Synqra website →](https://taskflow-ai-portfolio.vercel.app/)**
 
 ### Walkthrough & demo
 
@@ -19,7 +19,7 @@ TaskFlow AI is an independent operations platform prototype directed by Keya Dha
 
 The public portfolio is a read-only showcase. This repository is private; authorized collaborators can run the interactive application locally using the instructions below.
 
-[![TaskFlow AI public portfolio homepage, captured December 20, 2026](docs/assets/portfolio-home.jpg)](https://taskflow-ai-portfolio.vercel.app/)
+[![Synqra public portfolio homepage, captured December 20, 2026](docs/assets/portfolio-home.jpg)](https://taskflow-ai-portfolio.vercel.app/)
 
 ### Public portfolio gallery
 
@@ -61,7 +61,7 @@ The Data Hub uses browser-local storage. Native XLSX support is limited to ordin
 
 Operational teams often coordinate requests, deadlines, recurring reviews, release approvals, and customer follow-ups across disconnected trackers and meeting notes. Fragmentation makes it difficult to identify overdue work, enforce ownership, and produce reliable stakeholder updates.
 
-TaskFlow AI brings these activities into a shared workflow model with explicit decision points, status reporting, controlled transitions, and repeatable exception checks.
+Synqra brings these activities into a shared workflow model with explicit decision points, status reporting, controlled transitions, and repeatable exception checks.
 
 | Business use case | Delivered capability | Intended business value |
 | --- | --- | --- |
@@ -176,7 +176,7 @@ Optional Google Sheets integration: follow the [Apps Script setup](docs/google-w
 
 ## Development scope
 
-TaskFlow AI is a working independent prototype, not a bank production system. Roadmap items include authenticated multi-user access, server-side data persistence, concurrency control, tamper-resistant auditing, scheduled execution, permission-aware notifications and verified model evaluation. All current internal scenarios are synthetic and all approvals are workflow simulations.
+Synqra is a working independent prototype, not a bank production system. Roadmap items include authenticated multi-user access, server-side data persistence, concurrency control, tamper-resistant auditing, scheduled execution, permission-aware notifications and verified model evaluation. All current internal scenarios are synthetic and all approvals are workflow simulations.
 
 **Project directed by Keya Dhanani, with AI-assisted implementation.** Independent project; no affiliation with or endorsement by a financial institution.
 

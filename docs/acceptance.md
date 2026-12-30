@@ -1,6 +1,6 @@
 # Prototype validation and release readiness
 
-**Scope:** TaskFlow AI independent operations sandbox, updated December 20, 2026 (Eastern). Public CFPB reference records are distinct from simulated internal operations. This is a portfolio prototype, not an enterprise production authorization.
+**Scope:** Synqra independent operations sandbox, updated December 20, 2026 (Eastern). Public CFPB reference records are distinct from simulated internal operations. This is a portfolio prototype, not an enterprise production authorization.
 
 ## Acceptance register
 

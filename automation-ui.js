@@ -1,4 +1,4 @@
-/* TaskFlow AI | Copyright (c) 2026 Keya Dhanani. All rights reserved in original protectable material owned by Keya Dhanani. See LICENSE for permitted-use boundaries. */
+/* Synqra | Copyright (c) 2026 Keya Dhanani. All rights reserved in original protectable material owned by Keya Dhanani. See LICENSE for permitted-use boundaries. */
 'use strict';
 (function(){
 const A=Automation;
@@ -66,8 +66,8 @@ function commitAssumptions(){
 }
 $('impactRate').oninput=preview;$('impactRate').onchange=commitAssumptions;$('impactCost').oninput=preview;$('impactCost').onchange=commitAssumptions;
 $('resetImpact').onclick=()=>{const before=state.impactAssumptions;state.impactAssumptions=A.assumptions();setAssumptionInputs();record('Impact model reset to illustrative assumptions',before,state.impactAssumptions);};
-$('exportImpact').onclick=()=>{const m=renderImpact();if(!m)return;saveCsv('taskflow-impact-model.csv',[['Workflow','Unit','Actual outputs','Manual min/unit','Assisted min/unit','Estimated net minutes'],...m.rows.map(r=>[r.name,r.unit,r.count,r.manual,r.assisted,r.netMinutes]),['Estimate only'],['Loaded hourly rate',m.hourlyRate],['Modeled period cost',m.periodCost],['Estimated net hours',m.hours],['Estimated labor value',m.laborValue],['Estimated net benefit',m.netValue],['Estimated ROI (%)',m.roiPercent??'Unavailable']]);};
-$('exportRuns').onclick=()=>saveCsv('taskflow-automation-runs.csv',[['Run ID','Workflow','Started','Status','Checked','Generated','Findings','Existing preserved','Local duration ms','Parameters','Result'],...state.automationRuns.map(r=>[r.id,workflowName(r.workflow),r.time,r.status,r.checked,r.generated,r.findings,r.skipped,r.durationMs,JSON.stringify(r.params),r.message])]);
+$('exportImpact').onclick=()=>{const m=renderImpact();if(!m)return;saveCsv('synqra-impact-model.csv',[['Workflow','Unit','Actual outputs','Manual min/unit','Assisted min/unit','Estimated net minutes'],...m.rows.map(r=>[r.name,r.unit,r.count,r.manual,r.assisted,r.netMinutes]),['Estimate only'],['Loaded hourly rate',m.hourlyRate],['Modeled period cost',m.periodCost],['Estimated net hours',m.hours],['Estimated labor value',m.laborValue],['Estimated net benefit',m.netValue],['Estimated ROI (%)',m.roiPercent??'Unavailable']]);};
+$('exportRuns').onclick=()=>saveCsv('synqra-automation-runs.csv',[['Run ID','Workflow','Started','Status','Checked','Generated','Findings','Existing preserved','Local duration ms','Parameters','Result'],...state.automationRuns.map(r=>[r.id,workflowName(r.workflow),r.time,r.status,r.checked,r.generated,r.findings,r.skipped,r.durationMs,JSON.stringify(r.params),r.message])]);
 window.renderAutomations=function(){
  const runs=state.automationRuns,s=A.summary(runs);
  $('automationMetrics').replaceChildren(stat('Recorded runs',s.runs,'Since console introduction'),stat('Completed',s.completed,'Successful execution'),stat('No changes',s.noChanges,'Idempotent or no eligible output'),stat('Failed',s.failed,'Invalid or unsuccessful run'));

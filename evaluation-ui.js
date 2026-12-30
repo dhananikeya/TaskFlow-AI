@@ -1,4 +1,4 @@
-/* TaskFlow AI | Copyright (c) 2026 Keya Dhanani. All rights reserved in original protectable material owned by Keya Dhanani. See LICENSE for permitted-use boundaries. */
+/* Synqra | Copyright (c) 2026 Keya Dhanani. All rights reserved in original protectable material owned by Keya Dhanani. See LICENSE for permitted-use boundaries. */
 'use strict';
 (function(){
 const E=Evaluation;
@@ -33,6 +33,6 @@ $('compare').onclick=()=>{
  out.append(el('p','Reference checks use exact source excerpts and specified fields. Blocker checks cover presence only; verify meaning, title, summary, missing or invented actions and every suggested change manually. Scores are scenario-specific, not a general model benchmark.','notice'));
  $('exportEvaluation').disabled=false;
 };
-$('exportEvaluation').onclick=()=>{if(!result)return;const url=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)],{type:'application/json'})),a=el('a');a.href=url;a.download='taskflow-ai-evaluation-'+context.id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+$('exportEvaluation').onclick=()=>{if(!result)return;const url=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)],{type:'application/json'})),a=el('a');a.href=url;a.download='synqra-ai-evaluation-'+context.id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
 load();
 })();

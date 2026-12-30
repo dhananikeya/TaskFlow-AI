@@ -1,4 +1,4 @@
-/* TaskFlow AI | Copyright (c) 2026 Keya Dhanani. All rights reserved in original protectable material owned by Keya Dhanani. See LICENSE for permitted-use boundaries. */
+/* Synqra | Copyright (c) 2026 Keya Dhanani. All rights reserved in original protectable material owned by Keya Dhanani. See LICENSE for permitted-use boundaries. */
 'use strict';
 (function(){
 const R=StakeholderReport;
@@ -33,7 +33,7 @@ window.renderStakeholder=function(){
 };
 $('stakeholderArea').onchange=drawFindings;$('stakeholderPriority').onchange=drawFindings;
 $('copyBrief').onclick=()=>copy(R.brief(report));
-$('downloadBrief').onclick=()=>download('taskflow-stakeholder-brief-'+report.date+'.txt',R.brief(report),'text/plain;charset=utf-8');
-$('downloadFindings').onclick=()=>download('taskflow-findings-'+report.date+'.csv',R.csv(R.filter(report,$('stakeholderArea').value,$('stakeholderPriority').value)),'text/csv;charset=utf-8');
+$('downloadBrief').onclick=()=>download('synqra-stakeholder-brief-'+report.date+'.txt',R.brief(report),'text/plain;charset=utf-8');
+$('downloadFindings').onclick=()=>download('synqra-findings-'+report.date+'.csv',R.csv(R.filter(report,$('stakeholderArea').value,$('stakeholderPriority').value)),'text/csv;charset=utf-8');
 renderStakeholder();
 })();
